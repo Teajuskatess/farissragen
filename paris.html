@@ -552,8 +552,8 @@ const DATA = {
     // Salin dari Firebase Console > Project settings > Your apps > Web app (apiKey bukan rahasia).
     // Kosong = mode admin nonaktif; pembaca tetap bisa melihat Live Report.
     authDomain: "silatda-faris-sragen.firebaseapp.com",
-    apiKey: "",
-    appId:  ""
+    apiKey: "AIzaSyBeqCFkj80ZBLjyB7mZwqo6nYvffyTeyBo",
+    appId:  "1:383146885559:web:e28f07a90141f9590a6832"
   },
   reports: {
     collection: "faris_reports",      // koleksi Firestore untuk Live Report
@@ -986,7 +986,7 @@ function loadStats(){
 }
 
 /* ===================== Live Report (Firestore realtime + mode admin) ===================== */
-const NEWS={items:[],status:"loading",filter:"all",db:null,auth:null,user:null,unsub:null};
+const NEWS={items:[],status:"loading",filter:"all",db:null,auth:null,user:null,unsub:null,authWhy:""};
 const REPORT_MAX_PHOTOS=3, REPORT_MAX_CHARS=850000;
 let EDIT={id:null,photos:[]};
 
@@ -1003,13 +1003,15 @@ const sheetHead=t=>`<div class="shead"><h3>${t}</h3><button class="iconbtn" data
 
 function initReports(){
   const F=DATA.firebase;
-  if(!(window.firebase&&firebase.firestore)){ NEWS.status="error"; renderNews(); return; }
+  if(!(window.firebase&&firebase.firestore)){ NEWS.status="error"; NEWS.authWhy="Library Firebase belum termuat (cek koneksi internet atau pemblokir untuk gstatic.com), lalu muat ulang halaman."; renderNews(); return; }
   try{
     const cfg={projectId:F.projectId,authDomain:F.authDomain||F.projectId+".firebaseapp.com"};
     if(F.apiKey) cfg.apiKey=F.apiKey;
     if(F.appId)  cfg.appId=F.appId;
     if(!firebase.apps.length) firebase.initializeApp(cfg);
     NEWS.db=firebase.firestore();
+    if(!F.apiKey) NEWS.authWhy="apiKey di DATA.firebase masih kosong (pastikan file index.html terbaru yang ter-upload).";
+    else if(!firebase.auth) NEWS.authWhy="Library Firebase Auth gagal dimuat (cek koneksi atau pemblokir iklan/jaringan untuk gstatic.com).";
     if(F.apiKey&&firebase.auth){
       NEWS.auth=firebase.auth();
       NEWS.auth.onAuthStateChanged(u=>{
@@ -1019,7 +1021,7 @@ function initReports(){
       });
     }
     listenReports();
-  }catch(e){ NEWS.status="error"; renderNews(); }
+  }catch(e){ NEWS.status="error"; NEWS.authWhy="Inisialisasi Firebase gagal: "+(e&&e.message?e.message:e); renderNews(); }
 }
 function listenReports(){
   NEWS.unsub&&NEWS.unsub();
@@ -1088,7 +1090,8 @@ function openReader(id){
 function openAdmin(){
   if(!NEWS.auth){
     openSheet(`${sheetHead("Mode Admin")}
-      <p style="font-size:.9rem;margin-top:8px">Mode admin belum aktif. Admin perlu mengisi <code>apiKey</code> dan <code>appId</code> pada <code>DATA.firebase</code>, mengaktifkan <b>Authentication &gt; Email/Password</b> di Firebase Console, lalu membuat akun admin.</p>`);
+      <p style="font-size:.9rem;margin-top:8px">Mode admin belum aktif.</p>
+      <p class="err" style="min-height:0">${esc(NEWS.authWhy||"Penyebab belum diketahui. Muat ulang halaman (Ctrl+F5) lalu coba lagi.")}</p>`);
     return;
   }
   if(NEWS.user){
