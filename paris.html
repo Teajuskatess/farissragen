@@ -53,8 +53,8 @@ main{flex:1;min-width:0;padding:0 18px calc(var(--nav-h) + 28px + env(safe-area-
 /* Header */
 .topbar{display:flex;align-items:center;justify-content:space-between;padding:18px 0 10px;position:sticky;top:0;background:linear-gradient(var(--bg) 78%,transparent);z-index:20}
 .brand{display:flex;align-items:center;gap:10px}
-.brand .logo{width:44px;height:44px;border-radius:12px;background:transparent;display:grid;place-items:center;overflow:hidden}
-.brand .logo svg,.brand .logo img{width:30px;height:30px;object-fit:contain}
+.brand .logo{width:44px;height:44px;border-radius:14px;background:var(--lav);display:grid;place-items:center;overflow:hidden}
+.brand .logo svg,.brand .logo img{width:38px;height:38px;object-fit:contain}
 .brand b{font-family:'Poppins';font-size:1.05rem;display:block;line-height:1.1}
 .brand small{color:var(--muted);font-size:.75rem;font-weight:600}
 .iconbtn{width:42px;height:42px;border-radius:14px;background:var(--surface);box-shadow:var(--shadow);display:grid;place-items:center;color:var(--purple)}
@@ -242,9 +242,12 @@ footer{margin-top:34px;text-align:center;color:var(--muted);font-size:.78rem;pad
 .empty-card p{font-size:.88rem;color:var(--muted)}
 .sheet-bg{position:fixed;inset:0;background:rgba(43,37,66,.45);display:none;align-items:flex-end;justify-content:center;z-index:100}
 .sheet-bg.open{display:flex}
-.sheet{background:#fff;width:100%;max-width:640px;max-height:92vh;overflow-y:auto;border-radius:28px 28px 0 0;padding:18px 18px calc(24px + env(safe-area-inset-bottom));animation:up .3s ease}
+.sheet{background:#fff;width:100%;max-width:640px;max-height:92vh;max-height:92dvh;overflow-y:auto;overscroll-behavior:contain;border-radius:28px 28px 0 0;padding:18px 18px calc(24px + env(safe-area-inset-bottom));animation:up .3s ease}
 @keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
-.shead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.shead{display:flex;align-items:center;justify-content:space-between;gap:10px;position:sticky;top:-18px;z-index:5;background:#fff;margin:-18px -18px 8px;padding:14px 18px 10px;border-bottom:1px solid var(--line)}
+.shead h3{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.xbtn{width:44px;height:44px;border-radius:50%;background:var(--lav);color:var(--purple-d);display:grid;place-items:center;flex-shrink:0}
+.xbtn svg{width:22px;height:22px}
 .shead h3{font-size:1.1rem}
 .sheet label{display:block;font-weight:700;font-size:.82rem;margin:14px 0 6px}
 .fi{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;font:inherit;background:var(--bg);color:var(--ink)}
@@ -316,6 +319,18 @@ textarea.fi{resize:vertical;min-height:140px}
 
 <!-- Mascot symbol (dipakai ulang di seluruh halaman) -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mascot" viewBox="0 0 120 120">
+    <ellipse cx="60" cy="108" rx="28" ry="5" fill="#d6c9ff" opacity=".6"/>
+    <path d="M34 98c2-14 12-20 26-20s24 6 26 20z" fill="#d6c9ff" stroke="#7c5cdb" stroke-width="3" stroke-linejoin="round"/>
+    <ellipse cx="60" cy="64" rx="29" ry="27" fill="#fff" stroke="#7c5cdb" stroke-width="3"/>
+    <path d="M30 48c0-18 13-30 30-30s30 12 30 30z" fill="#5b3fb8"/>
+    <rect x="28" y="44" width="64" height="9" rx="4.5" fill="#7c5cdb"/>
+    <path d="M62 25a8 8 0 1 0 0 16a6.4 6.4 0 1 1 0-16z" fill="#ffe3a3"/>
+    <circle cx="47" cy="68" r="4.5" fill="#2b2542"/><circle cx="73" cy="68" r="4.5" fill="#2b2542"/>
+    <circle cx="48.5" cy="66.5" r="1.4" fill="#fff"/><circle cx="74.5" cy="66.5" r="1.4" fill="#fff"/>
+    <ellipse cx="38" cy="77" rx="6" ry="4" fill="#ffc6ae"/><ellipse cx="82" cy="77" rx="6" ry="4" fill="#ffc6ae"/>
+    <path d="M54 79q6 6 12 0" fill="none" stroke="#2b2542" stroke-width="3" stroke-linecap="round"/>
+  </symbol>
   <symbol id="logo" viewBox="0 0 64 64">
     <path d="M32 6a4 4 0 1 0 0 8a3.2 3.2 0 1 1 0-8z" fill="#f0b45d"/>
     <path d="M14 46c0-13 8-21 18-21s18 8 18 21z" fill="#7c5cdb"/>
@@ -360,7 +375,7 @@ textarea.fi{resize:vertical;min-height:140px}
             <button class="btn soft" data-go="profil" data-tab="daftar">Gabung</button>
           </div>
         </div>
-        <img class="mascot" data-logo-img alt="">
+        <svg class="mascot" role="img" aria-label="Maskot FARIS"><use href="#mascot"/></svg>
       </div>
 
       <div class="grid2 section reveal">
@@ -667,8 +682,7 @@ window.addEventListener("hashchange", route);
 
 /* ===================== Render ===================== */
 function renderLogo(){
-  const fb = `<svg class="mascot"><use href="#logo"/></svg>`;
-  const html = DATA.org.logo ? `<img src="${esc(DATA.org.logo)}" alt="Logo FARIS" data-fb="svg:#logo">` : fb;
+  const html = `<svg class="mascot" role="img" aria-label="FARIS"><use href="#mascot"/></svg>`;
   $$("[data-logo]").forEach(el=>el.innerHTML = html);
   $$("[data-logo-img]").forEach(el=>{
     if(DATA.org.logo){ el.setAttribute("data-fb","svg:#logo"); el.src=DATA.org.logo; }
@@ -976,9 +990,9 @@ const ago=ms=>{const s=Math.max(0,(Date.now()-ms)/1000);
   return fmtDate(new Date(ms).toISOString());};
 const nl2br=t=>esc(t).replace(/\n/g,"<br>");
 
-function openSheet(html){ $("#sheet").innerHTML=html; $("#sheetBg").classList.add("open"); document.body.style.overflow="hidden"; refreshIcons(); }
+function openSheet(html){ $("#sheet").innerHTML=html; $("#sheet").scrollTop=0; $("#sheetBg").classList.add("open"); document.body.style.overflow="hidden"; refreshIcons(); }
 function closeSheet(){ $("#sheetBg").classList.remove("open"); document.body.style.overflow=""; }
-const sheetHead=t=>`<div class="shead"><h3>${t}</h3><button class="iconbtn" data-sheet-close aria-label="Tutup">${icon("x")}</button></div>`;
+const sheetHead=t=>`<div class="shead"><h3>${t}</h3><button type="button" class="xbtn" data-sheet-close aria-label="Tutup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>`;
 
 function initReports(){
   const F=DATA.firebase;
@@ -1062,7 +1076,8 @@ function openReader(id){
     <div class="nmeta" style="margin-top:6px">${n.live?'<span class="badge-live">LIVE</span>':""}<span>${ago(n.at)}</span><span>· ${esc(n.author)}</span></div>
     <h2 style="font-size:1.25rem;margin:4px 0">${esc(n.title)}</h2>
     ${n.photos.length?`<div class="reader-photos">${n.photos.map(p=>`<img src="${p}" alt="Foto report">`).join("")}</div>`:""}
-    <div class="reader-body">${nl2br(n.body)}</div>`);
+    <div class="reader-body">${nl2br(n.body)}</div>
+    <button type="button" class="btn soft block" data-sheet-close style="margin-top:20px">Tutup</button>`);
 }
 
 /* ---- Login & menu admin ---- */
