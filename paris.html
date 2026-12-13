@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f6f3ff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Cpath d=%27M14 46c0-13 8-21 18-21s18 8 18 21z%27 fill=%27%237c5cdb%27/%3E%3Cpath d=%27M32 6a4 4 0 1 0 0 8a3.2 3.2 0 1 1 0-8z%27 fill=%27%23f0b45d%27/%3E%3Crect x=%274%27 y=%2746%27 width=%2756%27 height=%278%27 rx=%273%27 fill=%27%235b3fb8%27/%3E%3C/svg%3E">
 <title>FARIS Sragen</title>
 <meta name="description" content="Forum Komunikasi Rohis Sragen (FARIS)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -96,6 +97,14 @@ main{flex:1;min-width:0;padding:0 18px calc(var(--nav-h) + 28px + env(safe-area-
 .prayer-list div b{display:block;font-family:'Poppins';font-size:.82rem;color:var(--ink);margin-top:2px}
 .prayer-list div.on{background:var(--lav);color:var(--purple-d)}
 .prayer-list div.on b{color:var(--purple-d)}
+.schools{display:grid;gap:8px}
+.school{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:16px;background:var(--bg)}
+.school .no{width:26px;height:26px;border-radius:50%;background:var(--lav);color:var(--purple-d);font-weight:800;font-size:.75rem;display:grid;place-items:center;flex-shrink:0}
+.school .nm{font-weight:700;font-size:.9rem;flex:1;min-width:0}
+.school .ct{font-size:.74rem;font-weight:800;color:var(--purple-d);background:var(--lav);padding:3px 10px;border-radius:999px;white-space:nowrap}
+.chip.ok{background:#e0f6ec;color:#17794f}
+.chip.ok::before{content:"";width:7px;height:7px;border-radius:50%;background:#22b573;animation:dot 1.6s infinite}
+.chip.warn{background:var(--peach);color:#b4562a}
 .stat{padding:14px;text-align:center}
 .stat .ic{width:40px;height:40px;border-radius:14px;display:grid;place-items:center;margin:0 auto 8px;background:var(--lav);color:var(--purple)}
 .stat:nth-child(even) .ic{background:var(--peach);color:var(--peach-d)}
@@ -150,7 +159,11 @@ main{flex:1;min-width:0;padding:0 18px calc(var(--nav-h) + 28px + env(safe-area-
 
 /* Pengurus */
 .people{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pgroup{margin-bottom:22px}
+.pgroup>h2{font-size:.95rem;color:var(--purple-d);margin:0 0 10px 4px;display:flex;align-items:center;gap:8px}
+.pgroup>h2::after{content:"";flex:1;height:2px;border-radius:2px;background:var(--lav)}
 .person{text-align:center;padding:18px 10px}
+.person.ce .av{background:var(--peach)}
 .person .av{width:84px;height:84px;border-radius:50%;margin:0 auto 10px;background:var(--lav);display:grid;place-items:center;overflow:hidden;border:3px solid #fff;box-shadow:var(--shadow)}
 .person .av img{width:100%;height:100%;object-fit:cover}
 .person .av svg.mascot{width:54px;height:54px}
@@ -174,8 +187,11 @@ main{flex:1;min-width:0;padding:0 18px calc(var(--nav-h) + 28px + env(safe-area-
 .tabpane{display:none;animation:fade .35s ease}
 .tabpane.on{display:block}
 .partners{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.partner{aspect-ratio:3/2;background:#fff;border-radius:20px;border:1px solid var(--line);display:grid;place-items:center;padding:14px;box-shadow:var(--shadow);text-align:center;font-size:.8rem;font-weight:700;color:var(--muted)}
+.partner{aspect-ratio:3/2;line-height:1.3;background:#fff;border-radius:20px;border:1px solid var(--line);display:grid;place-items:center;padding:14px;box-shadow:var(--shadow);text-align:center;font-size:.8rem;font-weight:700;color:var(--muted)}
 .partner img{max-height:100%;object-fit:contain}
+.thanks{display:flex;align-items:center;gap:14px;margin-top:14px;background:var(--lav);border:0}
+.thanks svg.mascot{width:52px;height:52px;flex-shrink:0}
+.thanks p{font-size:.88rem;font-weight:600;color:var(--purple-d)}
 .contacts{display:grid;gap:12px}
 .contact{display:flex;align-items:center;gap:14px;padding:14px;transition:transform .15s}
 .contact:active{transform:scale(.98)}
@@ -227,6 +243,7 @@ footer svg.mascot{width:36px;height:36px;margin:0 auto 6px}
   .home-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
   .home-grid .section{margin-top:0}
   .acts{grid-template-columns:1fr 1fr}
+  .schools{grid-template-columns:1fr 1fr}
   .hl .card{min-width:320px}
   .hl{margin:0;padding-left:2px}
   .vals{grid-template-columns:repeat(4,1fr)}
@@ -244,14 +261,34 @@ footer svg.mascot{width:36px;height:36px;margin:0 auto 6px}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="mascot" viewBox="0 0 120 120">
     <ellipse cx="60" cy="108" rx="28" ry="5" fill="#d6c9ff" opacity=".6"/>
-    <path d="M30 56c0-22 13-38 30-38s30 16 30 38v22c0 10-12 20-30 20S30 88 30 78z" fill="#fff" stroke="#7c5cdb" stroke-width="3"/>
-    <path d="M26 54c2-24 16-38 34-38s32 14 34 38c-8-10-20-14-34-14S34 44 26 54z" fill="#7c5cdb"/>
-    <path d="M60 16c6 0 12 2 16 6-4 8-14 12-32 12 2-10 8-18 16-18z" fill="#d6c9ff"/>
-    <circle cx="48" cy="68" r="4.5" fill="#2b2542"/><circle cx="72" cy="68" r="4.5" fill="#2b2542"/>
-    <circle cx="49.5" cy="66.5" r="1.4" fill="#fff"/><circle cx="73.5" cy="66.5" r="1.4" fill="#fff"/>
-    <ellipse cx="41" cy="77" rx="6" ry="4" fill="#ffc6ae"/><ellipse cx="79" cy="77" rx="6" ry="4" fill="#ffc6ae"/>
+    <path d="M34 98c2-14 12-20 26-20s24 6 26 20z" fill="#d6c9ff" stroke="#7c5cdb" stroke-width="3" stroke-linejoin="round"/>
+    <ellipse cx="60" cy="64" rx="29" ry="27" fill="#fff" stroke="#7c5cdb" stroke-width="3"/>
+    <path d="M30 48c0-18 13-30 30-30s30 12 30 30z" fill="#5b3fb8"/>
+    <rect x="28" y="44" width="64" height="9" rx="4.5" fill="#7c5cdb"/>
+    <path d="M62 25a8 8 0 1 0 0 16a6.4 6.4 0 1 1 0-16z" fill="#ffe3a3"/>
+    <circle cx="47" cy="68" r="4.5" fill="#2b2542"/><circle cx="73" cy="68" r="4.5" fill="#2b2542"/>
+    <circle cx="48.5" cy="66.5" r="1.4" fill="#fff"/><circle cx="74.5" cy="66.5" r="1.4" fill="#fff"/>
+    <ellipse cx="38" cy="77" rx="6" ry="4" fill="#ffc6ae"/><ellipse cx="82" cy="77" rx="6" ry="4" fill="#ffc6ae"/>
     <path d="M54 79q6 6 12 0" fill="none" stroke="#2b2542" stroke-width="3" stroke-linecap="round"/>
-    <path d="M60 92l4 5-4 5-4-5z" fill="#f08a5d" opacity="0"/>
+  </symbol>
+  <symbol id="logo" viewBox="0 0 64 64">
+    <path d="M32 6a4 4 0 1 0 0 8a3.2 3.2 0 1 1 0-8z" fill="#f0b45d"/>
+    <path d="M14 46c0-13 8-21 18-21s18 8 18 21z" fill="#7c5cdb"/>
+    <rect x="6" y="22" width="6" height="24" rx="2" fill="#a38cf0"/><path d="M6 22l3-7 3 7z" fill="#a38cf0"/>
+    <rect x="52" y="22" width="6" height="24" rx="2" fill="#a38cf0"/><path d="M52 22l3-7 3 7z" fill="#a38cf0"/>
+    <path d="M28 46v-6a4 4 0 0 1 8 0v6z" fill="#fff"/>
+    <rect x="4" y="46" width="56" height="8" rx="3" fill="#5b3fb8"/>
+  </symbol>
+  <symbol id="mascot-ce" viewBox="0 0 120 120">
+    <ellipse cx="60" cy="108" rx="28" ry="5" fill="#d6c9ff" opacity=".6"/>
+    <path d="M60 14c-20 0-33 15-33 37 0 13 3 22 3 31 0 9 9 16 30 16s30-7 30-16c0-9 3-18 3-31 0-22-13-37-33-37z" fill="#a38cf0" stroke="#7c5cdb" stroke-width="3" stroke-linejoin="round"/>
+    <ellipse cx="60" cy="58" rx="22" ry="21" fill="#fff" stroke="#7c5cdb" stroke-width="3"/>
+    <path d="M36 50c3-13 12-20 24-20s21 7 24 20c-7-5-15-8-24-8s-17 3-24 8z" fill="#7c5cdb"/>
+    <circle cx="51" cy="62" r="3.8" fill="#2b2542"/><circle cx="69" cy="62" r="3.8" fill="#2b2542"/>
+    <circle cx="52.2" cy="60.8" r="1.2" fill="#fff"/><circle cx="70.2" cy="60.8" r="1.2" fill="#fff"/>
+    <ellipse cx="43" cy="70" rx="5" ry="3.4" fill="#ffc6ae"/><ellipse cx="77" cy="70" rx="5" ry="3.4" fill="#ffc6ae"/>
+    <path d="M55 71q5 5 10 0" fill="none" stroke="#2b2542" stroke-width="2.8" stroke-linecap="round"/>
+    <path d="M60 92l4 5-4 5-4-5z" fill="#ffe3a3"/>
   </symbol>
 </svg>
 
@@ -279,7 +316,7 @@ footer svg.mascot{width:36px;height:36px;margin:0 auto 6px}
     <section class="page" id="page-home">
       <div class="hero">
         <div>
-          <span class="chip"><i data-lucide="sparkles" style="width:14px;height:14px"></i> FARIS Sragen</span>
+          <span class="chip"><i data-lucide="moon-star" style="width:14px;height:14px"></i> Assalamu'alaikum</span>
           <h1>Selamat Datang di FARIS Sragen</h1>
           <p id="heroDesc"></p>
           <div class="btns">
@@ -314,8 +351,16 @@ footer svg.mascot{width:36px;height:36px;margin:0 auto 6px}
       </div>
 
       <div class="section reveal">
-        <div class="sec-title"><h2>Statistik</h2></div>
+        <div class="sec-title"><h2>Statistik</h2><span class="chip" id="syncChip">Memuat…</span></div>
         <div class="grid2" id="stats"></div>
+      </div>
+
+      <div class="section reveal">
+        <div class="sec-title"><h2>Sekolah Peserta</h2><span class="muted" style="font-size:.78rem;font-weight:700">SILATDA Rohis II 2026</span></div>
+        <div class="card" style="padding:14px">
+          <div class="schools" id="schoolList"></div>
+          <button class="btn soft block" id="schoolMore" style="margin-top:12px;display:none"></button>
+        </div>
       </div>
 
       <div class="section reveal">
@@ -363,7 +408,7 @@ footer svg.mascot{width:36px;height:36px;margin:0 auto 6px}
     <!-- PENGURUS -->
     <section class="page" id="page-pengurus">
       <div class="pagehead"><h1>Struktur Pengurus</h1><p>Susunan kepengurusan FARIS Sragen</p></div>
-      <div class="people section" id="people"></div>
+      <div class="section" id="people"></div>
     </section>
 
     <!-- PROFIL -->
@@ -377,6 +422,7 @@ footer svg.mascot{width:36px;height:36px;margin:0 auto 6px}
       <div class="tabpane on" id="tab-mitra">
         <div class="sec-title"><h2>Mitra &amp; Sponsor</h2></div>
         <div class="partners" id="partners"></div>
+        <div class="card thanks"><svg class="mascot"><use href="#mascot"/></svg><p id="partnersThanks"></p></div>
       </div>
       <div class="tabpane" id="tab-kontak">
         <div class="sec-title"><h2>Kontak &amp; Media Sosial</h2></div>
@@ -421,11 +467,24 @@ const DATA = {
     info: "",                 // teks pengenalan untuk card di Beranda (kosong = pakai description)
     city: { name: "Sragen", lat: -7.4279, lng: 111.0231 }
   },
-  stats: [                    // isi value dengan angka sebenarnya; kosong => "—"
-    { label: "Anggota",  value: "", icon: "users" },
-    { label: "Kegiatan", value: "", icon: "calendar-check" },
-    { label: "Sekolah",  value: "", icon: "school" },
-    { label: "Mitra",    value: "", icon: "handshake" }
+  // Sumber data statistik: Firebase Firestore milik Portal Arsip SILATDA Rohis II Sragen 2026.
+  // Hanya field "sekolah" yang dibaca (tidak mengambil nama/jawaban peserta).
+  firebase: {
+    projectId:  "silatda-faris-sragen",
+    collection: "silatda_peserta_2026",
+    pollMs:     60000                 // perbarui otomatis tiap 60 detik
+  },
+  stats: [                    // key: peserta & sekolah = dari Firebase; kegiatan & mitra = dihitung dari DATA di bawah
+    { key: "peserta",  label: "Peserta SILATDA II", icon: "users" },
+    { key: "sekolah",  label: "Sekolah",            icon: "school" },
+    { key: "kegiatan", label: "Jenis Kegiatan",     icon: "calendar-check" },
+    { key: "mitra",    label: "Mitra & Sponsor",    icon: "handshake" }
+  ],
+  // Daftar sekolah baku (sama dengan portal SILATDA) - tampil sebelum data Firebase termuat
+  standardSchools: [
+    "MAN 1 Sragen","MAN 3 Sragen","SMA IIBS Az-Zahra","SMAN 1 Sambungmacan","SMAN 1 Sragen",
+    "SMAN 1 Sukodono","SMAN 1 Sumberlawang","SMAN 2 Sragen","SMAN 3 Sragen","SMKN 1 Gesi",
+    "SMAN 1 Gondang","SMKN 1 Gondang","SMKN 1 Kedawung","SMKN 1 Mondokan","SMKN 1 Sragen","SMKN 2 Sragen"
   ],
   about: {
     history: "",              // teks sejarah
@@ -438,8 +497,14 @@ const DATA = {
     { icon: "sprout",      title: "Pengembangan Potensi Diri", text: "" },
     { icon: "heart-handshake", title: "Memberikan Dampak Nyata", text: "" }
   ],
-  members: [
-    // { name:"", role:"", photo:"", info:"" }
+  members: [   // gender: "co" (cowok) / "ce" (cewek) -> menentukan maskot placeholder; photo: isi nama file di folder asset
+    { name:"Aritona Rachmawati S.E",          role:"Pembina",    gender:"ce", photo:"pembina.jpg", info:"" },
+    { name:"Arfelino Bramesty Isbath Alyaqin", role:"Ketua",      gender:"co", photo:"ketua.jpg", info:"" },
+    { name:"Muhammad Zaidan Arrafif",         role:"Wakil",      gender:"co", photo:"wakil1.jpg", info:"" },
+    { name:"Haidar Zahy Alfikran",            role:"Wakil",      gender:"co", photo:"wakil2.jpg", info:"" },
+    { name:"Ais Hani Alfira",                 role:"Sekretaris", gender:"ce", photo:"sekretaris1.jpg", info:"" },
+    { name:"Hanum Armina Salsabila",          role:"Sekretaris", gender:"ce", photo:"sekretaris2.jpg", info:"" },
+    { name:"Afifah Nasywa",                   role:"Bendahara",  gender:"ce", photo:"bendahara.jpg", info:"" }
   ],
   activities: [
     { id:"festival-hadrah",  title:"Festival Hadrah",      icon:"music",          desc:"", date:"", thumb:"fest.jpg", photos:[], detail:"" },
@@ -449,11 +514,22 @@ const DATA = {
     { id:"mabit",            title:"Mabit",                icon:"moon",           desc:"", date:"", thumb:"mabit.jpg", photos:[], detail:"" }
   ],
   gallery: [
-    // { src:"assets/dok/1.jpg", caption:"" }
+    { src:"fest.jpg",   caption:"Festival Hadrah" },
+    { src:"fgs.jpg",    caption:"FARIS Goes To School" },
+    { src:"hammad.jpg", caption:"Kajian Akbar" },
+    { src:"hanbon.jpg", caption:"Kajian Spesial" },
+    { src:"mabit.jpg",  caption:"Mabit" }
   ],
-  partners: [
-    // { name:"", logo:"", url:"" }
+  partners: [   // logo: nama file di folder asset (kosong = tampil nama saja); url: tautan website (opsional)
+    { name:"Pemkab Sragen",   logo:"pemkab.jpg", url:"" },
+    { name:"Sabana FC",       logo:"sabana.jpg", url:"" },
+    { name:"Lazku Jateng",    logo:"lazku.jpg", url:"" },
+    { name:"Novita Bakery",   logo:"novita.jpg", url:"" },
+    { name:"Bakti Peduli",    logo:"bakti.jpg", url:"" },
+    { name:"PDAM Sragen",     logo:"pdam.jpg", url:"" },
+    { name:"Kemenag Sragen",  logo:"kemenag.jpg", url:"" }
   ],
+  partnersThanks: "Terima kasih kepada seluruh sponsor dan pihak lainnya yang telah mendukung kegiatan FARIS Sragen.",
   contact: {
     whatsapp:  "",            // nomor format internasional tanpa +, mis. 628xxxxxxxxxx
     instagram: "",            // URL lengkap
@@ -480,12 +556,21 @@ const pad = n => String(n).padStart(2,"0");
 function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove("show"),2400)}
 function fmtDate(s){ if(!s) return ""; const d=new Date(s); if(isNaN(d)) return esc(s); return `${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`}
 function refreshIcons(){ if(window.lucide) lucide.createIcons(); }
+// Jika file gambar belum ada di folder asset, tampilkan placeholder (bukan gambar rusak)
+document.addEventListener("error",e=>{
+  const i=e.target; if(!i||i.tagName!=="IMG"||!i.dataset.fb) return;
+  const fb=i.dataset.fb; let n;
+  if(fb==="text"){ n=document.createTextNode(i.alt||""); }
+  else if(fb.startsWith("svg:")){ n=document.createElementNS("http://www.w3.org/2000/svg","svg"); n.setAttribute("class","mascot"); n.innerHTML='<use href="'+fb.slice(4)+'"/>'; }
+  else { n=document.createElement("i"); n.setAttribute("data-lucide",fb.slice(5)); n.style.cssText="width:32px;height:32px"; }
+  i.replaceWith(n); if(fb.startsWith("icon:")) refreshIcons();
+},true);
 function emptyMsg(t){return `<p class="empty">${t}</p>`}
 
 /* ===================== Navigasi ===================== */
 const NAV = [
   {id:"home",     label:"Home",     icon:"home"},
-  {id:"tentang",  label:"Tentang",  icon:"info"},
+  {id:"tentang",  label:"Tentang",  icon:"book-open"},
   {id:"kegiatan", label:"Kegiatan", icon:"calendar-heart"},
   {id:"pengurus", label:"Pengurus", icon:"users"},
   {id:"profil",   label:"Profil",   icon:"user-round"}
@@ -521,14 +606,13 @@ window.addEventListener("hashchange", route);
 
 /* ===================== Render ===================== */
 function renderLogo(){
-  const html = DATA.org.logo ? `<img src="${esc(DATA.org.logo)}" alt="Logo FARIS">` : mascot();
+  const html = DATA.org.logo ? `<img src="${esc(DATA.org.logo)}" alt="Logo FARIS">` : `<svg class="mascot"><use href="#logo"/></svg>`;
   $$("[data-logo]").forEach(el=>el.innerHTML = html);
 }
 function renderHome(){
   $("#heroDesc").textContent = DATA.org.description;
   $("#orgInfo").textContent = DATA.org.info || DATA.org.description;
-  $("#stats").innerHTML = DATA.stats.map(s=>`
-    <div class="card stat"><div class="ic">${icon(s.icon)}</div><b>${esc(s.value)||"—"}</b><span>${esc(s.label)}</span></div>`).join("");
+  renderStats();
   $("#highlights").innerHTML = DATA.activities.slice(0,5).map(a=>`
     <div class="card"><div class="ic">${icon(a.icon)}</div>
       <h3>${esc(a.title)}</h3>
@@ -549,7 +633,7 @@ function renderAbout(){
 function renderActs(){
   $("#actList").innerHTML = DATA.activities.map(a=>`
     <div class="card act reveal">
-      <div class="th">${a.thumb?`<img loading="lazy" src="${esc(a.thumb)}" alt="${esc(a.title)}">`:icon(a.icon,"width:32px;height:32px")}</div>
+      <div class="th">${a.thumb?`<img loading="lazy" src="${esc(a.thumb)}" alt="${esc(a.title)}" data-fb="icon:${a.icon}">`:icon(a.icon,"width:32px;height:32px")}</div>
       <div class="bd">
         <div><h3>${esc(a.title)}</h3><p>${esc(a.desc)||"Informasi kegiatan akan segera ditambahkan."}</p></div>
         <div class="row">
@@ -563,10 +647,10 @@ function openDetail(id){
   const a = DATA.activities.find(x=>x.id===id);
   if(!a){ location.hash="kegiatan"; return; }
   const photos = a.photos.length
-    ? a.photos.map(p=>`<div class="g"><img loading="lazy" src="${esc(p)}" alt="Dokumentasi ${esc(a.title)}"></div>`).join("")
+    ? a.photos.map(p=>`<div class="g"><img loading="lazy" src="${esc(p)}" alt="Dokumentasi ${esc(a.title)}" data-fb="svg:#mascot"></div>`).join("")
     : `<div class="g"><div class="ph">${mascot()}Foto segera hadir</div></div><div class="g"><div class="ph">${mascot()}Foto segera hadir</div></div>`;
   $("#detailBody").innerHTML = `
-    <div class="cover">${a.thumb?`<img src="${esc(a.thumb)}" alt="${esc(a.title)}">`:`<div class="ph">${icon(a.icon,"width:40px;height:40px")}${esc(a.title)}</div>`}</div>
+    <div class="cover">${a.thumb?`<img src="${esc(a.thumb)}" alt="${esc(a.title)}" data-fb="icon:${a.icon}">`:`<div class="ph">${icon(a.icon,"width:40px;height:40px")}${esc(a.title)}</div>`}</div>
     <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap"><span class="chip">${icon(a.icon,"width:14px;height:14px")} Kegiatan FARIS</span>${a.date?`<span class="chip peach">${icon("calendar","width:14px;height:14px")} ${fmtDate(a.date)}</span>`:""}</div>
     <h1 style="font-size:1.4rem;margin:10px 0 6px">${esc(a.title)}</h1>
     <div class="card"><p style="font-size:.92rem">${esc(a.detail||a.desc)||"Informasi lengkap kegiatan akan segera ditambahkan."}</p></div>
@@ -576,22 +660,29 @@ function openDetail(id){
 function renderPeople(){
   const el = $("#people");
   if(!DATA.members.length){
-    el.style.gridTemplateColumns="1fr";
     el.innerHTML = `<div class="card" style="text-align:center;padding:30px 20px">${mascot("")}<h3 style="margin-top:8px">Struktur pengurus segera hadir</h3><p class="muted" style="font-size:.88rem">Isi data pengurus pada <code>DATA.members</code> (nama, jabatan, foto, info).</p></div>`;
     el.firstElementChild.querySelector("svg").style.cssText="width:72px;height:72px;margin:0 auto";
     return;
   }
-  el.removeAttribute("style");
-  el.innerHTML = DATA.members.map(m=>`
-    <div class="card person reveal">
-      <div class="av">${m.photo?`<img loading="lazy" src="${esc(m.photo)}" alt="${esc(m.name)}">`:mascot()}</div>
-      <h3>${esc(m.name)}</h3><span class="role">${esc(m.role)}</span>
-      ${m.info?`<p>${esc(m.info)}</p>`:""}
+  const groups = [];   // urutan sesuai kemunculan di DATA.members
+  DATA.members.forEach(m=>{ let g=groups.find(x=>x.role===m.role); if(!g){g={role:m.role,list:[]};groups.push(g)} g.list.push(m); });
+  const face = m => m.photo ? `<img loading="lazy" src="${esc(DATA.assetDir+m.photo)}" alt="${esc(m.name)}" data-fb="svg:#${m.gender==="ce"?"mascot-ce":"mascot"}">`
+                            : `<svg class="mascot"><use href="#${m.gender==="ce"?"mascot-ce":"mascot"}"/></svg>`;
+  el.innerHTML = groups.map(g=>`
+    <div class="pgroup reveal"><h2>${esc(g.role)}</h2>
+      <div class="people">${g.list.map(m=>`
+        <div class="card person ${m.gender==="ce"?"ce":"co"}">
+          <div class="av">${face(m)}</div>
+          <h3>${esc(m.name)}</h3><span class="role">${esc(m.role)}</span>
+          ${m.info?`<p>${esc(m.info)}</p>`:""}
+        </div>`).join("")}
+      </div>
     </div>`).join("");
 }
 function renderPartners(){
+  $("#partnersThanks").textContent = DATA.partnersThanks;
   $("#partners").innerHTML = DATA.partners.length
-    ? DATA.partners.map(p=>{const c=p.logo?`<img loading="lazy" src="${esc(p.logo)}" alt="${esc(p.name)}">`:esc(p.name); return p.url?`<a class="partner" href="${esc(p.url)}" target="_blank" rel="noopener">${c}</a>`:`<div class="partner">${c}</div>`}).join("")
+    ? DATA.partners.map(p=>{const c=p.logo?`<img loading="lazy" src="${esc(p.logo)}" alt="${esc(p.name)}" data-fb="text">`:esc(p.name); return p.url?`<a class="partner" href="${esc(p.url)}" target="_blank" rel="noopener">${c}</a>`:`<div class="partner">${c}</div>`}).join("")
     : `<div class="partner" style="grid-column:1/-1;aspect-ratio:auto;padding:26px">Logo mitra &amp; sponsor segera hadir</div>`;
 }
 function waLink(){const n=DATA.contact.whatsapp.replace(/\D/g,"");return n?`https://wa.me/${n}`:""}
@@ -637,7 +728,7 @@ let slideIdx=0, slideTimer, slides=[];
 function renderCarousel(){
   slides = DATA.gallery.length ? DATA.gallery : [1,2,3].map(()=>null);
   $("#track").innerHTML = slides.map(s=> s
-    ? `<div class="slide"><img loading="lazy" src="${esc(s.src)}" alt="${esc(s.caption||"Dokumentasi FARIS")}">${s.caption?`<span class="cap">${esc(s.caption)}</span>`:""}</div>`
+    ? `<div class="slide"><img loading="lazy" src="${esc(s.src)}" alt="${esc(s.caption||"Dokumentasi FARIS")}" data-fb="svg:#mascot">${s.caption?`<span class="cap">${esc(s.caption)}</span>`:""}</div>`
     : `<div class="slide"><div class="ph">${mascot()}Dokumentasi kegiatan segera hadir</div></div>`).join("");
   $("#cdots").innerHTML = slides.map((_,i)=>`<button aria-label="Slide ${i+1}" data-i="${i}"></button>`).join("");
   showSlide(0);
@@ -700,6 +791,113 @@ async function loadPrayer(){
   }
 }
 
+/* ===================== Firebase: statistik & daftar sekolah ===================== */
+// Normalisasi nama sekolah (disamakan dengan portal SILATDA agar penulisan berbeda tetap satu sekolah)
+function schoolKey(raw){
+  const s=String(raw||"").trim().replace(/\s+/g," "); if(!s) return "lainnya";
+  const c=s.toUpperCase().replace(/[^A-Z0-9]/g,"");
+  if(/^SMAN(EGERI)?1SRAGEN$/.test(c)) return "sman1sragen";
+  if(/^SMAN(EGERI)?2SRAGEN$/.test(c)) return "sman2sragen";
+  if(/^SMAN(EGERI)?3SRAGEN$/.test(c)) return "sman3sragen";
+  if(/^SMKN(EGERI)?1SRAGEN$/.test(c)) return "smkn1sragen";
+  if(/^SMKN(EGERI)?2SRAGEN$/.test(c)) return "smkn2sragen";
+  if(/^MAN(ADRASAHALIYAHNEGERI)?1(SRAGEN)?$/.test(c)) return "man1sragen";
+  if(/^MAN(ADRASAHALIYAHNEGERI)?3(SRAGEN)?$/.test(c)) return "man3sragen";
+  if(c.includes("IIBS")||c.includes("AZZAHRA")) return "smaiiibsazzahra";
+  if(c.includes("MONDOKAN")) return "smkn1mondokan";
+  if(c.includes("SUMBERLAWANG")) return "sman1sumberlawang";
+  if(c.includes("GESI")) return "smkn1gesi";
+  if(c.includes("KEDAWUNG")) return "smkn1kedawung";
+  if(c.includes("SUKODONO")) return "sman1sukodono";
+  if(/^SMAN(EGERI)?1GONDANG$/.test(c)||/^SMA(NEGERI)?1GONDANG$/.test(c)) return "sman1gondang";
+  if(/^SMKN(EGERI)?1GONDANG$/.test(c)||/^SMK(NEGERI)?1GONDANG$/.test(c)) return "smkn1gondang";
+  if(c.includes("SAMBUNGMACAN")) return "sman1sambungmacan";
+  return c.toLowerCase();
+}
+const SCHOOL_CANON={sman1sragen:"SMAN 1 Sragen",sman2sragen:"SMAN 2 Sragen",sman3sragen:"SMAN 3 Sragen",smkn1sragen:"SMKN 1 Sragen",smkn2sragen:"SMKN 2 Sragen",man1sragen:"MAN 1 Sragen",man3sragen:"MAN 3 Sragen",smaiiibsazzahra:"SMA IIBS Az-Zahra",smkn1mondokan:"SMKN 1 Mondokan",sman1sumberlawang:"SMAN 1 Sumberlawang",smkn1gesi:"SMKN 1 Gesi",smkn1kedawung:"SMKN 1 Kedawung",sman1sukodono:"SMAN 1 Sukodono",sman1gondang:"SMAN 1 Gondang",smkn1gondang:"SMKN 1 Gondang",sman1sambungmacan:"SMAN 1 Sambungmacan"};
+function titleSchool(raw){
+  const cleaned=String(raw||"").trim().replace(/_+/g," ").replace(/\s*-\s*/g,"-").replace(/\s+/g," ");
+  if(!cleaned) return "Lainnya";
+  return cleaned.split(" ").map(w=>{
+    const u=w.toUpperCase();
+    if(/^(SMA|SMK|SMAN|SMKN|MA|MAN|MTS|SD|MI|IIBS|IT|TK|RA|UPT|PK|N)$/.test(u)) return u;
+    if(u==="NEGERI") return "Negeri";
+    if(/^\d+$/.test(w)) return w;
+    return w.split("-").map(x=>/^\d+$/.test(x)?x:x.charAt(0).toUpperCase()+x.slice(1).toLowerCase()).join("-");
+  }).join(" ").trim();
+}
+function normalizeSchool(raw){
+  const s=String(raw||"").trim().replace(/\s+/g," "); if(!s) return "Lainnya";
+  return SCHOOL_CANON[schoolKey(s)] || titleSchool(s);
+}
+
+const STATE={total:null,counts:null,status:"loading",time:""};
+const CACHE_KEY="faris-peserta-cache";
+let showAllSchools=false;
+
+async function fetchSchools(){
+  const {projectId,collection}=DATA.firebase;
+  const base=`https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents/${collection}`;
+  const names=[]; let token="";
+  do{
+    // mask.fieldPaths=sekolah -> hanya field sekolah yang diunduh (nama & jawaban peserta tidak ikut)
+    const url=`${base}?pageSize=300&mask.fieldPaths=sekolah${token?`&pageToken=${encodeURIComponent(token)}`:""}`;
+    const r=await fetch(url); if(!r.ok) throw new Error("HTTP "+r.status);
+    const j=await r.json();
+    (j.documents||[]).forEach(d=>names.push(normalizeSchool(d.fields&&d.fields.sekolah?d.fields.sekolah.stringValue:"")));
+    token=j.nextPageToken||"";
+  }while(token);
+  return names;
+}
+function renderStats(){
+  const v={
+    peserta:STATE.total,
+    sekolah:STATE.counts?Object.keys(STATE.counts).filter(k=>k!=="Lainnya").length:null,
+    kegiatan:DATA.activities.length,
+    mitra:DATA.partners.length
+  };
+  $("#stats").innerHTML=DATA.stats.map(s=>`
+    <div class="card stat"><div class="ic">${icon(s.icon)}</div><b>${v[s.key]==null?"—":v[s.key]}</b><span>${esc(s.label)}</span></div>`).join("");
+  refreshIcons();
+}
+function renderSchools(){
+  const box=$("#schoolList"), btn=$("#schoolMore"); if(!box) return;
+  let rows;
+  if(STATE.counts){
+    rows=Object.entries(STATE.counts).map(([name,n])=>({name,n}));
+    rows.sort((a,b)=>(a.name==="Lainnya")-(b.name==="Lainnya")||b.n-a.n||a.name.localeCompare(b.name,"id"));
+  }else rows=DATA.standardSchools.map(name=>({name,n:null}));
+  const lim=showAllSchools?rows.length:8;
+  box.innerHTML=rows.slice(0,lim).map((r,i)=>`<div class="school"><span class="no">${i+1}</span><span class="nm">${esc(r.name)}</span><span class="ct">${r.n==null?"—":r.n+" peserta"}</span></div>`).join("");
+  btn.style.display=rows.length>8?"":"none";
+  btn.textContent=showAllSchools?"Tampilkan lebih sedikit":`Lihat semua (${rows.length} sekolah)`;
+}
+function renderSync(){
+  const el=$("#syncChip"); if(!el) return;
+  const m={live:["ok",`Live · ${STATE.time}`],cache:["warn",`Data tersimpan${STATE.time?" · "+STATE.time:""}`],error:["warn","Gagal memuat"],loading:["","Memuat…"]}[STATE.status];
+  el.className="chip "+m[0]; el.textContent=m[1];
+}
+async function refreshStats(){
+  try{
+    const list=await fetchSchools();
+    const counts={}; list.forEach(n=>counts[n]=(counts[n]||0)+1);
+    const d=wibNow();
+    STATE.total=list.length; STATE.counts=counts; STATE.status="live"; STATE.time=`${pad(d.getHours())}:${pad(d.getMinutes())} WIB`;
+    try{localStorage.setItem(CACHE_KEY,JSON.stringify({total:STATE.total,counts,time:STATE.time}))}catch(e){}
+  }catch(e){
+    STATE.status=STATE.counts?"cache":"error";
+  }
+  renderStats(); renderSchools(); renderSync();
+}
+function loadStats(){
+  try{const c=JSON.parse(localStorage.getItem(CACHE_KEY)||"null"); if(c&&c.counts){STATE.total=c.total;STATE.counts=c.counts;STATE.time=c.time||"";STATE.status="cache"}}catch(e){}
+  renderStats(); renderSchools(); renderSync();
+  $("#schoolMore").onclick=()=>{showAllSchools=!showAllSchools;renderSchools()};
+  refreshStats();
+  setInterval(()=>{if(!document.hidden) refreshStats()},DATA.firebase.pollMs);
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden) refreshStats()});
+}
+
 /* ===================== Scroll reveal ===================== */
 let io;
 function observeReveal(){
@@ -719,9 +917,11 @@ function init(){
   const asset = p => (p && !/^(https?:|\/|data:)/.test(p)) ? DATA.assetDir + p : p;
   DATA.activities.forEach(a=>{ a.thumb = asset(a.thumb); a.photos = a.photos.map(asset); });
   DATA.gallery.forEach(g=>{ g.src = asset(g.src); });
+  DATA.partners.forEach(x=>{ x.logo = asset(x.logo); });
   $("#year").textContent=new Date().getFullYear();
   renderLogo(); renderHome(); renderAbout(); renderActs(); renderPeople();
   renderPartners(); renderContacts(); renderRegister(); renderCarousel();
+  renderSchools(); loadStats();
   refreshIcons(); route(); observeReveal();
   tickClock(); setInterval(tickClock,1000); autoSlide(); loadPrayer();
   window.addEventListener("load",()=>setTimeout(()=>$("#loader").classList.add("hide"),500));
