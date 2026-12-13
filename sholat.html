@@ -4,6 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Waktu Sholat</title>
+<meta name="theme-color" content="#0a0f0d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Waktu Sholat">
+<link rel="manifest" id="manifestLink">
+<link rel="icon" type="image/png" id="favLink">
+<link rel="apple-touch-icon" id="appleIcon">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -439,9 +447,241 @@
     100% { box-shadow: 0 0 0 0 rgba(82,183,136,0); }
   }
   .active-prayer { animation: pulse-ring 2s infinite; }
+
+  /* =========================================================
+     MODERN 3D STYLE
+     ========================================================= */
+  body {
+    background:
+      radial-gradient(900px 500px at 15% -10%, rgba(82,183,136,0.18), transparent 60%),
+      radial-gradient(700px 500px at 100% 10%, rgba(200,169,110,0.12), transparent 60%),
+      var(--bg);
+    background-attachment: fixed;
+  }
+  #app { perspective: 1200px; }
+
+  /* Orb dekoratif 3D */
+  #app::before {
+    content: '';
+    position: fixed;
+    top: 90px; right: -60px;
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 25%, #9ff0c4 0%, #52b788 30%, #1b4a36 70%, #07120d 100%);
+    filter: blur(1px);
+    opacity: 0.35;
+    animation: floatOrb 8s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 0;
+  }
+  @keyframes floatOrb {
+    0%,100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-24px) rotate(8deg); }
+  }
+  .app-header, .live-clock-wrap, .next-prayer-banner, .prayer-list, .hijri-wrap, .section-title { position: relative; z-index: 1; }
+
+  .tilt {
+    transform-style: preserve-3d;
+    transition: transform 0.25s ease-out, box-shadow 0.25s ease-out;
+    will-change: transform;
+  }
+
+  .live-clock-wrap {
+    background: linear-gradient(145deg, #1d2a22 0%, #101712 100%);
+    border: 1px solid rgba(255,255,255,0.07);
+    box-shadow:
+      0 1px 0 rgba(255,255,255,0.08) inset,
+      0 -8px 20px rgba(0,0,0,0.35) inset,
+      0 18px 40px rgba(0,0,0,0.55),
+      0 4px 0 #0b110d,
+      0 8px 0 #080d0a;
+  }
+  #liveClock {
+    text-shadow: 0 1px 0 #52b788, 0 2px 0 #3f9b70, 0 3px 0 #2d6a4f, 0 6px 14px rgba(82,183,136,0.45);
+    transform: translateZ(30px);
+  }
+
+  .next-prayer-banner {
+    background: linear-gradient(145deg, #3b8f68 0%, #2d6a4f 45%, #173b2b 100%);
+    border: 1px solid rgba(255,255,255,0.15);
+    box-shadow:
+      0 2px 0 rgba(255,255,255,0.25) inset,
+      0 -10px 24px rgba(0,0,0,0.3) inset,
+      0 20px 40px rgba(45,106,79,0.45),
+      0 5px 0 #153326,
+      0 9px 0 #0e2219;
+  }
+  .next-name, .next-time-badge { transform: translateZ(24px); }
+  .next-time-badge {
+    background: linear-gradient(145deg, rgba(0,0,0,0.35), rgba(0,0,0,0.15));
+    box-shadow: 0 4px 12px rgba(0,0,0,0.35), 0 1px 0 rgba(255,255,255,0.15) inset;
+  }
+
+  .prayer-card {
+    background: linear-gradient(145deg, #18221b 0%, #0f1611 100%);
+    border: 1px solid rgba(255,255,255,0.06);
+    box-shadow:
+      0 1px 0 rgba(255,255,255,0.07) inset,
+      0 10px 24px rgba(0,0,0,0.45),
+      0 3px 0 #0a100c;
+  }
+  .prayer-card:active { transform: translateY(2px) scale(0.99); box-shadow: 0 4px 10px rgba(0,0,0,0.4), 0 1px 0 #0a100c; }
+  .prayer-card.active-prayer {
+    background: linear-gradient(145deg, #223a2c 0%, #14241b 100%);
+    box-shadow:
+      0 1px 0 rgba(255,255,255,0.12) inset,
+      0 14px 32px rgba(45,106,79,0.4),
+      0 4px 0 #0f2218;
+  }
+  .prayer-icon {
+    background: linear-gradient(145deg, #243229, #121a15);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.45), 0 1px 0 rgba(255,255,255,0.1) inset;
+    transform: translateZ(20px);
+  }
+  .hijri-wrap {
+    background: linear-gradient(145deg, #18221b, #0f1611);
+    box-shadow: 0 1px 0 rgba(255,255,255,0.07) inset, 0 10px 24px rgba(0,0,0,0.4), 0 3px 0 #0a100c;
+  }
+  .refresh-btn, .btn-primary, .btn-next {
+    box-shadow: 0 1px 0 rgba(255,255,255,0.2) inset, 0 5px 0 #0f2a1e, 0 10px 20px rgba(0,0,0,0.4);
+    transition: transform .12s, box-shadow .12s;
+  }
+  .refresh-btn:active, .btn-primary:active, .btn-next:active {
+    transform: translateY(4px);
+    box-shadow: 0 1px 0 rgba(255,255,255,0.2) inset, 0 1px 0 #0f2a1e, 0 4px 8px rgba(0,0,0,0.4);
+  }
+  .modal-card {
+    background: linear-gradient(145deg, #18221b, #0e1410);
+    box-shadow: 0 1px 0 rgba(255,255,255,0.08) inset, 0 30px 70px rgba(0,0,0,0.7);
+  }
+  .ob-emoji { filter: drop-shadow(0 14px 18px rgba(0,0,0,0.6)); animation: floatOrb 5s ease-in-out infinite; }
+  .bottom-nav { display: none; }
+
+  /* =========================================================
+     ALERT ONLINE / OFFLINE
+     ========================================================= */
+  #netAlert {
+    position: fixed;
+    top: 0; left: 50%;
+    transform: translate(-50%, -140%);
+    width: calc(100% - 24px);
+    max-width: 440px;
+    margin-top: calc(env(safe-area-inset-top, 0px) + 12px);
+    padding: 14px 18px;
+    border-radius: 18px;
+    display: flex; align-items: center; gap: 12px;
+    z-index: 10000;
+    font-size: 0.88rem; font-weight: 500; color: #fff;
+    transition: transform 0.5s cubic-bezier(0.34,1.56,0.64,1);
+    border: 1px solid rgba(255,255,255,0.18);
+    backdrop-filter: blur(14px);
+  }
+  #netAlert.show { transform: translate(-50%, 0); }
+  #netAlert.offline {
+    background: linear-gradient(145deg, #c0392b, #7b241c);
+    box-shadow: 0 1px 0 rgba(255,255,255,0.3) inset, 0 4px 0 #4a1610, 0 16px 30px rgba(192,57,43,0.45);
+  }
+  #netAlert.online {
+    background: linear-gradient(145deg, #3b8f68, #1b4a36);
+    box-shadow: 0 1px 0 rgba(255,255,255,0.3) inset, 0 4px 0 #0f2a1e, 0 16px 30px rgba(45,106,79,0.5);
+  }
+  #netAlert .net-dot {
+    width: 12px; height: 12px; border-radius: 50%;
+    background: #fff; flex-shrink: 0;
+    animation: netPulse 1.4s infinite;
+  }
+  @keyframes netPulse {
+    0% { box-shadow: 0 0 0 0 rgba(255,255,255,0.7); }
+    100% { box-shadow: 0 0 0 12px rgba(255,255,255,0); }
+  }
+  #netAlert small { display:block; font-weight:400; opacity:.8; font-size:.74rem; margin-top:2px; }
+
+  /* Status chip online/offline di header */
+  .net-chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    margin-top: 6px; padding: 3px 10px;
+    border-radius: 20px; font-size: 0.68rem; font-weight: 600;
+    letter-spacing: .04em;
+    background: rgba(82,183,136,0.12); color: var(--green-light);
+    border: 1px solid rgba(82,183,136,0.3);
+  }
+  .net-chip i { width:6px; height:6px; border-radius:50%; background: currentColor; display:inline-block; }
+  .net-chip.off { background: rgba(231,76,60,0.12); color:#ff8a7a; border-color: rgba(231,76,60,0.35); }
+
+  /* =========================================================
+     BANNER INSTALL PWA
+     ========================================================= */
+  #installBanner {
+    display: none;
+    position: fixed;
+    left: 50%; bottom: 16px;
+    transform: translateX(-50%);
+    width: calc(100% - 24px); max-width: 440px;
+    padding: 14px 16px;
+    border-radius: 20px;
+    align-items: center; gap: 12px;
+    z-index: 9000;
+    background: linear-gradient(145deg, #1f2e25, #101712);
+    border: 1px solid rgba(82,183,136,0.25);
+    box-shadow: 0 1px 0 rgba(255,255,255,0.1) inset, 0 4px 0 #0a100c, 0 20px 40px rgba(0,0,0,0.6);
+    animation: fadeUp .5s ease;
+  }
+  #installBanner.show { display: flex; }
+  #installBanner img { width: 46px; height: 46px; border-radius: 12px; box-shadow: 0 6px 14px rgba(0,0,0,.5); }
+  #installBanner .ib-text { flex:1; font-size:.82rem; line-height:1.35; }
+  #installBanner .ib-text b { display:block; font-size:.92rem; color: var(--gold-light); }
+  #installBanner .ib-text span { color: var(--text-muted); font-size:.74rem; }
+  #installBtn {
+    padding: 10px 16px; border:none; border-radius: 12px; cursor:pointer;
+    background: linear-gradient(145deg, #3b8f68, #1b4a36); color:#fff; font-weight:600; font-size:.82rem;
+    box-shadow: 0 1px 0 rgba(255,255,255,.25) inset, 0 4px 0 #0f2a1e;
+  }
+  #installBtn:active { transform: translateY(3px); box-shadow: 0 1px 0 #0f2a1e; }
+  #installClose { background:none; border:none; color: var(--text-muted); font-size:1.2rem; cursor:pointer; padding:4px; }
+
+  /* Saat dibuka sebagai PWA (standalone) */
+  @media (display-mode: standalone) {
+    .app-header { padding-top: calc(env(safe-area-inset-top, 0px) + 40px); }
+    #installBanner { display: none !important; }
+  }
+  /* Ikon SVG (pengganti emoji) */
+  svg.ic { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; display: block; }
+  .prayer-icon { color: var(--gold-light); }
+  .prayer-icon svg { width: 20px; height: 20px; }
+  .active-prayer .prayer-icon { color: var(--green-light); }
+  .modal-icon { color: var(--green-light); }
+  .modal-icon svg { width: 30px; height: 30px; }
+  .hijri-icon { color: var(--gold-light); }
+  .hijri-icon svg { width: 24px; height: 24px; }
+  .refresh-btn svg { width: 18px; height: 18px; }
+  .notif-banner > span:first-child svg { width: 20px; height: 20px; }
+  .ob-emoji { display:flex; justify-content:center; color: var(--green-light); }
+  .ob-emoji svg { width: 72px; height: 72px; stroke-width: 1.3; }
+  .btn-primary { display:flex; align-items:center; justify-content:center; gap:8px; }
+  .btn-primary svg { width: 18px; height: 18px; }
+  #installClose svg { width: 18px; height: 18px; }
+  .net-ico { width: 26px; height: 26px; flex-shrink:0; }
+  .net-ico svg { width: 26px; height: 26px; stroke-width: 2; }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
 </style>
 </head>
 <body>
+
+<!-- ALERT ONLINE / OFFLINE -->
+<div id="netAlert" role="status" aria-live="polite">
+  <div class="net-ico" id="netIco"></div>
+  <div><span id="netAlertTitle">—</span><small id="netAlertSub"></small></div>
+</div>
+
+<!-- BANNER INSTALL PWA -->
+<div id="installBanner">
+  <img id="installImg" alt="Ikon Waktu Sholat">
+  <div class="ib-text"><b>Pasang Aplikasi</b><span>Tambahkan ke layar utama, buka cepat & bisa offline.</span></div>
+  <button id="installBtn">Pasang</button>
+  <button id="installClose" aria-label="Tutup" data-ic="close"></button>
+</div>
 
 <!-- SALAT SCREEN -->
 <div id="salatScreen">
@@ -453,10 +693,10 @@
 <!-- LOCATION MODAL -->
 <div id="locationModal">
   <div class="modal-card">
-    <div class="modal-icon">📍</div>
+    <div class="modal-icon" data-ic="pin"></div>
     <h2>Izin Lokasi Diperlukan</h2>
     <p>Untuk menampilkan jadwal sholat yang akurat, aplikasi membutuhkan akses ke lokasi Anda saat ini.</p>
-    <button class="btn-primary" onclick="requestLocation()">🗺️ Aktifkan Lokasi</button>
+    <button class="btn-primary" onclick="requestLocation()"><span data-ic="pin" style="display:contents"></span>Aktifkan Lokasi</button>
   </div>
 </div>
 
@@ -466,7 +706,7 @@
   <div class="ob-content" id="obContent"></div>
   <div class="ob-nav">
     <button class="btn-skip" onclick="skipOnboarding()">Lewati</button>
-    <button class="btn-next" id="obNextBtn" onclick="nextOnboarding()">Lanjut →</button>
+    <button class="btn-next" id="obNextBtn" onclick="nextOnboarding()">Lanjut</button>
   </div>
 </div>
 
@@ -483,18 +723,19 @@
       <div>
         <div class="city-name" id="cityName">—</div>
         <div class="header-date" id="headerDate">—</div>
+        <div class="net-chip" id="netChip"><i></i><span>Online</span></div>
       </div>
-      <button class="refresh-btn" onclick="refreshData()" title="Perbarui">↻</button>
+      <button class="refresh-btn" onclick="refreshData()" title="Perbarui" data-ic="refresh"></button>
     </div>
   </div>
 
   <div id="notifBanner" class="notif-banner" onclick="requestNotifPermission()">
-    <span>🔔</span>
+    <span data-ic="bell"></span>
     <span>Aktifkan notifikasi adzan 10 menit sebelum waktu sholat</span>
   </div>
 
   <div class="hijri-wrap">
-    <div class="hijri-icon">🌙</div>
+    <div class="hijri-icon" data-ic="moon"></div>
     <div>
       <div class="hijri-date" id="hijriDate">—</div>
       <div class="hijri-text">Kalender Hijriyah</div>
@@ -525,19 +766,82 @@
 <div id="toast"></div>
 
 <script>
+// ===== IKON SVG =====
+const IC_PATHS = {
+  sunrise:'<path d="M12 2v6M4.93 10.93l1.41 1.41M2 18h2M20 18h2M19.07 10.93l-1.41 1.41M22 22H2M8 6l4-4 4 4M16 18a4 4 0 0 0-8 0"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>',
+  cloudsun:'<path d="M12 2v2M4.93 4.93l1.41 1.41M20 12h2M19.07 4.93l-1.41 1.41M15.95 12.65a4 4 0 0 0-5.93-4.13M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z"/>',
+  sunset:'<path d="M12 10V2M4.93 10.93l1.41 1.41M2 18h2M20 18h2M19.07 10.93l-1.41 1.41M22 22H2M16 6l-4 4-4-4M16 18a4 4 0 0 0-8 0"/>',
+  moon:'<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
+  pin:'<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
+  bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+  mosque:'<path d="M3 21h18M5 21v-8a7 7 0 0 1 14 0v8M12 3v3M9 21v-4a3 3 0 0 1 6 0v4"/>',
+  night:'<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/><path d="M17 3v4M15 5h4"/>',
+  refresh:'<path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5"/>',
+  close:'<path d="M18 6 6 18M6 6l12 12"/>',
+  wifi:'<path d="M5 13a10 10 0 0 1 14 0M8.5 16.4a5 5 0 0 1 7 0M2 8.8a15 15 0 0 1 20 0M12 20h.01"/>',
+  wifioff:'<path d="M12 20h.01M8.5 16.4a5 5 0 0 1 7 0M2 8.8a15 15 0 0 1 4.2-2.7M22 8.8a15 15 0 0 0-5.6-3M5 12.9a10 10 0 0 1 5.2-2.7M19 12.9a10 10 0 0 0-2.4-1.7M2 2l20 20"/>'
+};
+const ic = n => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${IC_PATHS[n]}</svg>`;
+document.querySelectorAll('[data-ic]').forEach(el => { el.innerHTML = ic(el.dataset.ic) + el.innerHTML; });
+
+// ===== PWA: IKON, MANIFEST (SEMUA DI SATU FILE) =====
+function drawIcon(size, maskable) {
+  const c = document.createElement('canvas'); c.width = c.height = size;
+  const x = c.getContext('2d'), cx = size/2, cy = size/2;
+  x.fillStyle = '#0a0f0d'; x.fillRect(0,0,size,size);
+  let g = x.createRadialGradient(cx, size*0.35, 0, cx, size*0.35, size*0.8);
+  g.addColorStop(0,'rgba(82,183,136,0.35)'); g.addColorStop(1,'rgba(10,15,13,0)');
+  x.fillStyle = g; x.fillRect(0,0,size,size);
+  const R = size * (maskable ? 0.28 : 0.36);
+  x.save(); x.shadowColor = 'rgba(0,0,0,0.6)'; x.shadowBlur = size*0.05; x.shadowOffsetY = size*0.03;
+  g = x.createRadialGradient(cx-R*0.35, cy-R*0.4, R*0.05, cx, cy, R);
+  g.addColorStop(0,'#b6f5d2'); g.addColorStop(0.4,'#52b788'); g.addColorStop(0.85,'#1b4a36'); g.addColorStop(1,'#0c2419');
+  x.fillStyle = g; x.beginPath(); x.arc(cx, cy, R, 0, Math.PI*2); x.fill(); x.restore();
+  const o = document.createElement('canvas'); o.width = o.height = size;
+  const k = o.getContext('2d'), rc = R*0.58;
+  k.fillStyle = '#e8c98e'; k.beginPath(); k.arc(cx, cy, rc, 0, Math.PI*2); k.fill();
+  k.globalCompositeOperation = 'destination-out';
+  k.beginPath(); k.arc(cx+rc*0.5, cy-rc*0.1, rc*0.85, 0, Math.PI*2); k.fill();
+  x.save(); x.shadowColor = 'rgba(0,0,0,0.5)'; x.shadowBlur = size*0.02; x.shadowOffsetY = size*0.01;
+  x.drawImage(o,0,0); x.restore();
+  return c.toDataURL('image/png');
+}
+const ICON192 = drawIcon(192), ICON512 = drawIcon(512), ICONMASK = drawIcon(512, true);
+document.getElementById('favLink').href = ICON192;
+document.getElementById('appleIcon').href = ICON192;
+document.getElementById('installImg').src = ICON192;
+try {
+  const base = location.href.split('#')[0].split('?')[0];
+  const manifest = {
+    name: 'Waktu Sholat', short_name: 'Sholat',
+    description: 'Jadwal sholat real-time berbasis lokasi dengan notifikasi adzan.',
+    start_url: base, scope: base.slice(0, base.lastIndexOf('/') + 1),
+    display: 'standalone', orientation: 'portrait',
+    background_color: '#0a0f0d', theme_color: '#0a0f0d', lang: 'id',
+    icons: [
+      { src: ICON192, sizes: '192x192', type: 'image/png', purpose: 'any' },
+      { src: ICON512, sizes: '512x512', type: 'image/png', purpose: 'any' },
+      { src: ICONMASK, sizes: '512x512', type: 'image/png', purpose: 'maskable' }
+    ]
+  };
+  document.getElementById('manifestLink').href =
+    URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' }));
+} catch(e) {}
+
 const PRAYERS = [
-  { key:'fajr',    name:'Subuh',   arabic:'الفجر',    en:'Fajr',    icon:'🌅' },
-  { key:'dhuhr',   name:'Dzuhur',  arabic:'الظهر',    en:'Dhuhr',   icon:'☀️' },
-  { key:'asr',     name:'Ashar',   arabic:'العصر',    en:'Asr',     icon:'🌤️' },
-  { key:'maghrib', name:'Maghrib', arabic:'المغرب',   en:'Maghrib', icon:'🌇' },
-  { key:'isha',    name:'Isya',    arabic:'العشاء',   en:"Isha'a",  icon:'🌙' },
+  { key:'fajr',    name:'Subuh',   arabic:'الفجر',    en:'Fajr',    icon:ic('sunrise') },
+  { key:'dhuhr',   name:'Dzuhur',  arabic:'الظهر',    en:'Dhuhr',   icon:ic('sun') },
+  { key:'asr',     name:'Ashar',   arabic:'العصر',    en:'Asr',     icon:ic('cloudsun') },
+  { key:'maghrib', name:'Maghrib', arabic:'المغرب',   en:'Maghrib', icon:ic('sunset') },
+  { key:'isha',    name:'Isya',    arabic:'العشاء',   en:"Isha'a",  icon:ic('moon') },
 ];
 
 const ONBOARDING = [
-  { emoji:'🕌', title:'Selamat Datang', text:'Aplikasi jadwal sholat berbasis lokasi real-time. Akurat, cantik, dan penuh fitur untuk membantu ibadah Anda.' },
-  { emoji:'📍', title:'Lokasi Otomatis', text:'Jadwal sholat dihitung berdasarkan koordinat GPS Anda. Pastikan izin lokasi diaktifkan agar jadwal tepat sasaran.' },
-  { emoji:'🔔', title:'Notifikasi Adzan', text:'Dapatkan pengingat 10 menit sebelum setiap waktu sholat. Aktifkan notifikasi browser agar tidak terlewat.' },
-  { emoji:'🌑', title:'Mode Sholat', text:'5 menit setelah adzan, layar otomatis menjadi hitam dengan jam real-time — tanda saatnya khusyu\' beribadah.' },
+  { emoji:ic('mosque'), title:'Selamat Datang', text:'Aplikasi jadwal sholat berbasis lokasi real-time. Akurat, cantik, dan penuh fitur untuk membantu ibadah Anda.' },
+  { emoji:ic('pin'), title:'Lokasi Otomatis', text:'Jadwal sholat dihitung berdasarkan koordinat GPS Anda. Pastikan izin lokasi diaktifkan agar jadwal tepat sasaran.' },
+  { emoji:ic('bell'), title:'Notifikasi Adzan', text:'Dapatkan pengingat 10 menit sebelum setiap waktu sholat. Aktifkan notifikasi browser agar tidak terlewat.' },
+  { emoji:ic('night'), title:'Mode Sholat', text:'5 menit setelah adzan, layar otomatis menjadi hitam dengan jam real-time — tanda saatnya khusyu\' beribadah.' },
 ];
 
 let prayerTimes = {};
@@ -578,7 +882,7 @@ function renderOb() {
   content.style.animation = 'none';
   requestAnimationFrame(() => { content.style.animation = 'fadeUp 0.5s ease'; });
   const btn = document.getElementById('obNextBtn');
-  btn.textContent = currentOb === ONBOARDING.length-1 ? 'Mulai ✓' : 'Lanjut →';
+  btn.textContent = currentOb === ONBOARDING.length-1 ? 'Mulai' : 'Lanjut';
 }
 function nextOnboarding() {
   if (currentOb < ONBOARDING.length-1) {
@@ -649,14 +953,15 @@ async function fetchData() {
     scheduleNotifications();
   } catch(e) {
     hideLoading();
-    showToast('❌ Gagal mengambil data. Coba lagi.');
-    setTimeout(() => { showLoading(); fetchData(); }, 3000);
+    if (!navigator.onLine && (prayerTimes.fajr || loadCacheIfOffline())) return;
+    showToast('Gagal mengambil data. Coba lagi.');
+    if (navigator.onLine) setTimeout(() => { showLoading(); fetchData(); }, 3000);
   }
 }
 
 function refreshData() {
   showLoading();
-  showToast('🔄 Memperbarui jadwal...');
+  showToast('Memperbarui jadwal...');
   fetchData();
 }
 
@@ -824,13 +1129,13 @@ function requestNotifPermission() {
   Notification.permission === 'granted' ? handleNotifGranted() :
     Notification.requestPermission().then(p => {
       if (p === 'granted') handleNotifGranted();
-      else showToast('❌ Izin notifikasi ditolak');
+      else showToast('Izin notifikasi ditolak');
     });
 }
 function handleNotifGranted() {
   notifGranted = true;
   document.getElementById('notifBanner').classList.add('hidden');
-  showToast('✅ Notifikasi adzan diaktifkan!');
+  showToast('Notifikasi adzan diaktifkan');
   scheduleNotifications();
 }
 
@@ -846,9 +1151,10 @@ function scheduleNotifications() {
     if (diff > 0 && diff < 24*3600*1000) {
       clearTimeout(scheduledNotifs[p.key]);
       scheduledNotifs[p.key] = setTimeout(() => {
-        new Notification(`🕌 ${p.name} dalam 10 menit`, {
+        new Notification(`${p.name} dalam 10 menit`, {
           body: `Waktu ${p.name} pukul ${formatTime(t)}. Bersiaplah untuk sholat.`,
-          icon: '🕌',
+          icon: ICON192,
+          badge: ICON192,
           tag: p.key,
         });
       }, diff);
@@ -876,8 +1182,108 @@ function showToast(msg) {
   setTimeout(() => t.classList.remove('show'), 3000);
 }
 
+// ===== 3D TILT =====
+function applyTilt() {
+  document.querySelectorAll('.live-clock-wrap, .next-prayer-banner, .prayer-card, .hijri-wrap').forEach(el => {
+    if (el.dataset.tilt) return;
+    el.dataset.tilt = '1';
+    el.classList.add('tilt');
+    const max = el.classList.contains('prayer-card') ? 5 : 8;
+    el.addEventListener('pointermove', e => {
+      const r = el.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      el.style.transform = `rotateX(${(-y*max).toFixed(2)}deg) rotateY(${(x*max).toFixed(2)}deg) translateZ(6px)`;
+    });
+    ['pointerleave','pointerup','pointercancel'].forEach(ev =>
+      el.addEventListener(ev, () => { el.style.transform = ''; }));
+  });
+}
+const _renderPrayers = renderPrayers;
+renderPrayers = function() { _renderPrayers(); applyTilt(); };
+
+// ===== OFFLINE CACHE =====
+const _fetchData = fetchData;
+fetchData = async function() {
+  await _fetchData();
+  if (prayerTimes.fajr) {
+    try {
+      localStorage.setItem('cache_times', JSON.stringify({
+        date: new Date().toDateString(), prayerTimes, city: userCity,
+        hijri: document.getElementById('hijriDate').textContent
+      }));
+    } catch(e) {}
+  }
+};
+function loadCacheIfOffline() {
+  if (navigator.onLine) return false;
+  try {
+    const c = JSON.parse(localStorage.getItem('cache_times') || 'null');
+    if (c && c.date === new Date().toDateString()) {
+      prayerTimes = c.prayerTimes; userCity = c.city;
+      document.getElementById('cityName').textContent = c.city;
+      document.getElementById('hijriDate').textContent = c.hijri;
+      hideLoading(); showApp(); startClock();
+      return true;
+    }
+  } catch(e) {}
+  return false;
+}
+
+// ===== ALERT ONLINE / OFFLINE =====
+let netAlertTimer = null;
+function setNetStatus(online, initial) {
+  const chip = document.getElementById('netChip');
+  chip.className = 'net-chip' + (online ? '' : ' off');
+  chip.querySelector('span').textContent = online ? 'Online' : 'Offline';
+  if (initial && online) return;
+  const el = document.getElementById('netAlert');
+  el.className = (online ? 'online' : 'offline');
+  document.getElementById('netIco').innerHTML = ic(online ? 'wifi' : 'wifioff');
+  document.getElementById('netAlertTitle').textContent = online ? 'Kembali Online' : 'Anda Sedang Offline';
+  document.getElementById('netAlertSub').textContent = online
+    ? 'Koneksi internet tersambung. Jadwal diperbarui otomatis.'
+    : 'Jadwal tersimpan tetap tampil, pembaruan ditunda.';
+  requestAnimationFrame(() => el.classList.add('show'));
+  clearTimeout(netAlertTimer);
+  if (online) netAlertTimer = setTimeout(() => el.classList.remove('show'), 3500);
+  if (navigator.vibrate) navigator.vibrate(online ? 60 : [80,60,80]);
+}
+window.addEventListener('online',  () => { setNetStatus(true);  if (userLat) fetchData(); });
+window.addEventListener('offline', () => setNetStatus(false));
+document.getElementById('netAlert').addEventListener('click', () =>
+  document.getElementById('netAlert').classList.remove('show'));
+
+// ===== PWA: INSTALL =====
+let deferredPrompt = null;
+const isStandalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  if (!isStandalone && !localStorage.getItem('install_dismissed'))
+    setTimeout(() => document.getElementById('installBanner').classList.add('show'), 2500);
+});
+document.getElementById('installBtn').addEventListener('click', async () => {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  await deferredPrompt.userChoice;
+  deferredPrompt = null;
+  document.getElementById('installBanner').classList.remove('show');
+});
+document.getElementById('installClose').addEventListener('click', () => {
+  document.getElementById('installBanner').classList.remove('show');
+  localStorage.setItem('install_dismissed', '1');
+});
+window.addEventListener('appinstalled', () => {
+  document.getElementById('installBanner').classList.remove('show');
+  showToast('Aplikasi berhasil dipasang');
+});
+
 // ===== START =====
+setNetStatus(navigator.onLine, true);
+if (!navigator.onLine) setTimeout(() => setNetStatus(false), 600);
 init();
+if (!navigator.onLine) setTimeout(loadCacheIfOffline, 300);
 </script>
 </body>
 </html>
