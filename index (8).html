@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f3ff">
+<title>FARIS Sragen</title>
+<meta name="description" content="Forum Komunikasi Rohis Sragen (FARIS)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+:root{
+  --bg:#f6f3ff; --surface:#ffffff; --lav:#e9e2ff; --lav-2:#d6c9ff; --purple:#7c5cdb; --purple-d:#5b3fb8;
+  --peach:#ffe3d6; --peach-d:#f08a5d; --ink:#2b2542; --muted:#7d7796; --line:#ece7fa;
+  --r:24px; --shadow:0 8px 24px rgba(124,92,219,.09);
+  --nav-h:76px; --side-w:248px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito',system-ui,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;overflow-x:hidden;line-height:1.55}
+h1,h2,h3,h4{font-family:'Poppins',sans-serif;line-height:1.25}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+a{color:inherit;text-decoration:none}
+svg.lucide{width:20px;height:20px;stroke-width:2}
+img{max-width:100%;display:block}
+
+/* Loader */
+#loader{position:fixed;inset:0;background:var(--bg);display:grid;place-items:center;z-index:999;transition:opacity .5s,visibility .5s}
+#loader.hide{opacity:0;visibility:hidden}
+#loader .box{text-align:center}
+#loader svg.mascot{width:120px;height:120px;animation:bob 1.2s ease-in-out infinite}
+#loader p{font-family:'Poppins';font-weight:600;color:var(--purple);margin-top:10px;letter-spacing:.5px}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:10px}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--lav-2);animation:dot 1s infinite}
+.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes dot{50%{background:var(--purple);transform:translateY(-4px)}}
+@keyframes bob{50%{transform:translateY(-8px)}}
+
+/* Layout */
+.app{display:flex;min-height:100vh}
+.sidebar{display:none}
+main{flex:1;min-width:0;padding:0 18px calc(var(--nav-h) + 28px + env(safe-area-inset-bottom));max-width:760px;margin:0 auto;width:100%}
+.page{display:none;animation:fade .4s ease}
+.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* Header */
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:18px 0 10px;position:sticky;top:0;background:linear-gradient(var(--bg) 78%,transparent);z-index:20}
+.brand{display:flex;align-items:center;gap:10px}
+.brand .logo{width:42px;height:42px;border-radius:14px;background:var(--lav);display:grid;place-items:center;overflow:hidden}
+.brand .logo svg,.brand .logo img{width:30px;height:30px;object-fit:contain}
+.brand b{font-family:'Poppins';font-size:1.05rem;display:block;line-height:1.1}
+.brand small{color:var(--muted);font-size:.75rem;font-weight:600}
+.iconbtn{width:42px;height:42px;border-radius:14px;background:var(--surface);box-shadow:var(--shadow);display:grid;place-items:center;color:var(--purple)}
+
+/* Cards & bits */
+.card{background:var(--surface);border-radius:var(--r);padding:18px;box-shadow:var(--shadow);border:1px solid var(--line)}
+.section{margin-top:26px}
+.sec-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.sec-title h2{font-size:1.1rem}
+.sec-title a,.sec-title button{font-size:.82rem;font-weight:700;color:var(--purple)}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:var(--lav);color:var(--purple-d);font-size:.78rem;font-weight:700}
+.chip.peach{background:var(--peach);color:#b4562a}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:16px;background:var(--purple);color:#fff;font-weight:700;font-size:.92rem;transition:transform .15s,background .2s}
+.btn:active{transform:scale(.96)}
+.btn:hover{background:var(--purple-d)}
+.btn.soft{background:var(--lav);color:var(--purple-d)}
+.btn.soft:hover{background:var(--lav-2)}
+.btn.block{width:100%}
+.muted{color:var(--muted)}
+.note{font-size:.82rem;color:var(--muted);background:var(--peach);padding:10px 14px;border-radius:14px;margin-top:12px}
+
+/* Hero */
+.hero{background:var(--lav);border-radius:28px;padding:22px 20px;display:grid;grid-template-columns:1fr 120px;gap:8px;align-items:center;position:relative;overflow:hidden}
+.hero h1{font-size:1.35rem;margin:8px 0 8px}
+.hero p{font-size:.9rem;color:#5d5580}
+.hero .mascot{width:120px;height:120px;animation:bob 3s ease-in-out infinite}
+.hero .btns{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.hero::after{content:"";position:absolute;right:-30px;top:-30px;width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.5);z-index:0}
+.hero>*{position:relative;z-index:1}
+
+/* Widgets */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.clock{background:var(--purple);color:#fff;border:0}
+.clock .time{font-family:'Poppins';font-weight:700;font-size:1.9rem;letter-spacing:1px;margin-top:4px}
+.clock .date{font-size:.8rem;opacity:.85}
+.clock .lbl{display:flex;align-items:center;gap:6px;font-size:.78rem;font-weight:700;opacity:.9}
+.prayer{padding:14px}
+.prayer .lbl{display:flex;align-items:center;gap:6px;font-size:.78rem;font-weight:700;color:var(--purple)}
+.prayer .next{font-family:'Poppins';font-weight:700;font-size:1.15rem;margin-top:4px}
+.prayer .nt{font-size:.78rem;color:var(--muted)}
+.prayer-list{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:12px}
+.prayer-list div{text-align:center;padding:10px 4px;border-radius:16px;background:var(--bg);font-size:.72rem;font-weight:700;color:var(--muted)}
+.prayer-list div b{display:block;font-family:'Poppins';font-size:.82rem;color:var(--ink);margin-top:2px}
+.prayer-list div.on{background:var(--lav);color:var(--purple-d)}
+.prayer-list div.on b{color:var(--purple-d)}
+.stat{padding:14px;text-align:center}
+.stat .ic{width:40px;height:40px;border-radius:14px;display:grid;place-items:center;margin:0 auto 8px;background:var(--lav);color:var(--purple)}
+.stat:nth-child(even) .ic{background:var(--peach);color:var(--peach-d)}
+.stat b{font-family:'Poppins';font-size:1.3rem;display:block}
+.stat span{font-size:.78rem;color:var(--muted);font-weight:600}
+
+/* Carousel */
+.carousel{position:relative;border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);background:var(--surface)}
+.track{display:flex;transition:transform .5s ease}
+.slide{min-width:100%;aspect-ratio:16/10;position:relative;background:var(--lav);display:grid;place-items:center}
+.slide img{width:100%;height:100%;object-fit:cover}
+.slide .cap{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.92);padding:6px 12px;border-radius:12px;font-size:.78rem;font-weight:700}
+.ph{display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--purple);font-weight:700;font-size:.8rem;text-align:center;padding:12px}
+.ph svg.mascot{width:64px;height:64px;opacity:.9}
+.cdots{display:flex;gap:6px;justify-content:center;padding:10px}
+.cdots button{width:8px;height:8px;border-radius:50%;background:var(--lav-2);transition:.3s}
+.cdots button.on{width:22px;border-radius:8px;background:var(--purple)}
+.cbtn{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.9);display:grid;place-items:center;color:var(--purple);box-shadow:var(--shadow)}
+.cbtn.l{left:10px}.cbtn.r{right:10px}
+
+/* Activity cards */
+.acts{display:grid;gap:14px}
+.act{display:flex;gap:14px;padding:12px;align-items:stretch}
+.act .th{width:96px;min-height:96px;border-radius:18px;background:var(--lav);overflow:hidden;flex-shrink:0;display:grid;place-items:center;color:var(--purple)}
+.act .th img{width:100%;height:100%;object-fit:cover}
+.act .bd{display:flex;flex-direction:column;justify-content:space-between;min-width:0;flex:1}
+.act h3{font-size:.98rem}
+.act p{font-size:.82rem;color:var(--muted);margin:2px 0 8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.act .row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.act .btn{padding:8px 14px;font-size:.8rem;border-radius:12px}
+.hl{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 10px;margin:0 -18px;padding-left:18px;padding-right:18px;scrollbar-width:none}
+.hl::-webkit-scrollbar{display:none}
+.hl .card{min-width:78%;scroll-snap-align:start;padding:14px}
+.hl .ic{width:44px;height:44px;border-radius:15px;background:var(--lav);color:var(--purple);display:grid;place-items:center;margin-bottom:10px}
+.hl h3{font-size:.95rem}.hl p{font-size:.82rem;color:var(--muted);margin:2px 0 10px}
+
+/* Tentang */
+.pagehead{padding:8px 0 4px}
+.pagehead h1{font-size:1.4rem}
+.pagehead p{color:var(--muted);font-size:.9rem}
+.vals{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.val{text-align:center;padding:18px 12px}
+.val .ic{width:52px;height:52px;border-radius:18px;display:grid;place-items:center;margin:0 auto 10px;background:var(--lav);color:var(--purple)}
+.val:nth-child(2) .ic{background:var(--peach);color:var(--peach-d)}
+.val:nth-child(3) .ic{background:var(--peach);color:var(--peach-d)}
+.val h3{font-size:.95rem}
+.val p{font-size:.78rem;color:var(--muted);margin-top:4px}
+.list{list-style:none;display:grid;gap:8px;margin-top:8px}
+.list li{display:flex;gap:10px;align-items:flex-start;font-size:.9rem}
+.list li svg{flex-shrink:0;color:var(--purple);margin-top:3px;width:16px;height:16px}
+.empty{font-size:.85rem;color:var(--muted);font-style:italic}
+
+/* Pengurus */
+.people{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.person{text-align:center;padding:18px 10px}
+.person .av{width:84px;height:84px;border-radius:50%;margin:0 auto 10px;background:var(--lav);display:grid;place-items:center;overflow:hidden;border:3px solid #fff;box-shadow:var(--shadow)}
+.person .av img{width:100%;height:100%;object-fit:cover}
+.person .av svg.mascot{width:54px;height:54px}
+.person h3{font-size:.92rem}
+.person span.role{display:inline-block;margin-top:4px;font-size:.74rem;font-weight:700;color:var(--purple-d);background:var(--lav);padding:3px 10px;border-radius:999px}
+.person p{font-size:.76rem;color:var(--muted);margin-top:6px}
+
+/* Detail */
+.back{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--purple);padding:14px 0 6px}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.gallery .g{aspect-ratio:1;border-radius:18px;background:var(--lav);overflow:hidden;display:grid;place-items:center}
+.gallery img{width:100%;height:100%;object-fit:cover}
+.cover{aspect-ratio:16/9;border-radius:var(--r);background:var(--lav);overflow:hidden;display:grid;place-items:center;margin-top:6px}
+.cover img{width:100%;height:100%;object-fit:cover}
+
+/* Profil tabs */
+.tabs{display:flex;gap:6px;background:var(--surface);padding:5px;border-radius:18px;box-shadow:var(--shadow);margin:14px 0;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:1;white-space:nowrap;padding:10px 14px;border-radius:14px;font-weight:700;font-size:.84rem;color:var(--muted);transition:.2s}
+.tabs button.on{background:var(--lav);color:var(--purple-d)}
+.tabpane{display:none;animation:fade .35s ease}
+.tabpane.on{display:block}
+.partners{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.partner{aspect-ratio:3/2;background:#fff;border-radius:20px;border:1px solid var(--line);display:grid;place-items:center;padding:14px;box-shadow:var(--shadow);text-align:center;font-size:.8rem;font-weight:700;color:var(--muted)}
+.partner img{max-height:100%;object-fit:contain}
+.contacts{display:grid;gap:12px}
+.contact{display:flex;align-items:center;gap:14px;padding:14px;transition:transform .15s}
+.contact:active{transform:scale(.98)}
+.contact .ic{width:46px;height:46px;border-radius:16px;display:grid;place-items:center;background:var(--lav);color:var(--purple)}
+.contact b{display:block;font-family:'Poppins';font-size:.92rem}
+.contact small{color:var(--muted)}
+.contact>svg:last-child{margin-left:auto;color:var(--lav-2)}
+.steps{counter-reset:s;display:grid;gap:10px;margin:10px 0 16px}
+.steps li{list-style:none;display:flex;gap:12px;align-items:flex-start;font-size:.9rem}
+.steps li::before{counter-increment:s;content:counter(s);flex-shrink:0;width:26px;height:26px;border-radius:50%;background:var(--lav);color:var(--purple-d);font-weight:800;font-size:.8rem;display:grid;place-items:center}
+
+footer{margin-top:34px;text-align:center;color:var(--muted);font-size:.78rem;padding-bottom:10px}
+footer svg.mascot{width:36px;height:36px;margin:0 auto 6px}
+
+/* Bottom nav */
+.bottomnav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-radius:26px 26px 0 0;box-shadow:0 -8px 28px rgba(124,92,219,.12);display:flex;justify-content:space-around;padding:10px 8px calc(10px + env(safe-area-inset-bottom));z-index:50}
+.bottomnav button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:.66rem;font-weight:700;color:var(--muted);padding:7px 0;border-radius:18px;flex:1;max-width:84px;transition:.25s}
+.bottomnav button.on{background:var(--lav);color:var(--purple-d)}
+
+.fab{position:fixed;right:16px;bottom:calc(var(--nav-h) + 16px + env(safe-area-inset-bottom));width:52px;height:52px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 8px 20px rgba(37,211,102,.4);z-index:40;transition:transform .2s}
+.fab:active{transform:scale(.92)}
+.fab svg{width:26px;height:26px}
+
+.toast{position:fixed;left:50%;bottom:calc(var(--nav-h) + 80px);transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:10px 18px;border-radius:14px;font-size:.84rem;font-weight:600;opacity:0;pointer-events:none;transition:.3s;z-index:90;max-width:88vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* Desktop */
+@media (min-width:900px){
+  .bottomnav{display:none}
+  .sidebar{display:flex;flex-direction:column;width:var(--side-w);position:fixed;top:0;bottom:0;left:0;background:#fff;padding:24px 16px;border-right:1px solid var(--line);z-index:60}
+  .sidebar .brand{padding:0 8px 24px}
+  .sidebar nav{display:grid;gap:6px}
+  .sidebar nav button{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;font-weight:700;color:var(--muted);text-align:left;transition:.2s}
+  .sidebar nav button:hover{background:var(--bg)}
+  .sidebar nav button.on{background:var(--lav);color:var(--purple-d)}
+  .sidebar .side-card{margin-top:auto;background:var(--lav);border-radius:20px;padding:16px;text-align:center;font-size:.8rem;color:var(--purple-d);font-weight:700}
+  .sidebar .side-card svg.mascot{width:64px;height:64px;margin:0 auto 6px}
+  .app{padding-left:var(--side-w)}
+  main{max-width:1040px;padding:0 36px 48px}
+  .topbar .brand{visibility:hidden}
+  .fab{bottom:24px;right:24px}
+  .toast{bottom:40px}
+  .hero{grid-template-columns:1fr 220px;padding:36px}
+  .hero h1{font-size:2rem}
+  .hero .mascot{width:200px;height:200px}
+  .home-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .home-grid .section{margin-top:0}
+  .acts{grid-template-columns:1fr 1fr}
+  .hl .card{min-width:320px}
+  .hl{margin:0;padding-left:2px}
+  .vals{grid-template-columns:repeat(4,1fr)}
+  .people{grid-template-columns:repeat(4,1fr)}
+  .partners{grid-template-columns:repeat(4,1fr)}
+  .contacts{grid-template-columns:1fr 1fr}
+  .gallery{grid-template-columns:repeat(3,1fr)}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- Mascot symbol (dipakai ulang di seluruh halaman) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mascot" viewBox="0 0 120 120">
+    <ellipse cx="60" cy="108" rx="28" ry="5" fill="#d6c9ff" opacity=".6"/>
+    <path d="M30 56c0-22 13-38 30-38s30 16 30 38v22c0 10-12 20-30 20S30 88 30 78z" fill="#fff" stroke="#7c5cdb" stroke-width="3"/>
+    <path d="M26 54c2-24 16-38 34-38s32 14 34 38c-8-10-20-14-34-14S34 44 26 54z" fill="#7c5cdb"/>
+    <path d="M60 16c6 0 12 2 16 6-4 8-14 12-32 12 2-10 8-18 16-18z" fill="#d6c9ff"/>
+    <circle cx="48" cy="68" r="4.5" fill="#2b2542"/><circle cx="72" cy="68" r="4.5" fill="#2b2542"/>
+    <circle cx="49.5" cy="66.5" r="1.4" fill="#fff"/><circle cx="73.5" cy="66.5" r="1.4" fill="#fff"/>
+    <ellipse cx="41" cy="77" rx="6" ry="4" fill="#ffc6ae"/><ellipse cx="79" cy="77" rx="6" ry="4" fill="#ffc6ae"/>
+    <path d="M54 79q6 6 12 0" fill="none" stroke="#2b2542" stroke-width="3" stroke-linecap="round"/>
+    <path d="M60 92l4 5-4 5-4-5z" fill="#f08a5d" opacity="0"/>
+  </symbol>
+</svg>
+
+<div id="loader"><div class="box">
+  <svg class="mascot"><use href="#mascot"/></svg>
+  <p>FARIS Sragen</p>
+  <div class="dots"><i></i><i></i><i></i></div>
+</div></div>
+
+<div class="app">
+  <!-- Sidebar (desktop) -->
+  <aside class="sidebar">
+    <div class="brand"><div class="logo" data-logo></div><div><b>FARIS</b><small>Sragen</small></div></div>
+    <nav id="sidenav"></nav>
+    <div class="side-card"><svg class="mascot"><use href="#mascot"/></svg>Forum Komunikasi<br>Rohis Sragen</div>
+  </aside>
+
+  <main>
+    <header class="topbar">
+      <div class="brand"><div class="logo" data-logo></div><div><b>FARIS</b><small id="greet">Halo!</small></div></div>
+      <button class="iconbtn" id="shareBtn" aria-label="Bagikan"><i data-lucide="share-2"></i></button>
+    </header>
+
+    <!-- HOME -->
+    <section class="page" id="page-home">
+      <div class="hero">
+        <div>
+          <span class="chip"><i data-lucide="sparkles" style="width:14px;height:14px"></i> FARIS Sragen</span>
+          <h1>Selamat Datang di FARIS Sragen</h1>
+          <p id="heroDesc"></p>
+          <div class="btns">
+            <button class="btn" data-go="kegiatan"><i data-lucide="calendar-heart"></i> Lihat Kegiatan</button>
+            <button class="btn soft" data-go="profil" data-tab="daftar">Gabung</button>
+          </div>
+        </div>
+        <svg class="mascot"><use href="#mascot"/></svg>
+      </div>
+
+      <div class="grid2 section reveal">
+        <div class="card clock">
+          <div class="lbl"><i data-lucide="clock" style="width:15px;height:15px"></i> Waktu (WIB)</div>
+          <div class="time" id="clock">--:--:--</div>
+          <div class="date" id="date">—</div>
+        </div>
+        <div class="card prayer">
+          <div class="lbl"><i data-lucide="moon-star" style="width:15px;height:15px"></i> Salat berikutnya</div>
+          <div class="next" id="nextPrayer">—</div>
+          <div class="nt" id="nextIn">Memuat jadwal…</div>
+        </div>
+      </div>
+      <div class="card section reveal" style="padding:14px">
+        <div class="lbl" style="display:flex;align-items:center;gap:6px;font-size:.78rem;font-weight:700;color:var(--purple)"><i data-lucide="calendar-clock" style="width:15px;height:15px"></i> Jadwal Salat Sragen Hari Ini</div>
+        <div class="prayer-list" id="prayerList"></div>
+        <div class="muted" style="font-size:.7rem;margin-top:8px" id="prayerSrc"></div>
+      </div>
+
+      <div class="section reveal">
+        <div class="sec-title"><h2>Tentang Organisasi</h2><button data-go="tentang">Selengkapnya</button></div>
+        <div class="card"><p id="orgInfo" style="font-size:.92rem"></p></div>
+      </div>
+
+      <div class="section reveal">
+        <div class="sec-title"><h2>Statistik</h2></div>
+        <div class="grid2" id="stats"></div>
+      </div>
+
+      <div class="section reveal">
+        <div class="sec-title"><h2>Kegiatan Terbaru</h2><button data-go="kegiatan">Semua</button></div>
+        <div class="hl" id="highlights"></div>
+      </div>
+
+      <div class="section reveal">
+        <div class="sec-title"><h2>Dokumentasi</h2></div>
+        <div class="carousel" id="carousel">
+          <div class="track" id="track"></div>
+          <button class="cbtn l" aria-label="Sebelumnya" id="prev"><i data-lucide="chevron-left"></i></button>
+          <button class="cbtn r" aria-label="Berikutnya" id="next"><i data-lucide="chevron-right"></i></button>
+        </div>
+        <div class="cdots" id="cdots"></div>
+      </div>
+    </section>
+
+    <!-- TENTANG -->
+    <section class="page" id="page-tentang">
+      <div class="pagehead"><h1>Tentang FARIS</h1><p>Forum Komunikasi Rohis Sragen</p></div>
+      <div class="card section reveal"><h3 style="margin-bottom:8px;display:flex;gap:8px;align-items:center"><i data-lucide="book-open" style="color:var(--purple)"></i> Sejarah &amp; Pengenalan</h3><div id="aboutHistory"></div></div>
+      <div class="grid2 section reveal" style="grid-template-columns:1fr">
+        <div class="card"><h3 style="display:flex;gap:8px;align-items:center"><i data-lucide="eye" style="color:var(--purple)"></i> Visi</h3><div id="aboutVisi" style="margin-top:8px"></div></div>
+        <div class="card"><h3 style="display:flex;gap:8px;align-items:center"><i data-lucide="target" style="color:var(--peach-d)"></i> Misi</h3><div id="aboutMisi" style="margin-top:8px"></div></div>
+      </div>
+      <div class="section reveal">
+        <div class="sec-title"><h2>Nilai Organisasi</h2></div>
+        <div class="vals" id="values"></div>
+      </div>
+    </section>
+
+    <!-- KEGIATAN -->
+    <section class="page" id="page-kegiatan">
+      <div class="pagehead"><h1>Kegiatan FARIS</h1><p>Jelajahi program dan dokumentasi kami</p></div>
+      <div class="acts section" id="actList"></div>
+    </section>
+
+    <!-- DETAIL KEGIATAN -->
+    <section class="page" id="page-detail">
+      <button class="back" data-go="kegiatan"><i data-lucide="arrow-left"></i> Kembali</button>
+      <div id="detailBody"></div>
+    </section>
+
+    <!-- PENGURUS -->
+    <section class="page" id="page-pengurus">
+      <div class="pagehead"><h1>Struktur Pengurus</h1><p>Susunan kepengurusan FARIS Sragen</p></div>
+      <div class="people section" id="people"></div>
+    </section>
+
+    <!-- PROFIL -->
+    <section class="page" id="page-profil">
+      <div class="pagehead"><h1>Profil</h1><p>Mitra, kontak, dan pendaftaran</p></div>
+      <div class="tabs" id="tabs">
+        <button data-t="mitra" class="on">Mitra</button>
+        <button data-t="kontak">Kontak</button>
+        <button data-t="daftar">Daftar</button>
+      </div>
+      <div class="tabpane on" id="tab-mitra">
+        <div class="sec-title"><h2>Mitra &amp; Sponsor</h2></div>
+        <div class="partners" id="partners"></div>
+      </div>
+      <div class="tabpane" id="tab-kontak">
+        <div class="sec-title"><h2>Kontak &amp; Media Sosial</h2></div>
+        <div class="contacts" id="contacts"></div>
+      </div>
+      <div class="tabpane" id="tab-daftar">
+        <div class="card">
+          <div style="display:flex;gap:12px;align-items:center"><svg class="mascot" style="width:56px;height:56px;flex-shrink:0"><use href="#mascot"/></svg><div><h3>Pendaftaran Anggota</h3><p class="muted" style="font-size:.85rem">Bergabunglah bersama FARIS Sragen</p></div></div>
+          <div id="regInfo" style="margin-top:14px"></div>
+          <h4 style="margin-top:14px;font-size:.95rem">Persyaratan</h4>
+          <div id="regReq"></div>
+          <button class="btn block" id="regBtn" style="margin-top:18px"><i data-lucide="send"></i> Daftar Sekarang</button>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <svg class="mascot"><use href="#mascot"/></svg>
+      <div>© <span id="year"></span> FARIS Sragen · Forum Komunikasi Rohis Sragen</div>
+    </footer>
+  </main>
+</div>
+
+<a class="fab" id="waFab" href="#" aria-label="WhatsApp" target="_blank" rel="noopener"><i data-lucide="message-circle"></i></a>
+
+<nav class="bottomnav" id="bottomnav"></nav>
+<div class="toast" id="toast"></div>
+
+<script>
+/* =====================================================================
+   DATA — SATU-SATUNYA tempat yang perlu diedit.
+   Kosongkan = otomatis tampil placeholder. Tidak ada data yang dikarang.
+   Foto: isi path gambar, mis. "assets/pengurus/ketua.jpg"
+   ===================================================================== */
+const DATA = {
+  assetDir: "asset/",               // folder foto, mis. "assets/" atau "img/" (kosong = sejajar index.html)
+  org: {
+    name: "FARIS Sragen",
+    fullName: "Forum Komunikasi Rohis Sragen",
+    logo: "",                 // mis. "assets/logo.png" (kosong = pakai maskot)
+    description: "Forum Komunikasi Rohis Sragen (FARIS) adalah wadah komunikasi dan kolaborasi Rohis di Sragen.",
+    info: "",                 // teks pengenalan untuk card di Beranda (kosong = pakai description)
+    city: { name: "Sragen", lat: -7.4279, lng: 111.0231 }
+  },
+  stats: [                    // isi value dengan angka sebenarnya; kosong => "—"
+    { label: "Anggota",  value: "", icon: "users" },
+    { label: "Kegiatan", value: "", icon: "calendar-check" },
+    { label: "Sekolah",  value: "", icon: "school" },
+    { label: "Mitra",    value: "", icon: "handshake" }
+  ],
+  about: {
+    history: "",              // teks sejarah
+    visi: "",                 // teks visi
+    misi: []                  // array poin misi
+  },
+  values: [
+    { icon: "users",       title: "Kebersamaan",              text: "" },
+    { icon: "book-open",   title: "Pembelajaran",             text: "" },
+    { icon: "sprout",      title: "Pengembangan Potensi Diri", text: "" },
+    { icon: "heart-handshake", title: "Memberikan Dampak Nyata", text: "" }
+  ],
+  members: [
+    // { name:"", role:"", photo:"", info:"" }
+  ],
+  activities: [
+    { id:"festival-hadrah",  title:"Festival Hadrah",      icon:"music",          desc:"", date:"", thumb:"fest.jpg", photos:[], detail:"" },
+    { id:"faris-goes-to-school", title:"FARIS Goes To School", icon:"school",     desc:"", date:"", thumb:"fgs.jpg", photos:[], detail:"" },
+    { id:"kajian-akbar",     title:"Kajian Akbar",         icon:"mic",            desc:"", date:"", thumb:"hammad.jpg", photos:[], detail:"" },
+    { id:"kajian-spesial",   title:"Kajian Spesial",       icon:"book-heart",     desc:"", date:"", thumb:"hanbon.jpg", photos:[], detail:"" },
+    { id:"mabit",            title:"Mabit",                icon:"moon",           desc:"", date:"", thumb:"mabit.jpg", photos:[], detail:"" }
+  ],
+  gallery: [
+    // { src:"assets/dok/1.jpg", caption:"" }
+  ],
+  partners: [
+    // { name:"", logo:"", url:"" }
+  ],
+  contact: {
+    whatsapp:  "",            // nomor format internasional tanpa +, mis. 628xxxxxxxxxx
+    instagram: "",            // URL lengkap
+    tiktok:    "",
+    youtube:   ""
+  },
+  register: {
+    formUrl: "",              // URL Google Forms
+    info: "",
+    requirements: []          // array syarat
+  }
+};
+
+/* ===================== Helpers ===================== */
+const $ = (s, el=document) => el.querySelector(s);
+const $$ = (s, el=document) => [...el.querySelectorAll(s)];
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const icon = (n, st="") => `<i data-lucide="${n}" style="${st}"></i>`;
+const mascot = (cls="") => `<svg class="mascot ${cls}"><use href="#mascot"/></svg>`;
+const mascotSm = `<svg class="mascot" style="width:56px;height:56px"><use href="#mascot"/></svg>`;
+const MONTHS = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+const DAYS = ["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
+const pad = n => String(n).padStart(2,"0");
+function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove("show"),2400)}
+function fmtDate(s){ if(!s) return ""; const d=new Date(s); if(isNaN(d)) return esc(s); return `${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`}
+function refreshIcons(){ if(window.lucide) lucide.createIcons(); }
+function emptyMsg(t){return `<p class="empty">${t}</p>`}
+
+/* ===================== Navigasi ===================== */
+const NAV = [
+  {id:"home",     label:"Home",     icon:"home"},
+  {id:"tentang",  label:"Tentang",  icon:"info"},
+  {id:"kegiatan", label:"Kegiatan", icon:"calendar-heart"},
+  {id:"pengurus", label:"Pengurus", icon:"users"},
+  {id:"profil",   label:"Profil",   icon:"user-round"}
+];
+$("#bottomnav").innerHTML = NAV.map(n=>`<button data-go="${n.id}" aria-label="${n.label}">${icon(n.icon)}<span>${n.label}</span></button>`).join("");
+$("#sidenav").innerHTML   = NAV.map(n=>`<button data-go="${n.id}">${icon(n.icon)}<span>${n.label}</span></button>`).join("");
+
+let current = "home";
+function go(page, opt={}){
+  const target = $("#page-"+page); if(!target) page="home";
+  current = page;
+  $$(".page").forEach(p=>p.classList.toggle("active", p.id==="page-"+page));
+  const navId = page==="detail" ? "kegiatan" : page;
+  $$("[data-go]").forEach(b=>{ if(b.closest(".bottomnav")||b.closest(".sidebar")) b.classList.toggle("on", b.dataset.go===navId) });
+  if(opt.tab) setTab(opt.tab);
+  window.scrollTo({top:0,behavior:"instant" in window?"instant":"auto"});
+  observeReveal();
+}
+function route(){
+  const h = location.hash.replace("#","") || "home";
+  const [p, arg] = h.split("/");
+  if(p==="kegiatan" && arg){ openDetail(arg); return; }
+  if(p==="profil" && arg){ go("profil",{tab:arg}); return; }
+  go(NAV.some(n=>n.id===p)?p:"home");
+}
+document.addEventListener("click", e=>{
+  const b = e.target.closest("[data-go]"); if(!b) return;
+  if(b.closest("#detailBody")&&b.dataset.go==="kegiatan"){}
+  const to = b.dataset.go, tab=b.dataset.tab;
+  location.hash = tab ? `${to}/${tab}` : to;
+});
+window.addEventListener("hashchange", route);
+
+/* ===================== Render ===================== */
+function renderLogo(){
+  const html = DATA.org.logo ? `<img src="${esc(DATA.org.logo)}" alt="Logo FARIS">` : mascot();
+  $$("[data-logo]").forEach(el=>el.innerHTML = html);
+}
+function renderHome(){
+  $("#heroDesc").textContent = DATA.org.description;
+  $("#orgInfo").textContent = DATA.org.info || DATA.org.description;
+  $("#stats").innerHTML = DATA.stats.map(s=>`
+    <div class="card stat"><div class="ic">${icon(s.icon)}</div><b>${esc(s.value)||"—"}</b><span>${esc(s.label)}</span></div>`).join("");
+  $("#highlights").innerHTML = DATA.activities.slice(0,5).map(a=>`
+    <div class="card"><div class="ic">${icon(a.icon)}</div>
+      <h3>${esc(a.title)}</h3>
+      <p>${esc(a.desc)||"Informasi kegiatan akan segera ditambahkan."}</p>
+      <button class="btn soft" style="padding:8px 14px;font-size:.8rem;border-radius:12px" onclick="location.hash='kegiatan/${a.id}'">Detail</button>
+    </div>`).join("");
+}
+function renderAbout(){
+  const A = DATA.about;
+  $("#aboutHistory").innerHTML = A.history ? `<p style="font-size:.92rem">${esc(A.history)}</p>` : `<p style="font-size:.92rem">${esc(DATA.org.description)}</p>`;
+  $("#aboutVisi").innerHTML = A.visi ? `<p style="font-size:.92rem">${esc(A.visi)}</p>` : emptyMsg("Visi belum diisi.");
+  $("#aboutMisi").innerHTML = A.misi.length
+    ? `<ul class="list">${A.misi.map(m=>`<li>${icon("check-circle-2")}<span>${esc(m)}</span></li>`).join("")}</ul>`
+    : emptyMsg("Misi belum diisi.");
+  $("#values").innerHTML = DATA.values.map(v=>`
+    <div class="card val"><div class="ic">${icon(v.icon)}</div><h3>${esc(v.title)}</h3>${v.text?`<p>${esc(v.text)}</p>`:""}</div>`).join("");
+}
+function renderActs(){
+  $("#actList").innerHTML = DATA.activities.map(a=>`
+    <div class="card act reveal">
+      <div class="th">${a.thumb?`<img loading="lazy" src="${esc(a.thumb)}" alt="${esc(a.title)}">`:icon(a.icon,"width:32px;height:32px")}</div>
+      <div class="bd">
+        <div><h3>${esc(a.title)}</h3><p>${esc(a.desc)||"Informasi kegiatan akan segera ditambahkan."}</p></div>
+        <div class="row">
+          ${a.date?`<span class="chip peach">${icon("calendar","width:13px;height:13px")} ${fmtDate(a.date)}</span>`:"<span></span>"}
+          <button class="btn" onclick="location.hash='kegiatan/${a.id}'">Detail</button>
+        </div>
+      </div>
+    </div>`).join("");
+}
+function openDetail(id){
+  const a = DATA.activities.find(x=>x.id===id);
+  if(!a){ location.hash="kegiatan"; return; }
+  const photos = a.photos.length
+    ? a.photos.map(p=>`<div class="g"><img loading="lazy" src="${esc(p)}" alt="Dokumentasi ${esc(a.title)}"></div>`).join("")
+    : `<div class="g"><div class="ph">${mascot()}Foto segera hadir</div></div><div class="g"><div class="ph">${mascot()}Foto segera hadir</div></div>`;
+  $("#detailBody").innerHTML = `
+    <div class="cover">${a.thumb?`<img src="${esc(a.thumb)}" alt="${esc(a.title)}">`:`<div class="ph">${icon(a.icon,"width:40px;height:40px")}${esc(a.title)}</div>`}</div>
+    <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap"><span class="chip">${icon(a.icon,"width:14px;height:14px")} Kegiatan FARIS</span>${a.date?`<span class="chip peach">${icon("calendar","width:14px;height:14px")} ${fmtDate(a.date)}</span>`:""}</div>
+    <h1 style="font-size:1.4rem;margin:10px 0 6px">${esc(a.title)}</h1>
+    <div class="card"><p style="font-size:.92rem">${esc(a.detail||a.desc)||"Informasi lengkap kegiatan akan segera ditambahkan."}</p></div>
+    <div class="section"><div class="sec-title"><h2>Dokumentasi</h2></div><div class="gallery">${photos}</div></div>`;
+  go("detail"); refreshIcons();
+}
+function renderPeople(){
+  const el = $("#people");
+  if(!DATA.members.length){
+    el.style.gridTemplateColumns="1fr";
+    el.innerHTML = `<div class="card" style="text-align:center;padding:30px 20px">${mascot("")}<h3 style="margin-top:8px">Struktur pengurus segera hadir</h3><p class="muted" style="font-size:.88rem">Isi data pengurus pada <code>DATA.members</code> (nama, jabatan, foto, info).</p></div>`;
+    el.firstElementChild.querySelector("svg").style.cssText="width:72px;height:72px;margin:0 auto";
+    return;
+  }
+  el.removeAttribute("style");
+  el.innerHTML = DATA.members.map(m=>`
+    <div class="card person reveal">
+      <div class="av">${m.photo?`<img loading="lazy" src="${esc(m.photo)}" alt="${esc(m.name)}">`:mascot()}</div>
+      <h3>${esc(m.name)}</h3><span class="role">${esc(m.role)}</span>
+      ${m.info?`<p>${esc(m.info)}</p>`:""}
+    </div>`).join("");
+}
+function renderPartners(){
+  $("#partners").innerHTML = DATA.partners.length
+    ? DATA.partners.map(p=>{const c=p.logo?`<img loading="lazy" src="${esc(p.logo)}" alt="${esc(p.name)}">`:esc(p.name); return p.url?`<a class="partner" href="${esc(p.url)}" target="_blank" rel="noopener">${c}</a>`:`<div class="partner">${c}</div>`}).join("")
+    : `<div class="partner" style="grid-column:1/-1;aspect-ratio:auto;padding:26px">Logo mitra &amp; sponsor segera hadir</div>`;
+}
+function waLink(){const n=DATA.contact.whatsapp.replace(/\D/g,"");return n?`https://wa.me/${n}`:""}
+function renderContacts(){
+  const C = DATA.contact;
+  const items = [
+    {k:"whatsapp",  name:"WhatsApp",  ic:"message-circle", url:waLink(),      sub:"Chat langsung dengan kami"},
+    {k:"instagram", name:"Instagram", ic:"instagram",      url:C.instagram,   sub:"Ikuti kabar terbaru"},
+    {k:"tiktok",    name:"TikTok",    ic:"music-2",        url:C.tiktok,      sub:"Video &amp; momen kegiatan"},
+    {k:"youtube",   name:"YouTube",   ic:"youtube",        url:C.youtube,     sub:"Rekaman kajian &amp; acara"}
+  ];
+  $("#contacts").innerHTML = items.map(i=>`
+    <a class="card contact" href="${i.url?esc(i.url):"#"}" ${i.url?'target="_blank" rel="noopener"':`data-missing="${i.name}"`}>
+      <div class="ic">${icon(i.ic)}</div><div><b>${i.name}</b><small>${i.sub}</small></div>${icon("chevron-right")}
+    </a>`).join("");
+  const fab=$("#waFab"); const w=waLink();
+  fab.href = w || "#"; if(!w) fab.dataset.missing="WhatsApp";
+}
+function renderRegister(){
+  const R=DATA.register;
+  $("#regInfo").innerHTML = R.info?`<p style="font-size:.92rem">${esc(R.info)}</p>`:emptyMsg("Informasi pendaftaran akan segera diumumkan.");
+  $("#regReq").innerHTML = R.requirements.length
+    ? `<ol class="steps" style="margin-top:8px">${R.requirements.map(r=>`<li>${esc(r)}</li>`).join("")}</ol>`
+    : `<div style="margin-top:6px">${emptyMsg("Persyaratan belum tersedia.")}</div>`;
+}
+$("#regBtn").addEventListener("click",()=>{
+  if(DATA.register.formUrl) window.open(DATA.register.formUrl,"_blank","noopener");
+  else toast("Tautan Google Form belum diisi");
+});
+document.addEventListener("click",e=>{
+  const m=e.target.closest("[data-missing]"); if(m){e.preventDefault();toast(m.dataset.missing+" belum diisi")}
+});
+
+/* Tabs Profil */
+function setTab(t){
+  $$("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
+  $$(".tabpane").forEach(p=>p.classList.toggle("on",p.id==="tab-"+t));
+}
+$("#tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b){location.hash="profil/"+b.dataset.t}});
+
+/* ===================== Carousel ===================== */
+let slideIdx=0, slideTimer, slides=[];
+function renderCarousel(){
+  slides = DATA.gallery.length ? DATA.gallery : [1,2,3].map(()=>null);
+  $("#track").innerHTML = slides.map(s=> s
+    ? `<div class="slide"><img loading="lazy" src="${esc(s.src)}" alt="${esc(s.caption||"Dokumentasi FARIS")}">${s.caption?`<span class="cap">${esc(s.caption)}</span>`:""}</div>`
+    : `<div class="slide"><div class="ph">${mascot()}Dokumentasi kegiatan segera hadir</div></div>`).join("");
+  $("#cdots").innerHTML = slides.map((_,i)=>`<button aria-label="Slide ${i+1}" data-i="${i}"></button>`).join("");
+  showSlide(0);
+}
+function showSlide(i){
+  slideIdx=(i+slides.length)%slides.length;
+  $("#track").style.transform=`translateX(-${slideIdx*100}%)`;
+  $$("#cdots button").forEach((b,k)=>b.classList.toggle("on",k===slideIdx));
+}
+function autoSlide(){clearInterval(slideTimer);slideTimer=setInterval(()=>showSlide(slideIdx+1),4500)}
+$("#prev").onclick=()=>{showSlide(slideIdx-1);autoSlide()};
+$("#next").onclick=()=>{showSlide(slideIdx+1);autoSlide()};
+$("#cdots").onclick=e=>{const b=e.target.closest("button");if(b){showSlide(+b.dataset.i);autoSlide()}};
+(()=>{ // swipe
+  let x0=null; const c=$("#carousel");
+  c.addEventListener("touchstart",e=>x0=e.touches[0].clientX,{passive:true});
+  c.addEventListener("touchend",e=>{ if(x0===null)return; const dx=e.changedTouches[0].clientX-x0; if(Math.abs(dx)>40){showSlide(slideIdx+(dx<0?1:-1));autoSlide()} x0=null });
+})();
+
+/* ===================== Jam & Jadwal Salat ===================== */
+const wibNow = () => new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Jakarta"}));
+let prayerTimes=null;
+function tickClock(){
+  const d=wibNow();
+  $("#clock").textContent=`${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+  $("#date").textContent=`${DAYS[d.getDay()]}, ${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+  const h=d.getHours();
+  $("#greet").textContent = h<11?"Selamat pagi 🌤":h<15?"Selamat siang ☀️":h<18?"Selamat sore 🌇":"Selamat malam 🌙";
+  if(prayerTimes) updateNext(d);
+}
+const PR = [["Subuh","Fajr"],["Dzuhur","Dhuhr"],["Ashar","Asr"],["Maghrib","Maghrib"],["Isya","Isha"]];
+function updateNext(d){
+  const mins=d.getHours()*60+d.getMinutes()+d.getSeconds()/60;
+  let idx=PR.findIndex(([_,k])=>{const [h,m]=prayerTimes[k].split(":").map(Number);return h*60+m>mins});
+  let tomorrow=false; if(idx<0){idx=0;tomorrow=true}
+  const [h,m]=prayerTimes[PR[idx][1]].split(":").map(Number);
+  let diff=(h*60+m)-mins+(tomorrow?1440:0);
+  const dh=Math.floor(diff/60), dm=Math.floor(diff%60);
+  $("#nextPrayer").textContent=`${PR[idx][0]} · ${pad(h)}:${pad(m)}`;
+  $("#nextIn").textContent=`${dh>0?dh+" jam ":""}${dm} menit lagi`;
+  $$("#prayerList div").forEach((el,i)=>el.classList.toggle("on",i===idx));
+}
+async function loadPrayer(){
+  const {lat,lng}=DATA.org.city; const d=wibNow();
+  const key=`faris-prayer-${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
+  try{
+    let t=JSON.parse(localStorage.getItem(key)||"null");
+    if(!t){
+      const url=`https://api.aladhan.com/v1/timings/${pad(d.getDate())}-${pad(d.getMonth()+1)}-${d.getFullYear()}?latitude=${lat}&longitude=${lng}&method=20`;
+      const r=await fetch(url); const j=await r.json(); t=j.data.timings;
+      localStorage.setItem(key,JSON.stringify(t));
+    }
+    prayerTimes=Object.fromEntries(Object.entries(t).map(([k,v])=>[k,String(v).slice(0,5)]));
+    $("#prayerList").innerHTML=PR.map(([n,k])=>`<div>${n}<b>${prayerTimes[k]}</b></div>`).join("");
+    $("#prayerSrc").textContent="Sumber: Aladhan API (metode Kemenag RI) · Sragen";
+    updateNext(d);
+  }catch(e){
+    $("#prayerList").innerHTML=`<div style="grid-column:1/-1;padding:14px;font-weight:600">Jadwal salat tidak dapat dimuat. Periksa koneksi internet.</div>`;
+    $("#nextPrayer").textContent="—"; $("#nextIn").textContent="Jadwal belum tersedia";
+  }
+}
+
+/* ===================== Scroll reveal ===================== */
+let io;
+function observeReveal(){
+  if(!("IntersectionObserver" in window)){ $$(".reveal").forEach(e=>e.classList.add("in")); return }
+  io = io || new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}}),{threshold:.08});
+  $$(".page.active .reveal:not(.in)").forEach(el=>io.observe(el));
+}
+
+/* ===================== Share ===================== */
+$("#shareBtn").onclick=async()=>{
+  const data={title:"FARIS Sragen",text:DATA.org.fullName,url:location.href.split("#")[0]};
+  try{ if(navigator.share) await navigator.share(data); else { await navigator.clipboard.writeText(data.url); toast("Tautan disalin") } }catch(e){}
+};
+
+/* ===================== Init ===================== */
+function init(){
+  const asset = p => (p && !/^(https?:|\/|data:)/.test(p)) ? DATA.assetDir + p : p;
+  DATA.activities.forEach(a=>{ a.thumb = asset(a.thumb); a.photos = a.photos.map(asset); });
+  DATA.gallery.forEach(g=>{ g.src = asset(g.src); });
+  $("#year").textContent=new Date().getFullYear();
+  renderLogo(); renderHome(); renderAbout(); renderActs(); renderPeople();
+  renderPartners(); renderContacts(); renderRegister(); renderCarousel();
+  refreshIcons(); route(); observeReveal();
+  tickClock(); setInterval(tickClock,1000); autoSlide(); loadPrayer();
+  window.addEventListener("load",()=>setTimeout(()=>$("#loader").classList.add("hide"),500));
+  setTimeout(()=>$("#loader").classList.add("hide"),2500); // fallback
+}
+document.addEventListener("DOMContentLoaded",init);
+// Lucide dimuat dari CDN; render ulang ikon jika terlambat
+window.addEventListener("load",refreshIcons);
+</script>
+</body>
+</html>
