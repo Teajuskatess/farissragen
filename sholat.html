@@ -662,6 +662,76 @@
   #installClose svg { width: 18px; height: 18px; }
   .net-ico { width: 26px; height: 26px; flex-shrink:0; }
   .net-ico svg { width: 26px; height: 26px; stroke-width: 2; }
+  /* ===== JAM DIGITAL BARU ===== */
+  #liveClock { font-size: 1rem; text-shadow: none; transform: none; letter-spacing: 0; font-weight: 400; color: inherit; line-height: normal; }
+  .clk { display: flex; align-items: flex-start; justify-content: center; gap: 6px; perspective: 600px; }
+  .clk-unit { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 0; }
+  .clk-tile {
+    position: relative; width: 100%; text-align: center;
+    padding: 14px 0 12px;
+    font-family: 'DM Sans', sans-serif; font-variant-numeric: tabular-nums;
+    font-size: clamp(2.3rem, 12vw, 3.2rem); font-weight: 600; line-height: 1;
+    color: #e8f0eb;
+    text-shadow: 0 0 18px rgba(82,183,136,0.55), 0 2px 0 rgba(0,0,0,0.5);
+    border-radius: 16px;
+    background: linear-gradient(180deg, #2c3e33 0%, #1e2d24 49.5%, #0c120e 50%, #141f18 100%);
+    border: 1px solid rgba(255,255,255,0.08);
+    box-shadow: 0 1px 0 rgba(255,255,255,0.14) inset, 0 -10px 18px rgba(0,0,0,0.35) inset,
+                0 10px 22px rgba(0,0,0,0.55), 0 4px 0 #080d0a;
+  }
+  .clk-tile::after { content:''; position:absolute; left:0; right:0; top:50%; height:2px; margin-top:-1px; background: rgba(0,0,0,0.65); box-shadow: 0 1px 0 rgba(255,255,255,0.06); }
+  .clk-tile::before { content:''; position:absolute; inset:0; border-radius:16px; background: linear-gradient(160deg, rgba(255,255,255,0.10), transparent 40%); pointer-events:none; }
+  .clk-unit.secs .clk-tile { color: var(--gold-light); text-shadow: 0 0 18px rgba(232,201,142,0.6), 0 2px 0 rgba(0,0,0,0.5); }
+  .clk-tile.flip { animation: tileFlip .4s ease-out; transform-origin: 50% 50%; }
+  @keyframes tileFlip { 0% { transform: rotateX(-65deg); opacity: .35; } 100% { transform: rotateX(0); opacity: 1; } }
+  .clk-unit > span { font-size: .6rem; letter-spacing: .16em; color: var(--text-muted); font-weight: 600; }
+  .clk-sep { display: flex; flex-direction: column; gap: 10px; padding-top: 22px; }
+  .clk-sep i { width: 6px; height: 6px; border-radius: 50%; background: var(--green-light); box-shadow: 0 0 10px var(--green-light); animation: sepBlink 1s steps(2) infinite; }
+  @keyframes sepBlink { 50% { opacity: .15; } }
+  #liveDate { text-align: center; margin-top: 16px; font-size: .84rem; color: var(--text); letter-spacing: .02em; }
+  .clk-bar { height: 3px; border-radius: 3px; margin-top: 12px; background: rgba(255,255,255,0.06); overflow: hidden; }
+  .clk-bar i { display:block; height:100%; width:0; background: linear-gradient(90deg, var(--green-light), var(--gold-light)); box-shadow: 0 0 8px rgba(232,201,142,.6); }
+
+  /* ===== KOMPAS KIBLAT ===== */
+  .qibla-card {
+    margin: 0 16px; padding: 24px 18px 20px; border-radius: var(--radius); text-align: center;
+    background: linear-gradient(145deg, #1a261e, #0e1410);
+    border: 1px solid rgba(255,255,255,0.06);
+    box-shadow: 0 1px 0 rgba(255,255,255,0.08) inset, 0 14px 30px rgba(0,0,0,0.5), 0 4px 0 #0a100c;
+    position: relative; z-index: 1;
+  }
+  .compass {
+    position: relative; width: min(250px, 70vw); aspect-ratio: 1; margin: 12px auto 20px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #22332a 0%, #101813 60%, #0a100c 100%);
+    box-shadow: 0 0 0 7px #131c16, 0 0 0 8px rgba(255,255,255,0.1), 0 22px 40px rgba(0,0,0,0.65),
+                inset 0 6px 16px rgba(255,255,255,0.05), inset 0 -10px 24px rgba(0,0,0,0.6);
+    transition: box-shadow .4s;
+  }
+  .compass.aligned { box-shadow: 0 0 0 7px #1b4a36, 0 0 0 8px rgba(82,183,136,0.6), 0 0 40px rgba(82,183,136,0.55), 0 22px 40px rgba(0,0,0,0.65), inset 0 6px 16px rgba(255,255,255,0.05), inset 0 -10px 24px rgba(0,0,0,0.6); }
+  .compass-dial { position: absolute; inset: 0; will-change: transform; }
+  .compass-dial svg { width: 100%; height: 100%; display: block; }
+  .compass-pointer {
+    position: absolute; top: -20px; left: 50%; margin-left: -10px; z-index: 3;
+    width: 0; height: 0; border-left: 10px solid transparent; border-right: 10px solid transparent;
+    border-top: 18px solid var(--gold-light); filter: drop-shadow(0 3px 4px rgba(0,0,0,0.6));
+  }
+  .compass.aligned .compass-pointer { border-top-color: var(--green-light); filter: drop-shadow(0 0 8px var(--green-light)); }
+  .compass-hub {
+    position: absolute; top: 50%; left: 50%; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; z-index: 2;
+    background: radial-gradient(circle at 35% 30%, #f3dcae, #c8a96e 55%, #7a6232);
+    box-shadow: 0 3px 6px rgba(0,0,0,0.6), 0 1px 0 rgba(255,255,255,0.4) inset;
+  }
+  .qibla-status { font-size: .95rem; font-weight: 600; color: var(--gold-light); min-height: 1.4em; }
+  .compass.aligned + .qibla-status { color: var(--green-light); }
+  .qibla-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+  .qibla-stat { padding: 10px 4px; border-radius: 12px; background: linear-gradient(145deg,#18221b,#0f1611); box-shadow: 0 1px 0 rgba(255,255,255,0.07) inset, 0 4px 10px rgba(0,0,0,0.4); }
+  .qibla-stat b { display:block; font-size: 1rem; font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; }
+  .qibla-stat span { font-size: .62rem; letter-spacing: .08em; color: var(--text-muted); text-transform: uppercase; }
+  .qibla-note { font-size: .74rem; color: var(--text-muted); margin-top: 12px; line-height: 1.5; }
+  #compassBtn { margin-top: 16px; }
+  #compassBtn.hidden { display: none; }
+  .section-title.q { margin-top: 20px; }
+
   @media (prefers-reduced-motion: reduce) {
     * { animation: none !important; transition: none !important; }
   }
@@ -743,7 +813,14 @@
   </div>
 
   <div class="live-clock-wrap" style="margin-top:12px;">
-    <div id="liveClock">--:--:--</div>
+    <div id="liveClock" class="clk">
+      <div class="clk-unit"><div class="clk-tile" id="clkH">--</div><span>JAM</span></div>
+      <div class="clk-sep"><i></i><i></i></div>
+      <div class="clk-unit"><div class="clk-tile" id="clkM">--</div><span>MENIT</span></div>
+      <div class="clk-sep"><i></i><i></i></div>
+      <div class="clk-unit secs"><div class="clk-tile" id="clkS">--</div><span>DETIK</span></div>
+    </div>
+    <div class="clk-bar"><i id="clkBar"></i></div>
     <div id="liveDate">—</div>
   </div>
 
@@ -761,6 +838,23 @@
 
   <div class="section-title">WAKTU SHOLAT HARI INI</div>
   <div class="prayer-list" id="prayerList"></div>
+
+  <div class="section-title q">ARAH KIBLAT</div>
+  <div class="qibla-card">
+    <div class="compass" id="compass">
+      <div class="compass-pointer"></div>
+      <div class="compass-dial" id="compassDial"></div>
+      <div class="compass-hub"></div>
+    </div>
+    <div class="qibla-status" id="qiblaStatus">Menghitung arah kiblat...</div>
+    <div class="qibla-stats">
+      <div class="qibla-stat"><b id="qStatQ">--°</b><span>Kiblat</span></div>
+      <div class="qibla-stat"><b id="qStatH">--°</b><span>Arah HP</span></div>
+      <div class="qibla-stat"><b id="qStatD">-- km</b><span>Ke Ka'bah</span></div>
+    </div>
+    <button class="btn-primary" id="compassBtn" onclick="startCompass()" data-ic="compass">Aktifkan Kompas</button>
+    <div class="qibla-note" id="qiblaNote">Putar perangkat hingga ikon Ka'bah berada tepat di bawah penunjuk emas. Jauhkan dari magnet dan logam.</div>
+  </div>
 </div>
 
 <div id="toast"></div>
@@ -779,6 +873,7 @@ const IC_PATHS = {
   night:'<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/><path d="M17 3v4M15 5h4"/>',
   refresh:'<path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5"/>',
   close:'<path d="M18 6 6 18M6 6l12 12"/>',
+  compass:'<circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36 6.36-2.12Z"/>',
   wifi:'<path d="M5 13a10 10 0 0 1 14 0M8.5 16.4a5 5 0 0 1 7 0M2 8.8a15 15 0 0 1 20 0M12 20h.01"/>',
   wifioff:'<path d="M12 20h.01M8.5 16.4a5 5 0 0 1 7 0M2 8.8a15 15 0 0 1 4.2-2.7M22 8.8a15 15 0 0 0-5.6-3M5 12.9a10 10 0 0 1 5.2-2.7M19 12.9a10 10 0 0 0-2.4-1.7M2 2l20 20"/>'
 };
@@ -969,6 +1064,7 @@ function refreshData() {
 function showApp() {
   document.getElementById('app').classList.add('active');
   renderPrayers();
+  updateQibla();
 }
 
 function renderPrayers() {
@@ -1004,10 +1100,21 @@ function startClock() {
   setInterval(tick, 1000);
 }
 
+function setClk(h, m, s, ms) {
+  [['clkH', h], ['clkM', m], ['clkS', s]].forEach(([id, v]) => {
+    const el = document.getElementById(id);
+    if (el.textContent !== v) {
+      el.textContent = v;
+      el.classList.remove('flip'); void el.offsetWidth; el.classList.add('flip');
+    }
+  });
+  document.getElementById('clkBar').style.width = (Number(s) / 60 * 100) + '%';
+}
+
 function tick() {
   const now = new Date();
   const hh = pad(now.getHours()), mm = pad(now.getMinutes()), ss = pad(now.getSeconds());
-  document.getElementById('liveClock').textContent = `${hh}:${mm}:${ss}`;
+  setClk(hh, mm, ss, now.getMilliseconds());
   const days = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
   const months = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agt','Sep','Okt','Nov','Des'];
   document.getElementById('liveDate').textContent =
@@ -1182,6 +1289,106 @@ function showToast(msg) {
   setTimeout(() => t.classList.remove('show'), 3000);
 }
 
+// ===== KOMPAS KIBLAT =====
+const KAABA = { lat: 21.4225, lon: 39.8262 };
+let qiblaDeg = null, dialAngle = 0, hasHeading = false, wasAligned = false, compassOn = false, qiblaKm = null;
+const rad = d => d * Math.PI / 180;
+const norm360 = d => ((d % 360) + 360) % 360;
+
+(function buildDial() {
+  let t = '<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">';
+  t += '<circle cx="100" cy="100" r="64" fill="none" stroke="rgba(255,255,255,0.06)"/>';
+  t += '<circle cx="100" cy="100" r="40" fill="none" stroke="rgba(255,255,255,0.04)"/>';
+  for (let i = 0; i < 72; i++) {
+    const a = i * 5, major = a % 30 === 0, len = major ? 9 : 4;
+    t += `<line x1="100" y1="6" x2="100" y2="${6 + len}" transform="rotate(${a} 100 100)" stroke="${major ? '#c8a96e' : 'rgba(232,240,235,.35)'}" stroke-width="${major ? 1.6 : 1}"/>`;
+  }
+  [['N',0,'#ff7b6b'],['E',90,'#e8f0eb'],['S',180,'#e8f0eb'],['W',270,'#e8f0eb']].forEach(([l,a,c]) => {
+    t += `<text x="100" y="56" transform="rotate(${a} 100 100)" text-anchor="middle" font-size="13" font-weight="700" fill="${c}" font-family="DM Sans, sans-serif">${l}</text>`;
+  });
+  t += `<g id="qiblaG" transform="rotate(0 100 100)">
+    <line x1="100" y1="96" x2="100" y2="40" stroke="#c8a96e" stroke-width="1.2" stroke-dasharray="3 3" opacity=".55"/>
+    <circle cx="100" cy="27" r="13" fill="rgba(200,169,110,0.2)"/>
+    <rect x="92" y="19" width="16" height="16" rx="1.5" fill="#0c120e" stroke="#e8c98e" stroke-width="1.4"/>
+    <rect x="92" y="23.5" width="16" height="3.2" fill="#e8c98e"/>
+    <rect x="98" y="29" width="4" height="6" fill="#c8a96e"/>
+  </g></svg>`;
+  document.getElementById('compassDial').innerHTML = t;
+})();
+
+function updateQibla() {
+  if (userLat == null || userLon == null) { renderCompassInfo(); return; }
+  const p1 = rad(userLat), p2 = rad(KAABA.lat), dl = rad(KAABA.lon - userLon);
+  const y = Math.sin(dl) * Math.cos(p2);
+  const x = Math.cos(p1) * Math.sin(p2) - Math.sin(p1) * Math.cos(p2) * Math.cos(dl);
+  qiblaDeg = norm360(Math.atan2(y, x) * 180 / Math.PI);
+  const dp = p2 - p1;
+  const a = Math.sin(dp/2) ** 2 + Math.cos(p1) * Math.cos(p2) * Math.sin(dl/2) ** 2;
+  qiblaKm = 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  document.getElementById('qiblaG').setAttribute('transform', `rotate(${qiblaDeg.toFixed(2)} 100 100)`);
+  renderCompassInfo();
+}
+
+function renderCompassInfo() {
+  const compass = document.getElementById('compass');
+  const status = document.getElementById('qiblaStatus');
+  if (qiblaDeg == null) { status.textContent = 'Menunggu lokasi...'; return; }
+  document.getElementById('qStatQ').textContent = Math.round(qiblaDeg) + '°';
+  document.getElementById('qStatD').textContent = Math.round(qiblaKm).toLocaleString('id-ID') + ' km';
+  if (!hasHeading) {
+    document.getElementById('qStatH').textContent = '--°';
+    status.textContent = `Kiblat ${Math.round(qiblaDeg)}° dari Utara (searah jarum jam)`;
+    compass.classList.remove('aligned');
+    return;
+  }
+  const heading = norm360(dialAngle);
+  document.getElementById('qStatH').textContent = Math.round(heading) + '°';
+  const diff = ((qiblaDeg - heading + 540) % 360) - 180;
+  const aligned = Math.abs(diff) < 4;
+  compass.classList.toggle('aligned', aligned);
+  if (aligned) {
+    status.textContent = 'Anda menghadap kiblat';
+    if (!wasAligned && navigator.vibrate) navigator.vibrate(80);
+  } else {
+    status.textContent = `Putar ke ${diff > 0 ? 'kanan' : 'kiri'} ${Math.round(Math.abs(diff))}°`;
+  }
+  wasAligned = aligned;
+}
+
+function onOrient(e) {
+  let h = null;
+  if (typeof e.webkitCompassHeading === 'number') h = e.webkitCompassHeading;
+  else if (e.alpha != null && (e.absolute || e.type === 'deviceorientationabsolute')) h = norm360(360 - e.alpha);
+  if (h == null) return;
+  if (!hasHeading) { hasHeading = true; dialAngle = h; document.getElementById('compassBtn').classList.add('hidden'); }
+  const d = ((h - dialAngle + 540) % 360) - 180;
+  dialAngle += d * 0.25;
+  document.getElementById('compassDial').style.transform = `rotate(${-dialAngle}deg)`;
+  renderCompassInfo();
+}
+
+function listenCompass() {
+  if (compassOn) return;
+  compassOn = true;
+  window.addEventListener('deviceorientationabsolute', onOrient, true);
+  window.addEventListener('deviceorientation', onOrient, true);
+  setTimeout(() => {
+    if (!hasHeading) document.getElementById('qiblaNote').textContent =
+      'Sensor kompas belum terdeteksi. Pada perangkat tanpa sensor, gunakan sudut kiblat dari Utara di atas.';
+  }, 3000);
+}
+
+async function startCompass() {
+  try {
+    if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+      const r = await DeviceOrientationEvent.requestPermission();
+      if (r !== 'granted') { showToast('Izin sensor ditolak'); return; }
+    }
+  } catch (e) { showToast('Sensor tidak tersedia'); return; }
+  listenCompass();
+}
+listenCompass();
+
 // ===== 3D TILT =====
 function applyTilt() {
   document.querySelectorAll('.live-clock-wrap, .next-prayer-banner, .prayer-card, .hijri-wrap').forEach(el => {
@@ -1209,7 +1416,7 @@ fetchData = async function() {
   if (prayerTimes.fajr) {
     try {
       localStorage.setItem('cache_times', JSON.stringify({
-        date: new Date().toDateString(), prayerTimes, city: userCity,
+        date: new Date().toDateString(), prayerTimes, city: userCity, lat: userLat, lon: userLon,
         hijri: document.getElementById('hijriDate').textContent
       }));
     } catch(e) {}
@@ -1220,7 +1427,7 @@ function loadCacheIfOffline() {
   try {
     const c = JSON.parse(localStorage.getItem('cache_times') || 'null');
     if (c && c.date === new Date().toDateString()) {
-      prayerTimes = c.prayerTimes; userCity = c.city;
+      prayerTimes = c.prayerTimes; userCity = c.city; userLat = c.lat; userLon = c.lon;
       document.getElementById('cityName').textContent = c.city;
       document.getElementById('hijriDate').textContent = c.hijri;
       hideLoading(); showApp(); startClock();
