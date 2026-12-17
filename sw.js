@@ -2,17 +2,15 @@
    - Halaman (HTML): network-first, cadangan dari cache saat offline
    - File statis & CDN (font, ikon, library): stale-while-revalidate
    - Firestore, Auth, dan API jadwal salat TIDAK pernah di-cache (data harus selalu terbaru) */
-const VERSION = "faris-v4";
+const VERSION = "faris-v5";
 const SHELL = [
   "./",
   "index.html",
   "manifest.webmanifest",
-  "asset/icons/icon-192.png",
-  "asset/icons/icon-512.png",
-  "asset/icons/icon-maskable-192.png",
-  "asset/icons/icon-maskable-512.png",
-  "asset/icons/apple-touch-icon.png",
-  "asset/icons/favicon-32.png"
+  "pwa-icon-192.png",
+  "pwa-icon-512.png",
+  "pwa-icon-maskable-192.png",
+  "pwa-icon-maskable-512.png",
 ];
 const CDN_HOSTS = ["fonts.googleapis.com", "fonts.gstatic.com", "unpkg.com", "www.gstatic.com"];
 
@@ -44,8 +42,12 @@ self.addEventListener("fetch", e => {
   if (req.mode === "navigate") {
     e.respondWith(
       fetch(req)
-        .then(res => { const copy = res.clone(); caches.open(VERSION).then(c => c.put("index.html", copy)); return res; })
-        .catch(() => caches.match("index.html").then(r => r || caches.match("./")))
+        .then(res => {
+          // simpan tiap halaman dengan alamatnya sendiri (bukan selalu sebagai index.html)
+          if (res.ok) { const copy = res.clone(); caches.open(VERSION).then(c => c.put(req, copy)); }
+          return res;
+        })
+        .catch(() => caches.match(req).then(r => r || caches.match("index.html")).then(r => r || caches.match("./")))
     );
     return;
   }
