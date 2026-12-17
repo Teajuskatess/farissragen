@@ -2,15 +2,15 @@
    - Halaman (HTML): network-first, cadangan dari cache saat offline
    - File statis & CDN (font, ikon, library): stale-while-revalidate
    - Firestore, Auth, dan API jadwal salat TIDAK pernah di-cache (data harus selalu terbaru) */
-const VERSION = "faris-v5";
+const VERSION = "faris-v6";
 const SHELL = [
   "./",
   "index.html",
   "manifest.webmanifest",
-  "pwa-icon-192.png",
-  "pwa-icon-512.png",
-  "pwa-icon-maskable-192.png",
-  "pwa-icon-maskable-512.png",
+  "asset/pwa-icon-192.png",
+  "asset/pwa-icon-512.png",
+  "asset/pwa-icon-maskable-192.png",
+  "asset/pwa-icon-maskable-512.png",
 ];
 const CDN_HOSTS = ["fonts.googleapis.com", "fonts.gstatic.com", "unpkg.com", "www.gstatic.com"];
 
