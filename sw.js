@@ -2,7 +2,7 @@
    - Halaman (HTML): network-first, cadangan dari cache saat offline
    - File statis & CDN (font, ikon, library): stale-while-revalidate
    - Firestore, Auth, dan API jadwal salat TIDAK pernah di-cache (data harus selalu terbaru) */
-const VERSION = "faris-v3";
+const VERSION = "faris-v4";
 const SHELL = [
   "./",
   "index.html",
