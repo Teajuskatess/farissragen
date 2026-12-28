@@ -1,0 +1,32 @@
+{
+ "id": "./sholat.html",
+ "name": "Waktu Sholat",
+ "short_name": "Sholat",
+ "lang": "id",
+ "start_url": "../sholat.html",
+ "scope": "../",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#0b2a55",
+ "theme_color": "#f6eddc",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-maskable.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
