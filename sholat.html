@@ -2,1495 +2,313 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6eddc">
 <title>Waktu Sholat</title>
-<meta name="theme-color" content="#0a0f0d">
+<link rel="manifest" href="asset/sholat.webmanifest">
+<link rel="icon" type="image/png" href="asset/icon-192.png">
+<link rel="apple-touch-icon" href="asset/icon-apple.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Waktu Sholat">
-<link rel="manifest" id="manifestLink">
-<link rel="icon" type="image/png" id="favLink">
-<link rel="apple-touch-icon" id="appleIcon">
-<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<meta name="apple-mobile-web-app-title" content="Sholat">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri&family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #0a0f0d;
-    --surface: #111714;
-    --surface2: #172018;
-    --gold: #c8a96e;
-    --gold-light: #e8c98e;
-    --green: #2d6a4f;
-    --green-light: #52b788;
-    --green-glow: rgba(82,183,136,0.15);
-    --text: #e8f0eb;
-    --text-muted: #7a9e87;
-    --text-dim: #3d5c47;
-    --border: rgba(82,183,136,0.12);
-    --radius: 20px;
-  }
-  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color: transparent; }
-  html, body { height:100%; overflow-x:hidden; }
+:root{--u:calc(min(100vw,480px)/1080);--ink:#33302a;--line:#2e2a24}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:Nunito,system-ui,sans-serif;color:var(--ink);background:#f6eddc;
+ background-image:linear-gradient(rgba(226,184,110,.22) 1px,transparent 1px),linear-gradient(90deg,rgba(226,184,110,.22) 1px,transparent 1px);background-size:calc(var(--u)*90) calc(var(--u)*90)}
+button,textarea,input{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+main{width:100%;max-width:480px;margin:0 auto;padding:calc(var(--u)*34) calc(var(--u)*56) calc(var(--u)*290)}
+h1,h2,h3,.baloo{font-family:'Baloo 2',Nunito,sans-serif}
+.tabs{display:flex;background:#ebe2cd;border-radius:calc(var(--u)*80);padding:calc(var(--u)*9);margin:0 calc(var(--u)*6);height:calc(var(--u)*144)}
+.tabs button{flex:1;display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*24);font:700 calc(var(--u)*36) 'Baloo 2',Nunito,sans-serif;border-radius:calc(var(--u)*70)}
+.tabs button.on{background:#fffcf0;box-shadow:0 calc(var(--u)*6) calc(var(--u)*14) rgba(120,95,50,.18)}
+.tabs svg{width:calc(var(--u)*74);height:calc(var(--u)*74)}
+.page{display:none}.page.on{display:block}
 
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: 'DM Sans', sans-serif;
-    min-height: 100vh;
-    position: relative;
-  }
+.hero{position:relative;height:calc(var(--u)*747);margin:calc(var(--u)*52) 0 0;border-radius:calc(var(--u)*72);overflow:hidden;color:#fff;transition:filter 1s}
+.hero>svg{position:absolute;inset:0;width:100%;height:100%}
+.hero>*:not(svg){position:absolute}
+.loc{top:calc(var(--u)*40);left:calc(var(--u)*52);display:flex;align-items:center;gap:calc(var(--u)*16);font-weight:800;font-size:calc(var(--u)*35);max-width:calc(var(--u)*720);white-space:nowrap}
+.loc b{overflow:hidden;text-overflow:ellipsis}
+.loc svg{width:calc(var(--u)*42);height:calc(var(--u)*42);flex:none}
+.count{left:calc(var(--u)*52);top:calc(var(--u)*108);font-size:calc(var(--u)*100);font-weight:900;letter-spacing:calc(var(--u)*4);font-variant-numeric:tabular-nums}
+.sub{left:calc(var(--u)*52);top:calc(var(--u)*232);font-size:calc(var(--u)*31);font-weight:700;opacity:.92}
+.times{left:calc(var(--u)*52);right:calc(var(--u)*52);top:calc(var(--u)*312);height:calc(var(--u)*210);border-radius:calc(var(--u)*52);background:rgba(8,35,75,.38);display:flex;padding:0 calc(var(--u)*12)}
+.t{flex:1;margin:calc(var(--u)*11) 0;border:calc(var(--u)*4) solid transparent;border-radius:calc(var(--u)*44);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*4)}
+.t svg{width:calc(var(--u)*46);height:calc(var(--u)*46);margin-bottom:calc(var(--u)*8)}
+.t b{font-size:calc(var(--u)*33);font-weight:900}.t span{font-size:calc(var(--u)*27);font-weight:700;opacity:.9}
+.t.on{border-color:#fff;background:rgba(255,255,255,.06)}
+.hr{left:calc(var(--u)*50);right:calc(var(--u)*50);top:calc(var(--u)*556);height:calc(var(--u)*3);background:rgba(255,255,255,.3)}
+.abs-ic{left:calc(var(--u)*52);top:calc(var(--u)*626);width:calc(var(--u)*48);height:calc(var(--u)*48)}
+.abs-ic svg{width:100%;height:100%}
+.abs-t{left:calc(var(--u)*124);top:calc(var(--u)*588);font-size:calc(var(--u)*32);font-weight:900}
+.pill{left:calc(var(--u)*123);top:calc(var(--u)*641);height:calc(var(--u)*68);padding:0 calc(var(--u)*30);border-radius:calc(var(--u)*40);background:#cdebc4;color:#2f6b3a;font-size:calc(var(--u)*28);font-weight:800;display:flex;align-items:center;gap:calc(var(--u)*14)}
+.pill.late{background:#ffe3b5;color:#8a5a10}.pill.none{background:#e9eef5;color:#48566b}
+.ubah{right:calc(var(--u)*50);top:calc(var(--u)*610);width:calc(var(--u)*158);height:calc(var(--u)*76);border-radius:calc(var(--u)*40);background:#fff;color:#14244a;font-size:calc(var(--u)*30);font-weight:900}
 
-  /* ===== SALAT SCREEN ===== */
-  #salatScreen {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: #000;
-    z-index: 9999;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 16px;
-  }
-  #salatScreen.active { display: flex; }
-  #salatClock {
-    font-family: 'DM Sans', monospace;
-    font-size: clamp(3.5rem, 14vw, 8rem);
-    font-weight: 300;
-    color: #fff;
-    letter-spacing: 0.05em;
-    line-height: 1;
-  }
-  #salatLabel {
-    font-family: 'Amiri', serif;
-    font-size: clamp(1.2rem, 4vw, 1.8rem);
-    color: #555;
-    letter-spacing: 0.2em;
-  }
-  #salatCountdown {
-    font-size: 0.9rem;
-    color: #333;
-    margin-top: 8px;
-  }
+.menu-h{font-size:calc(var(--u)*38);font-weight:800;margin:calc(var(--u)*44) calc(var(--u)*12) calc(var(--u)*26)}
+.menu{display:grid;grid-template-columns:repeat(4,1fr);row-gap:calc(var(--u)*48);justify-items:center;margin:0 calc(var(--u)*-2)}
+.menu button{display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*18);font-size:calc(var(--u)*29);font-weight:800;color:#8b8476}
+.menu svg{width:calc(var(--u)*175);height:calc(var(--u)*175);transition:transform .15s}
+.menu button:active svg{transform:scale(.92)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*30);margin-top:calc(var(--u)*42)}
+.st{height:calc(var(--u)*232);border-radius:calc(var(--u)*52);padding:calc(var(--u)*30) calc(var(--u)*34);text-align:left;display:flex;flex-direction:column;justify-content:flex-end}
+.st i{font-style:normal;font-size:calc(var(--u)*52);line-height:1;margin-bottom:auto}
+.st b{font-size:calc(var(--u)*38);font-weight:900}.st span{font-size:calc(var(--u)*27);font-weight:800}
+.st:nth-child(1){background:#fde5bf;color:#8a5a10}.st:nth-child(1) b{color:var(--ink)}
+.st:nth-child(2){background:#e4dcf8;color:#6a55b5}
+.st:nth-child(3){background:#cbebc3;color:#3c7043}
+.ring{width:calc(var(--u)*92);height:calc(var(--u)*92);border-radius:50%;margin-bottom:auto;background:conic-gradient(#48a35a var(--p,0%),#fffdf2 0);-webkit-mask:radial-gradient(circle,transparent 60%,#000 62%);mask:radial-gradient(circle,transparent 60%,#000 62%)}
 
-  /* ===== LOCATION MODAL ===== */
-  #locationModal {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,0.8);
-    backdrop-filter: blur(8px);
-    z-index: 1000;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-  }
-  #locationModal.active { display: flex; }
-  .modal-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 32px 28px;
-    max-width: 360px;
-    width: 100%;
-    text-align: center;
-    animation: modalIn 0.4s cubic-bezier(0.34,1.56,0.64,1);
-  }
-  @keyframes modalIn {
-    from { transform: scale(0.85) translateY(20px); opacity:0; }
-    to { transform: scale(1) translateY(0); opacity:1; }
-  }
-  .modal-icon {
-    width: 64px; height: 64px;
-    border-radius: 50%;
-    background: var(--green-glow);
-    border: 1px solid rgba(82,183,136,0.3);
-    display: flex; align-items: center; justify-content: center;
-    margin: 0 auto 20px;
-    font-size: 28px;
-  }
-  .modal-card h2 { font-size: 1.2rem; font-weight: 600; margin-bottom: 10px; }
-  .modal-card p { font-size: 0.88rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 24px; }
-  .btn-primary {
-    width: 100%;
-    padding: 14px;
-    background: linear-gradient(135deg, var(--green), #1a4a35);
-    border: none;
-    border-radius: 12px;
-    color: #fff;
-    font-size: 0.95rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.2s;
-  }
-  .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(45,106,79,0.4); }
+nav{position:fixed;z-index:5;left:50%;transform:translateX(-50%);bottom:calc(calc(var(--u)*48) + env(safe-area-inset-bottom));width:calc(var(--u)*942);height:calc(var(--u)*187);background:#fffcf0;border:calc(var(--u)*7) solid var(--line);border-radius:calc(var(--u)*90);display:flex;align-items:center;justify-content:space-between;padding:0 calc(var(--u)*14);box-shadow:0 calc(var(--u)*12) calc(var(--u)*30) rgba(70,50,20,.2)}
+nav button{width:calc(var(--u)*123);height:calc(var(--u)*123);border-radius:calc(var(--u)*42);display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*22)}
+nav svg{width:calc(var(--u)*96);height:calc(var(--u)*96);flex:none}
+nav span{display:none;font:700 calc(var(--u)*33) 'Baloo 2',Nunito,sans-serif}
+nav button.on{width:calc(var(--u)*326);height:calc(var(--u)*140);border-radius:calc(var(--u)*52)}
+nav button.on span{display:block}
+nav hr{width:calc(var(--u)*5);height:calc(var(--u)*88);background:#ddd6c6;border:0}
+nav .scan{background:var(--line)!important;color:#fff;width:calc(var(--u)*123)}
+nav .scan svg{width:calc(var(--u)*70);height:calc(var(--u)*70)}
 
-  /* ===== ONBOARDING ===== */
-  #onboarding {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: var(--bg);
-    z-index: 900;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 40px 24px;
-  }
-  #onboarding.active { display: flex; }
-  .ob-steps { display: flex; gap: 8px; margin-bottom: 40px; }
-  .ob-dot {
-    width: 8px; height: 8px;
-    border-radius: 4px;
-    background: var(--text-dim);
-    transition: all 0.3s;
-  }
-  .ob-dot.active { width: 24px; background: var(--green-light); }
-  .ob-content { text-align: center; max-width: 320px; animation: fadeUp 0.5s ease; }
-  @keyframes fadeUp {
-    from { opacity:0; transform: translateY(20px); }
-    to { opacity:1; transform: translateY(0); }
-  }
-  .ob-emoji { font-size: 64px; margin-bottom: 24px; display: block; }
-  .ob-content h2 { font-family: 'Amiri', serif; font-size: 1.8rem; margin-bottom: 12px; color: var(--gold-light); }
-  .ob-content p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.7; margin-bottom: 32px; }
-  .ob-nav { display: flex; gap: 12px; width: 100%; max-width: 320px; }
-  .btn-skip { flex:1; padding: 14px; background: transparent; border: 1px solid var(--border); border-radius: 12px; color: var(--text-muted); font-size: 0.9rem; cursor: pointer; transition: all 0.2s; }
-  .btn-next { flex:2; padding: 14px; background: linear-gradient(135deg, var(--green), #1a4a35); border: none; border-radius: 12px; color: #fff; font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: all 0.2s; }
-  .btn-skip:hover { border-color: var(--green-light); color: var(--text); }
-  .btn-next:hover { box-shadow: 0 8px 24px rgba(45,106,79,0.4); }
+.card{background:#fffcf0;border-radius:calc(var(--u)*48);padding:calc(var(--u)*40);margin-top:calc(var(--u)*30);box-shadow:0 calc(var(--u)*6) calc(var(--u)*16) rgba(120,95,50,.12)}
+.card h3{font-size:calc(var(--u)*42)}.card p,.row small{font-size:calc(var(--u)*31);font-weight:600;color:#6f685b;line-height:1.55}
+.arab{font:calc(var(--u)*44)/2 Amiri,serif!important;color:var(--ink)!important;text-align:right;direction:rtl}
+.row{display:flex;align-items:center;justify-content:space-between;gap:calc(var(--u)*20);padding:calc(var(--u)*24) 0;border-bottom:calc(var(--u)*2) solid #eee5d0;font-size:calc(var(--u)*35);font-weight:800}
+.row:last-child{border:0}
+.btn{background:#fdbc55;border-radius:calc(var(--u)*40);padding:calc(var(--u)*20) calc(var(--u)*34);font-size:calc(var(--u)*31);font-weight:900}
+.btn.alt{background:#ece4d1}.btn.sel{background:#8ed08a}
+.chips{display:flex;gap:calc(var(--u)*12);flex-wrap:wrap;justify-content:flex-end}
+.chips .btn{padding:calc(var(--u)*14) calc(var(--u)*22);font-size:calc(var(--u)*27)}
 
-  /* ===== LOADING ===== */
-  #loadingScreen {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: var(--bg);
-    z-index: 800;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 20px;
-  }
-  #loadingScreen.active { display: flex; }
-  .loader-ring {
-    width: 60px; height: 60px;
-    border: 2px solid var(--border);
-    border-top-color: var(--green-light);
-    border-radius: 50%;
-    animation: spin 1s linear infinite;
-  }
-  @keyframes spin { to { transform: rotate(360deg); } }
-  #loadingScreen p { color: var(--text-muted); font-size: 0.9rem; }
+dialog{margin:auto auto 0;width:100%;max-width:480px;max-height:86vh;border:0;border-radius:calc(var(--u)*70) calc(var(--u)*70) 0 0;background:#f8f1e2;color:var(--ink);padding:calc(var(--u)*44) calc(var(--u)*56) calc(var(--u)*70);overflow:auto}
+dialog::backdrop{background:rgba(30,22,8,.45)}
+.dh{display:flex;justify-content:space-between;align-items:center;font-size:calc(var(--u)*48)}
+textarea,input{width:100%;background:#fffcf0;border-radius:calc(var(--u)*36);padding:calc(var(--u)*30);font-size:calc(var(--u)*34);cursor:text}
+textarea{height:calc(var(--u)*520);margin-top:calc(var(--u)*30)}
+.tasbih{display:block;margin:calc(var(--u)*40) auto;width:calc(var(--u)*460);height:calc(var(--u)*460);border-radius:50%;background:#e8ae00;color:#fff;font-size:calc(var(--u)*140);font-weight:900;box-shadow:0 calc(var(--u)*20) 0 #b88800;touch-action:manipulation}
+.compass{width:calc(var(--u)*620);height:calc(var(--u)*620);margin:calc(var(--u)*40) auto;display:block}
+.center{text-align:center}
+video{width:100%;border-radius:calc(var(--u)*40);margin-top:calc(var(--u)*30)}
+#silent{position:fixed;inset:0;z-index:20;background:#000;color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;gap:20px;font-size:18px}
+#silent b{font-size:64px}
+#toast{position:fixed;left:50%;bottom:calc(var(--u)*270);transform:translateX(-50%);background:var(--line);color:#fff;border-radius:calc(var(--u)*60);padding:calc(var(--u)*22) calc(var(--u)*40);font-size:calc(var(--u)*30);font-weight:800;opacity:0;pointer-events:none;transition:.3s;white-space:nowrap;z-index:30}
+#toast.on{opacity:1}
 
-  /* ===== MAIN APP ===== */
-  #app {
-    display: none;
-    min-height: 100vh;
-    max-width: 480px;
-    margin: 0 auto;
-    padding: 0 0 100px;
-  }
-  #app.active { display: block; }
+/* ===== SPLASH ===== */
+#splash{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:linear-gradient(#0b2a55,#2b86cf);color:#fff;overflow:hidden;transition:clip-path .7s cubic-bezier(.7,0,.3,1),visibility 0s .7s;clip-path:circle(150% at 50% 50%);animation:failsafe 0s 6s forwards}
+#splash.done{clip-path:circle(0% at 50% 50%);visibility:hidden}
+@keyframes failsafe{to{visibility:hidden}}
+#splash svg{width:min(70vw,290px);overflow:visible}
+#splash i{position:absolute;width:5px;height:5px;border-radius:50%;background:#fff;animation:twinkle 1.4s ease-in-out infinite}
+.sp-m{transform-origin:100px 170px;animation:spRise 1s .1s cubic-bezier(.3,1.5,.5,1) both}
+.sp-moon{transform-origin:150px 45px;animation:spMoon 1.3s .4s cubic-bezier(.3,1.4,.5,1) both}
+.sp-draw{stroke-dasharray:600;animation:draw 1.8s .2s ease both}
+.sp-name{font:800 30px 'Baloo 2',Nunito,sans-serif;display:flex}
+.sp-name span{animation:letter .5s cubic-bezier(.3,1.8,.5,1) both;white-space:pre}
+.sp-bar{width:180px;height:10px;border-radius:9px;background:rgba(255,255,255,.2);overflow:hidden}
+.sp-bar b{display:block;height:100%;border-radius:9px;background:#fdbc55;animation:load 2.1s .1s cubic-bezier(.6,.1,.3,1) both}
+@keyframes spRise{from{translate:0 80px;scale:.6;opacity:0}}
+@keyframes spMoon{from{translate:-90px 90px;rotate:-120deg;opacity:0}}
+@keyframes draw{from{stroke-dashoffset:600;fill-opacity:0}60%{fill-opacity:0}to{stroke-dashoffset:0}}
+@keyframes letter{from{opacity:0;transform:translateY(24px) scale(.3)}}
+@keyframes load{from{width:0}to{width:100%}}
 
-  /* Header */
-  .app-header {
-    padding: 52px 24px 24px;
-    position: relative;
-  }
-  .header-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 4px;
-  }
-  .city-name {
-    font-family: 'Amiri', serif;
-    font-size: 1.4rem;
-    color: var(--gold-light);
-  }
-  .header-date { font-size: 0.8rem; color: var(--text-muted); }
-  .refresh-btn {
-    width: 36px; height: 36px;
-    border-radius: 50%;
-    background: var(--surface2);
-    border: 1px solid var(--border);
-    color: var(--text-muted);
-    cursor: pointer;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 16px;
-    transition: all 0.2s;
-  }
-  .refresh-btn:hover { color: var(--green-light); border-color: var(--green-light); }
+/* ===== ANIMASI MASUK ===== */
+.intro .tabs{animation:down .6s both}
+.intro .hero{animation:pop .7s .1s cubic-bezier(.3,1.4,.5,1) both}
+.intro .hero .loc,.intro .count,.intro .sub,.intro .abs-t,.intro .pill,.intro .ubah,.intro .abs-ic{animation:up .6s .45s both}
+.intro .t{animation:up .5s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(.5s + var(--i)*.09s)}
+.intro .menu-h{animation:up .5s .5s both}
+.intro .menu button{animation:pop .6s cubic-bezier(.3,1.7,.5,1) both;animation-delay:calc(.6s + var(--i)*.07s)}
+.intro .st{animation:up .6s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(1.1s + var(--i,0)*.12s)}
+.intro nav{animation:navUp .7s .8s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes up{from{opacity:0;translate:0 24px}}
+@keyframes down{from{opacity:0;translate:0 -30px}}
+@keyframes pop{from{opacity:0;scale:.5}}
+@keyframes navUp{from{opacity:0;translate:0 120px}}
 
-  /* Live Clock */
-  .live-clock-wrap {
-    margin: 0 16px 16px;
-    background: linear-gradient(135deg, var(--surface2), var(--surface));
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 24px;
-    position: relative;
-    overflow: hidden;
-  }
-  .live-clock-wrap::before {
-    content: '';
-    position: absolute;
-    top: -40px; right: -40px;
-    width: 120px; height: 120px;
-    background: radial-gradient(circle, rgba(82,183,136,0.1) 0%, transparent 70%);
-    border-radius: 50%;
-  }
-  #liveClock {
-    font-family: 'DM Sans', monospace;
-    font-size: clamp(2.8rem, 10vw, 3.8rem);
-    font-weight: 300;
-    color: var(--text);
-    letter-spacing: 0.04em;
-    line-height: 1;
-  }
-  #liveDate { font-size: 0.82rem; color: var(--text-muted); margin-top: 6px; }
+/* ===== ANIMASI HIDUP ===== */
+.cl1{animation:drift 9s ease-in-out infinite alternate}.cl2{animation:drift 13s -4s ease-in-out infinite alternate-reverse}.cl3{animation:drift 7s ease-in-out infinite alternate}
+.rays{transform-origin:690px 160px;animation:spin 18s linear infinite}
+.bird{animation:fly 14s linear infinite}
+#moon path{transform-origin:720px 160px;animation:swing 4s ease-in-out infinite alternate}
+#moon circle{animation:twinkle 2s ease-in-out infinite}#moon circle:nth-child(2n){animation-delay:-1s}
+.grass{transform-origin:700px 720px;animation:sway 2.4s ease-in-out infinite alternate}
+.t.on{animation:glow 2s infinite}.intro .t.on{animation:up .5s calc(.5s + var(--i)*.09s) both}
+.t.on svg{animation:bob 1.6s ease-in-out infinite alternate}
+.count.tik{animation:tik .35s}
+.loc svg:first-child{animation:bob 1s ease-in-out infinite alternate}
+.menu svg{animation:bob 2.2s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-.45s)}
+.menu button:active svg{scale:.86;rotate:-6deg}
+.menu svg,.st,.btn,.ubah,nav button,.tabs button{transition:scale .2s,rotate .2s,width .35s cubic-bezier(.3,1.5,.5,1),height .35s,background-color .25s}
+.st:active,.btn:active,.ubah:active,nav button:active,.tabs button:active{scale:.91}
+.st i{display:inline-block;transform-origin:50% 90%;animation:flame .9s ease-in-out infinite alternate}
+.ring{animation:bob 2s ease-in-out infinite alternate}
+nav button.on svg{animation:jelly .6s}
+nav button.on span{animation:up .3s both}
+.tabs button.on svg{animation:jelly .6s}
+.page.on .card{animation:up .5s both}.page.on .card:nth-child(2){animation-delay:.1s}.page.on .card:nth-child(3){animation-delay:.2s}
+dialog[open]{animation:sheet .45s cubic-bezier(.25,1.25,.5,1)}
+dialog[open]::backdrop{animation:fade .35s}
+dialog.out{translate:0 100%;transition:translate .28s ease-in}
+dialog.fresh .card,dialog.fresh .row{animation:up .45s both}
+dialog.fresh .card:nth-of-type(2n){animation-delay:.08s}
+dialog.fresh .row:nth-child(2){animation-delay:.07s}dialog.fresh .row:nth-child(3){animation-delay:.14s}dialog.fresh .row:nth-child(4){animation-delay:.21s}dialog.fresh .row:nth-child(5){animation-delay:.28s}
+.compass{animation:spinIn .9s cubic-bezier(.3,1.3,.5,1)}
+.tasbih.hit{animation:jelly .35s}
+.eq{display:flex;gap:8px;justify-content:center;align-items:flex-end;height:60px;margin-top:20px}
+.eq b{width:10px;height:10px;border-radius:5px;background:#ff86b5}
+.playing .eq b{animation:eq .7s ease-in-out infinite alternate}
+#silent[style*=flex]{animation:fade 1s}#silent b{animation:breathe 4s ease-in-out infinite}
+#toast{translate:0 30px;transition:.35s cubic-bezier(.3,1.6,.5,1)}#toast.on{translate:0 0}
+.bit{position:fixed;width:10px;height:14px;border-radius:3px;z-index:50;pointer-events:none}
+@keyframes drift{from{translate:-28px 0}to{translate:14px 6px}}
+@keyframes spin{to{rotate:360deg}}
+@keyframes fly{0%{translate:40px 10px}50%{translate:-500px -30px}51%{opacity:0}100%{translate:40px 10px;opacity:0}}
+@keyframes swing{to{rotate:14deg}}
+@keyframes twinkle{50%{opacity:.15}}
+@keyframes sway{from{rotate:-.6deg}to{rotate:.6deg}}
+@keyframes glow{0%{box-shadow:0 0 0 0 rgba(255,255,255,.6)}100%{box-shadow:0 0 0 14px rgba(255,255,255,0)}}
+@keyframes bob{to{translate:0 -4px}}
+@keyframes tik{40%{scale:1.025}}
+@keyframes flame{from{rotate:-7deg;scale:.94}to{rotate:7deg;scale:1.1}}
+@keyframes jelly{30%{scale:1.22 .82}55%{scale:.88 1.12}75%{scale:1.06 .96}}
+@keyframes sheet{from{translate:0 100%}}
+@keyframes fade{from{opacity:0}}
+@keyframes spinIn{from{rotate:-200deg;scale:.3;opacity:0}}
+@keyframes eq{to{height:56px}}
+@keyframes breathe{50%{scale:1.06;opacity:.65}}
 
-  /* Next Prayer Banner */
-  .next-prayer-banner {
-    margin: 0 16px 16px;
-    background: linear-gradient(135deg, var(--green), #1b4a36);
-    border-radius: var(--radius);
-    padding: 18px 20px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    box-shadow: 0 8px 32px rgba(45,106,79,0.3);
-    position: relative;
-    overflow: hidden;
-  }
-  .next-prayer-banner::after {
-    content: '';
-    position: absolute;
-    right: -20px; top: -20px;
-    width: 100px; height: 100px;
-    background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 70%);
-    border-radius: 50%;
-  }
-  .next-label { font-size: 0.75rem; color: rgba(255,255,255,0.7); margin-bottom: 4px; }
-  .next-name { font-family: 'Amiri', serif; font-size: 1.4rem; color: #fff; }
-  .next-countdown { font-size: 0.8rem; color: rgba(255,255,255,0.75); margin-top: 2px; }
-  .next-time-badge {
-    background: rgba(0,0,0,0.2);
-    border-radius: 12px;
-    padding: 8px 14px;
-    text-align: center;
-  }
-  .next-time-badge .time { font-size: 1.3rem; font-weight: 600; color: #fff; }
-  .next-time-badge .iqamah { font-size: 0.7rem; color: rgba(255,255,255,0.6); margin-top: 2px; }
-
-  /* Prayer List */
-  .section-title {
-    padding: 4px 24px 12px;
-    font-size: 0.75rem;
-    font-weight: 600;
-    color: var(--text-muted);
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-  }
-  .prayer-list { padding: 0 16px; display: flex; flex-direction: column; gap: 8px; }
-  .prayer-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 16px 18px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    transition: all 0.3s;
-    position: relative;
-    overflow: hidden;
-  }
-  .prayer-card.active-prayer {
-    background: var(--surface2);
-    border-color: rgba(82,183,136,0.35);
-    box-shadow: 0 0 0 1px rgba(82,183,136,0.15), 0 4px 20px rgba(45,106,79,0.2);
-  }
-  .prayer-card.active-prayer::before {
-    content: '';
-    position: absolute;
-    left: 0; top: 0; bottom: 0;
-    width: 3px;
-    background: var(--green-light);
-    border-radius: 0 2px 2px 0;
-  }
-  .prayer-card.passed { opacity: 0.45; }
-  .prayer-info { display: flex; align-items: center; gap: 14px; }
-  .prayer-icon {
-    width: 38px; height: 38px;
-    border-radius: 10px;
-    background: var(--surface2);
-    border: 1px solid var(--border);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 18px;
-    flex-shrink: 0;
-  }
-  .active-prayer .prayer-icon {
-    background: var(--green-glow);
-    border-color: rgba(82,183,136,0.3);
-  }
-  .prayer-arabic { font-family: 'Amiri', serif; font-size: 1rem; color: var(--text); line-height: 1; }
-  .prayer-en { font-size: 0.72rem; color: var(--text-muted); margin-top: 2px; }
-  .prayer-times { text-align: right; }
-  .prayer-time-main { font-size: 1.1rem; font-weight: 500; color: var(--text); }
-  .active-prayer .prayer-time-main { color: var(--green-light); }
-  .prayer-time-iqamah { font-size: 0.72rem; color: var(--text-muted); margin-top: 2px; }
-  .prayer-now-badge {
-    display: none;
-    font-size: 0.65rem;
-    font-weight: 600;
-    color: var(--green-light);
-    background: var(--green-glow);
-    border: 1px solid rgba(82,183,136,0.3);
-    padding: 2px 8px;
-    border-radius: 20px;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    margin-top: 4px;
-  }
-  .active-prayer .prayer-now-badge { display: inline-block; }
-
-  /* Hijri section */
-  .hijri-wrap {
-    margin: 16px 16px 0;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 14px 18px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-  .hijri-icon { font-size: 22px; }
-  .hijri-text { font-size: 0.82rem; color: var(--text-muted); }
-  .hijri-date { font-family: 'Amiri', serif; font-size: 1rem; color: var(--gold-light); }
-
-  /* Notification toast */
-  #toast {
-    position: fixed;
-    bottom: 100px;
-    left: 50%;
-    transform: translateX(-50%) translateY(20px);
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 50px;
-    padding: 10px 20px;
-    font-size: 0.82rem;
-    color: var(--text);
-    opacity: 0;
-    transition: all 0.3s;
-    pointer-events: none;
-    white-space: nowrap;
-    z-index: 500;
-    box-shadow: 0 8px 32px rgba(0,0,0,0.4);
-  }
-  #toast.show { opacity:1; transform: translateX(-50%) translateY(0); }
-
-  /* Bottom nav */
-  .bottom-nav {
-    position: fixed;
-    bottom: 0; left: 50%;
-    transform: translateX(-50%);
-    width: 100%;
-    max-width: 480px;
-    background: rgba(10,15,13,0.92);
-    backdrop-filter: blur(20px);
-    border-top: 1px solid var(--border);
-    padding: 12px 0 20px;
-    display: flex;
-    justify-content: space-around;
-  }
-  .nav-btn {
-    display: flex; flex-direction: column; align-items: center;
-    gap: 4px; cursor: pointer; padding: 4px 20px;
-    background: none; border: none; color: var(--text-dim);
-    font-size: 0.65rem; font-family: 'DM Sans', sans-serif;
-    transition: color 0.2s;
-  }
-  .nav-btn.active { color: var(--green-light); }
-  .nav-btn svg { width: 22px; height: 22px; }
-
-  /* Notification permission */
-  .notif-banner {
-    margin: 0 16px 12px;
-    background: rgba(200,169,110,0.08);
-    border: 1px solid rgba(200,169,110,0.2);
-    border-radius: 14px;
-    padding: 12px 16px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    font-size: 0.82rem;
-    color: var(--gold-light);
-    cursor: pointer;
-    transition: all 0.2s;
-  }
-  .notif-banner:hover { background: rgba(200,169,110,0.12); }
-  .notif-banner.hidden { display: none; }
-
-  /* Desktop adjustments */
-  @media (min-width: 520px) {
-    body { background: #060a08; }
-    #app, .bottom-nav { max-width: 420px; }
-    #app { box-shadow: 0 0 80px rgba(0,0,0,0.8); min-height: 100vh; background: var(--bg); }
-  }
-
-  /* Pulse animation for active prayer */
-  @keyframes pulse-ring {
-    0% { box-shadow: 0 0 0 0 rgba(82,183,136,0.3); }
-    70% { box-shadow: 0 0 0 8px rgba(82,183,136,0); }
-    100% { box-shadow: 0 0 0 0 rgba(82,183,136,0); }
-  }
-  .active-prayer { animation: pulse-ring 2s infinite; }
-
-  /* =========================================================
-     MODERN 3D STYLE
-     ========================================================= */
-  body {
-    background:
-      radial-gradient(900px 500px at 15% -10%, rgba(82,183,136,0.18), transparent 60%),
-      radial-gradient(700px 500px at 100% 10%, rgba(200,169,110,0.12), transparent 60%),
-      var(--bg);
-    background-attachment: fixed;
-  }
-  #app { perspective: 1200px; }
-
-  /* Orb dekoratif 3D */
-  #app::before {
-    content: '';
-    position: fixed;
-    top: 90px; right: -60px;
-    width: 180px; height: 180px;
-    border-radius: 50%;
-    background: radial-gradient(circle at 30% 25%, #9ff0c4 0%, #52b788 30%, #1b4a36 70%, #07120d 100%);
-    filter: blur(1px);
-    opacity: 0.35;
-    animation: floatOrb 8s ease-in-out infinite;
-    pointer-events: none;
-    z-index: 0;
-  }
-  @keyframes floatOrb {
-    0%,100% { transform: translateY(0) rotate(0deg); }
-    50% { transform: translateY(-24px) rotate(8deg); }
-  }
-  .app-header, .live-clock-wrap, .next-prayer-banner, .prayer-list, .hijri-wrap, .section-title { position: relative; z-index: 1; }
-
-  .tilt {
-    transform-style: preserve-3d;
-    transition: transform 0.25s ease-out, box-shadow 0.25s ease-out;
-    will-change: transform;
-  }
-
-  .live-clock-wrap {
-    background: linear-gradient(145deg, #1d2a22 0%, #101712 100%);
-    border: 1px solid rgba(255,255,255,0.07);
-    box-shadow:
-      0 1px 0 rgba(255,255,255,0.08) inset,
-      0 -8px 20px rgba(0,0,0,0.35) inset,
-      0 18px 40px rgba(0,0,0,0.55),
-      0 4px 0 #0b110d,
-      0 8px 0 #080d0a;
-  }
-  #liveClock {
-    text-shadow: 0 1px 0 #52b788, 0 2px 0 #3f9b70, 0 3px 0 #2d6a4f, 0 6px 14px rgba(82,183,136,0.45);
-    transform: translateZ(30px);
-  }
-
-  .next-prayer-banner {
-    background: linear-gradient(145deg, #3b8f68 0%, #2d6a4f 45%, #173b2b 100%);
-    border: 1px solid rgba(255,255,255,0.15);
-    box-shadow:
-      0 2px 0 rgba(255,255,255,0.25) inset,
-      0 -10px 24px rgba(0,0,0,0.3) inset,
-      0 20px 40px rgba(45,106,79,0.45),
-      0 5px 0 #153326,
-      0 9px 0 #0e2219;
-  }
-  .next-name, .next-time-badge { transform: translateZ(24px); }
-  .next-time-badge {
-    background: linear-gradient(145deg, rgba(0,0,0,0.35), rgba(0,0,0,0.15));
-    box-shadow: 0 4px 12px rgba(0,0,0,0.35), 0 1px 0 rgba(255,255,255,0.15) inset;
-  }
-
-  .prayer-card {
-    background: linear-gradient(145deg, #18221b 0%, #0f1611 100%);
-    border: 1px solid rgba(255,255,255,0.06);
-    box-shadow:
-      0 1px 0 rgba(255,255,255,0.07) inset,
-      0 10px 24px rgba(0,0,0,0.45),
-      0 3px 0 #0a100c;
-  }
-  .prayer-card:active { transform: translateY(2px) scale(0.99); box-shadow: 0 4px 10px rgba(0,0,0,0.4), 0 1px 0 #0a100c; }
-  .prayer-card.active-prayer {
-    background: linear-gradient(145deg, #223a2c 0%, #14241b 100%);
-    box-shadow:
-      0 1px 0 rgba(255,255,255,0.12) inset,
-      0 14px 32px rgba(45,106,79,0.4),
-      0 4px 0 #0f2218;
-  }
-  .prayer-icon {
-    background: linear-gradient(145deg, #243229, #121a15);
-    box-shadow: 0 4px 10px rgba(0,0,0,0.45), 0 1px 0 rgba(255,255,255,0.1) inset;
-    transform: translateZ(20px);
-  }
-  .hijri-wrap {
-    background: linear-gradient(145deg, #18221b, #0f1611);
-    box-shadow: 0 1px 0 rgba(255,255,255,0.07) inset, 0 10px 24px rgba(0,0,0,0.4), 0 3px 0 #0a100c;
-  }
-  .refresh-btn, .btn-primary, .btn-next {
-    box-shadow: 0 1px 0 rgba(255,255,255,0.2) inset, 0 5px 0 #0f2a1e, 0 10px 20px rgba(0,0,0,0.4);
-    transition: transform .12s, box-shadow .12s;
-  }
-  .refresh-btn:active, .btn-primary:active, .btn-next:active {
-    transform: translateY(4px);
-    box-shadow: 0 1px 0 rgba(255,255,255,0.2) inset, 0 1px 0 #0f2a1e, 0 4px 8px rgba(0,0,0,0.4);
-  }
-  .modal-card {
-    background: linear-gradient(145deg, #18221b, #0e1410);
-    box-shadow: 0 1px 0 rgba(255,255,255,0.08) inset, 0 30px 70px rgba(0,0,0,0.7);
-  }
-  .ob-emoji { filter: drop-shadow(0 14px 18px rgba(0,0,0,0.6)); animation: floatOrb 5s ease-in-out infinite; }
-  .bottom-nav { display: none; }
-
-  /* =========================================================
-     ALERT ONLINE / OFFLINE
-     ========================================================= */
-  #netAlert {
-    position: fixed;
-    top: 0; left: 50%;
-    transform: translate(-50%, -140%);
-    width: calc(100% - 24px);
-    max-width: 440px;
-    margin-top: calc(env(safe-area-inset-top, 0px) + 12px);
-    padding: 14px 18px;
-    border-radius: 18px;
-    display: flex; align-items: center; gap: 12px;
-    z-index: 10000;
-    font-size: 0.88rem; font-weight: 500; color: #fff;
-    transition: transform 0.5s cubic-bezier(0.34,1.56,0.64,1);
-    border: 1px solid rgba(255,255,255,0.18);
-    backdrop-filter: blur(14px);
-  }
-  #netAlert.show { transform: translate(-50%, 0); }
-  #netAlert.offline {
-    background: linear-gradient(145deg, #c0392b, #7b241c);
-    box-shadow: 0 1px 0 rgba(255,255,255,0.3) inset, 0 4px 0 #4a1610, 0 16px 30px rgba(192,57,43,0.45);
-  }
-  #netAlert.online {
-    background: linear-gradient(145deg, #3b8f68, #1b4a36);
-    box-shadow: 0 1px 0 rgba(255,255,255,0.3) inset, 0 4px 0 #0f2a1e, 0 16px 30px rgba(45,106,79,0.5);
-  }
-  #netAlert .net-dot {
-    width: 12px; height: 12px; border-radius: 50%;
-    background: #fff; flex-shrink: 0;
-    animation: netPulse 1.4s infinite;
-  }
-  @keyframes netPulse {
-    0% { box-shadow: 0 0 0 0 rgba(255,255,255,0.7); }
-    100% { box-shadow: 0 0 0 12px rgba(255,255,255,0); }
-  }
-  #netAlert small { display:block; font-weight:400; opacity:.8; font-size:.74rem; margin-top:2px; }
-
-  /* Status chip online/offline di header */
-  .net-chip {
-    display: inline-flex; align-items: center; gap: 6px;
-    margin-top: 6px; padding: 3px 10px;
-    border-radius: 20px; font-size: 0.68rem; font-weight: 600;
-    letter-spacing: .04em;
-    background: rgba(82,183,136,0.12); color: var(--green-light);
-    border: 1px solid rgba(82,183,136,0.3);
-  }
-  .net-chip i { width:6px; height:6px; border-radius:50%; background: currentColor; display:inline-block; }
-  .net-chip.off { background: rgba(231,76,60,0.12); color:#ff8a7a; border-color: rgba(231,76,60,0.35); }
-
-  /* =========================================================
-     BANNER INSTALL PWA
-     ========================================================= */
-  #installBanner {
-    display: none;
-    position: fixed;
-    left: 50%; bottom: 16px;
-    transform: translateX(-50%);
-    width: calc(100% - 24px); max-width: 440px;
-    padding: 14px 16px;
-    border-radius: 20px;
-    align-items: center; gap: 12px;
-    z-index: 9000;
-    background: linear-gradient(145deg, #1f2e25, #101712);
-    border: 1px solid rgba(82,183,136,0.25);
-    box-shadow: 0 1px 0 rgba(255,255,255,0.1) inset, 0 4px 0 #0a100c, 0 20px 40px rgba(0,0,0,0.6);
-    animation: fadeUp .5s ease;
-  }
-  #installBanner.show { display: flex; }
-  #installBanner img { width: 46px; height: 46px; border-radius: 12px; box-shadow: 0 6px 14px rgba(0,0,0,.5); }
-  #installBanner .ib-text { flex:1; font-size:.82rem; line-height:1.35; }
-  #installBanner .ib-text b { display:block; font-size:.92rem; color: var(--gold-light); }
-  #installBanner .ib-text span { color: var(--text-muted); font-size:.74rem; }
-  #installBtn {
-    padding: 10px 16px; border:none; border-radius: 12px; cursor:pointer;
-    background: linear-gradient(145deg, #3b8f68, #1b4a36); color:#fff; font-weight:600; font-size:.82rem;
-    box-shadow: 0 1px 0 rgba(255,255,255,.25) inset, 0 4px 0 #0f2a1e;
-  }
-  #installBtn:active { transform: translateY(3px); box-shadow: 0 1px 0 #0f2a1e; }
-  #installClose { background:none; border:none; color: var(--text-muted); font-size:1.2rem; cursor:pointer; padding:4px; }
-
-  /* Saat dibuka sebagai PWA (standalone) */
-  @media (display-mode: standalone) {
-    .app-header { padding-top: calc(env(safe-area-inset-top, 0px) + 40px); }
-    #installBanner { display: none !important; }
-  }
-  /* Ikon SVG (pengganti emoji) */
-  svg.ic { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; display: block; }
-  .prayer-icon { color: var(--gold-light); }
-  .prayer-icon svg { width: 20px; height: 20px; }
-  .active-prayer .prayer-icon { color: var(--green-light); }
-  .modal-icon { color: var(--green-light); }
-  .modal-icon svg { width: 30px; height: 30px; }
-  .hijri-icon { color: var(--gold-light); }
-  .hijri-icon svg { width: 24px; height: 24px; }
-  .refresh-btn svg { width: 18px; height: 18px; }
-  .notif-banner > span:first-child svg { width: 20px; height: 20px; }
-  .ob-emoji { display:flex; justify-content:center; color: var(--green-light); }
-  .ob-emoji svg { width: 72px; height: 72px; stroke-width: 1.3; }
-  .btn-primary { display:flex; align-items:center; justify-content:center; gap:8px; }
-  .btn-primary svg { width: 18px; height: 18px; }
-  #installClose svg { width: 18px; height: 18px; }
-  .net-ico { width: 26px; height: 26px; flex-shrink:0; }
-  .net-ico svg { width: 26px; height: 26px; stroke-width: 2; }
-  /* ===== JAM DIGITAL BARU ===== */
-  #liveClock { font-size: 1rem; text-shadow: none; transform: none; letter-spacing: 0; font-weight: 400; color: inherit; line-height: normal; }
-  .clk { display: flex; align-items: flex-start; justify-content: center; gap: 6px; perspective: 600px; }
-  .clk-unit { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 0; }
-  .clk-tile {
-    position: relative; width: 100%; text-align: center;
-    padding: 14px 0 12px;
-    font-family: 'DM Sans', sans-serif; font-variant-numeric: tabular-nums;
-    font-size: clamp(2.3rem, 12vw, 3.2rem); font-weight: 600; line-height: 1;
-    color: #e8f0eb;
-    text-shadow: 0 0 18px rgba(82,183,136,0.55), 0 2px 0 rgba(0,0,0,0.5);
-    border-radius: 16px;
-    background: linear-gradient(180deg, #2c3e33 0%, #1e2d24 49.5%, #0c120e 50%, #141f18 100%);
-    border: 1px solid rgba(255,255,255,0.08);
-    box-shadow: 0 1px 0 rgba(255,255,255,0.14) inset, 0 -10px 18px rgba(0,0,0,0.35) inset,
-                0 10px 22px rgba(0,0,0,0.55), 0 4px 0 #080d0a;
-  }
-  .clk-tile::after { content:''; position:absolute; left:0; right:0; top:50%; height:2px; margin-top:-1px; background: rgba(0,0,0,0.65); box-shadow: 0 1px 0 rgba(255,255,255,0.06); }
-  .clk-tile::before { content:''; position:absolute; inset:0; border-radius:16px; background: linear-gradient(160deg, rgba(255,255,255,0.10), transparent 40%); pointer-events:none; }
-  .clk-unit.secs .clk-tile { color: var(--gold-light); text-shadow: 0 0 18px rgba(232,201,142,0.6), 0 2px 0 rgba(0,0,0,0.5); }
-  .clk-tile.flip { animation: tileFlip .4s ease-out; transform-origin: 50% 50%; }
-  @keyframes tileFlip { 0% { transform: rotateX(-65deg); opacity: .35; } 100% { transform: rotateX(0); opacity: 1; } }
-  .clk-unit > span { font-size: .6rem; letter-spacing: .16em; color: var(--text-muted); font-weight: 600; }
-  .clk-sep { display: flex; flex-direction: column; gap: 10px; padding-top: 22px; }
-  .clk-sep i { width: 6px; height: 6px; border-radius: 50%; background: var(--green-light); box-shadow: 0 0 10px var(--green-light); animation: sepBlink 1s steps(2) infinite; }
-  @keyframes sepBlink { 50% { opacity: .15; } }
-  #liveDate { text-align: center; margin-top: 16px; font-size: .84rem; color: var(--text); letter-spacing: .02em; }
-  .clk-bar { height: 3px; border-radius: 3px; margin-top: 12px; background: rgba(255,255,255,0.06); overflow: hidden; }
-  .clk-bar i { display:block; height:100%; width:0; background: linear-gradient(90deg, var(--green-light), var(--gold-light)); box-shadow: 0 0 8px rgba(232,201,142,.6); }
-
-  /* ===== KOMPAS KIBLAT ===== */
-  .qibla-card {
-    margin: 0 16px; padding: 24px 18px 20px; border-radius: var(--radius); text-align: center;
-    background: linear-gradient(145deg, #1a261e, #0e1410);
-    border: 1px solid rgba(255,255,255,0.06);
-    box-shadow: 0 1px 0 rgba(255,255,255,0.08) inset, 0 14px 30px rgba(0,0,0,0.5), 0 4px 0 #0a100c;
-    position: relative; z-index: 1;
-  }
-  .compass {
-    position: relative; width: min(250px, 70vw); aspect-ratio: 1; margin: 12px auto 20px; border-radius: 50%;
-    background: radial-gradient(circle at 35% 30%, #22332a 0%, #101813 60%, #0a100c 100%);
-    box-shadow: 0 0 0 7px #131c16, 0 0 0 8px rgba(255,255,255,0.1), 0 22px 40px rgba(0,0,0,0.65),
-                inset 0 6px 16px rgba(255,255,255,0.05), inset 0 -10px 24px rgba(0,0,0,0.6);
-    transition: box-shadow .4s;
-  }
-  .compass.aligned { box-shadow: 0 0 0 7px #1b4a36, 0 0 0 8px rgba(82,183,136,0.6), 0 0 40px rgba(82,183,136,0.55), 0 22px 40px rgba(0,0,0,0.65), inset 0 6px 16px rgba(255,255,255,0.05), inset 0 -10px 24px rgba(0,0,0,0.6); }
-  .compass-dial { position: absolute; inset: 0; will-change: transform; }
-  .compass-dial svg { width: 100%; height: 100%; display: block; }
-  .compass-pointer {
-    position: absolute; top: -20px; left: 50%; margin-left: -10px; z-index: 3;
-    width: 0; height: 0; border-left: 10px solid transparent; border-right: 10px solid transparent;
-    border-top: 18px solid var(--gold-light); filter: drop-shadow(0 3px 4px rgba(0,0,0,0.6));
-  }
-  .compass.aligned .compass-pointer { border-top-color: var(--green-light); filter: drop-shadow(0 0 8px var(--green-light)); }
-  .compass-hub {
-    position: absolute; top: 50%; left: 50%; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; z-index: 2;
-    background: radial-gradient(circle at 35% 30%, #f3dcae, #c8a96e 55%, #7a6232);
-    box-shadow: 0 3px 6px rgba(0,0,0,0.6), 0 1px 0 rgba(255,255,255,0.4) inset;
-  }
-  .qibla-status { font-size: .95rem; font-weight: 600; color: var(--gold-light); min-height: 1.4em; }
-  .compass.aligned + .qibla-status { color: var(--green-light); }
-  .qibla-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
-  .qibla-stat { padding: 10px 4px; border-radius: 12px; background: linear-gradient(145deg,#18221b,#0f1611); box-shadow: 0 1px 0 rgba(255,255,255,0.07) inset, 0 4px 10px rgba(0,0,0,0.4); }
-  .qibla-stat b { display:block; font-size: 1rem; font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; }
-  .qibla-stat span { font-size: .62rem; letter-spacing: .08em; color: var(--text-muted); text-transform: uppercase; }
-  .qibla-note { font-size: .74rem; color: var(--text-muted); margin-top: 12px; line-height: 1.5; }
-  #compassBtn { margin-top: 16px; }
-  #compassBtn.hidden { display: none; }
-  .section-title.q { margin-top: 20px; }
-
-  @media (prefers-reduced-motion: reduce) {
-    * { animation: none !important; transition: none !important; }
-  }
+/* ===== BANNER PASANG ===== */
+#install{position:fixed;z-index:6;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top));max-width:456px;margin:0 auto;display:none;align-items:center;gap:12px;background:#fffcf0;border:2px solid var(--line);border-radius:22px;padding:12px;box-shadow:0 10px 30px rgba(70,50,20,.3)}
+#install.on{display:flex;animation:down .6s cubic-bezier(.3,1.5,.5,1)}
+#install img{width:46px;height:46px;border-radius:12px;animation:bob 1s ease-in-out infinite alternate}
+#install div{flex:1;font-size:13px;font-weight:700;line-height:1.35}
+#install .btn{font-size:14px;padding:10px 16px;border-radius:20px}
+#install #later{font-size:22px;padding:2px 6px}
+@media (display-mode:standalone){main{padding-top:calc(calc(var(--u)*34) + env(safe-area-inset-top))}}
+@media (prefers-reduced-motion:reduce){*,::backdrop{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}}
 </style>
 </head>
 <body>
-
-<!-- ALERT ONLINE / OFFLINE -->
-<div id="netAlert" role="status" aria-live="polite">
-  <div class="net-ico" id="netIco"></div>
-  <div><span id="netAlertTitle">—</span><small id="netAlertSub"></small></div>
+<div id="splash">
+  <svg viewBox="0 0 200 180" aria-hidden="true">
+    <path class="sp-moon" fill="#ffd84d" d="M148 22a24 24 0 1 0 24 36 19 19 0 0 1-24-36Z"/>
+    <g class="sp-m" stroke="#10243a" stroke-width="3" stroke-linejoin="round">
+      <path class="sp-draw" fill="#f3e3bd" d="M45 110h110v60H45ZM22 75h18v95H22ZM160 75h18v95h-18Z"/>
+      <path class="sp-draw" fill="#46b07c" d="M50 110c-6-34 30-45 50-66 20 21 56 32 50 66ZM20 75l11-22 11 22ZM158 75l11-22 11 22Z"/>
+      <path fill="#2f7a58" d="M88 170v-26q12-22 24 0v26ZM58 160v-22q9-14 18 0v22ZM124 160v-22q9-14 18 0v22Z"/>
+    </g>
+  </svg>
+  <div class="sp-name" id="spName"></div>
+  <div class="sp-bar"><b></b></div>
 </div>
-
-<!-- BANNER INSTALL PWA -->
-<div id="installBanner">
-  <img id="installImg" alt="Ikon Waktu Sholat">
-  <div class="ib-text"><b>Pasang Aplikasi</b><span>Tambahkan ke layar utama, buka cepat & bisa offline.</span></div>
-  <button id="installBtn">Pasang</button>
-  <button id="installClose" aria-label="Tutup" data-ic="close"></button>
-</div>
-
-<!-- SALAT SCREEN -->
-<div id="salatScreen">
-  <div id="salatClock">00:00:00</div>
-  <div id="salatLabel">وَقْتُ الصَّلَاةِ</div>
-  <div id="salatCountdown">Layar akan kembali dalam <span id="salatTimer">5:00</span></div>
-</div>
-
-<!-- LOCATION MODAL -->
-<div id="locationModal">
-  <div class="modal-card">
-    <div class="modal-icon" data-ic="pin"></div>
-    <h2>Izin Lokasi Diperlukan</h2>
-    <p>Untuk menampilkan jadwal sholat yang akurat, aplikasi membutuhkan akses ke lokasi Anda saat ini.</p>
-    <button class="btn-primary" onclick="requestLocation()"><span data-ic="pin" style="display:contents"></span>Aktifkan Lokasi</button>
+<div id="install"><img src="asset/icon-192.png" alt=""><div id="itext">Pasang Waktu Sholat di layar utama</div><button class="btn" id="doInstall">Pasang</button><button id="later" aria-label="Tutup">×</button></div>
+<main>
+  <div class="tabs">
+    <button class="on" data-page="ibadah"><svg><use href="#i-mosque"/></svg>Ibadah</button>
+    <button data-page="belajar"><svg><use href="#i-learn"/></svg>Belajar</button>
   </div>
-</div>
 
-<!-- ONBOARDING -->
-<div id="onboarding">
-  <div class="ob-steps" id="obSteps"></div>
-  <div class="ob-content" id="obContent"></div>
-  <div class="ob-nav">
-    <button class="btn-skip" onclick="skipOnboarding()">Lewati</button>
-    <button class="btn-next" id="obNextBtn" onclick="nextOnboarding()">Lanjut</button>
-  </div>
-</div>
-
-<!-- LOADING -->
-<div id="loadingScreen">
-  <div class="loader-ring"></div>
-  <p>Mengambil jadwal sholat...</p>
-</div>
-
-<!-- MAIN APP -->
-<div id="app">
-  <div class="app-header">
-    <div class="header-top">
-      <div>
-        <div class="city-name" id="cityName">—</div>
-        <div class="header-date" id="headerDate">—</div>
-        <div class="net-chip" id="netChip"><i></i><span>Online</span></div>
-      </div>
-      <button class="refresh-btn" onclick="refreshData()" title="Perbarui" data-ic="refresh"></button>
+  <section class="page on" id="ibadah">
+    <div class="hero" id="hero">
+      <svg viewBox="0 0 966 747" preserveAspectRatio="none" aria-hidden="true">
+        <defs><linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop id="s1" stop-color="#0e3d74"/><stop id="s2" offset=".7" stop-color="#2b86cf"/></linearGradient></defs>
+        <rect width="966" height="747" fill="url(#sky)"/>
+        <g id="sun" stroke="#2c3a52" stroke-width="3"><circle cx="690" cy="160" r="45" fill="#fbd13d"/><circle cx="676" cy="146" r="10" fill="#fff3b0" stroke="none"/>
+          <path class="rays" stroke="#fbd13d" stroke-width="10" stroke-linecap="round" d="M694 98V80M735 118l17-17M752 160h22M737 203l15 15M688 222v20M643 201l-15 14M628 158h-20M645 118l-14-15"/></g>
+        <g id="moon" display="none"><path d="M700 100a62 62 0 1 0 55 90 50 50 0 0 1-55-90Z" fill="#ffe58a"/><g fill="#fff"><circle cx="560" cy="80" r="4"/><circle cx="610" cy="230" r="3"/><circle cx="820" cy="90" r="5"/><circle cx="880" cy="190" r="3"/></g></g>
+        <g fill="#e9eef6" stroke="#2c3a52" stroke-width="4" stroke-linejoin="round">
+          <path class="cl1" d="M790 305c-45 0-42-55 5-55 0-35 45-55 70-30 30-35 90-15 80 30 45 5 40 55-5 55Z"/>
+          <path class="cl2" d="M620 385c-40 0-35-45 8-42 5-45 60-50 68-12 30-12 45 45 5 54Z" opacity=".85"/>
+          <path class="cl3" d="M945 55c-20-5-5-35 12-25 10-18 30-5 28 8v17Z"/></g>
+        <path class="bird" d="M940 125q14-12 22 2 8-14 22-4" fill="none" stroke="#13294a" stroke-width="4"/>
+        <g stroke="#1d3b2a" stroke-width="4" stroke-linejoin="round">
+          <path fill="#3e8c3c" d="M560 640c10-45 55-45 62-30 5-48 75-60 90-12 40-20 70 15 60 42ZM850 635c0-45 40-55 62-35 15-35 54-25 54 0v40Z"/>
+          <path fill="#f3e3bd" d="M714 550h170v100H714Z"/><path fill="#f3e3bd" d="M878 420h40v230h-40Z"/>
+          <path fill="#2f9157" d="M715 552c-5-45 40-70 84-92 44 22 89 47 84 92ZM873 420c0-30 16-36 25-50 9 14 27 20 25 50Z"/>
+          <path fill="#e3cf9f" d="M708 548h182v18H708ZM870 418h56v18h-56ZM872 500h52v14h-52Z"/>
+          <path fill="#21663f" d="M740 640v-40q15-28 30 0v40ZM785 640v-45q15-30 30 0v45ZM830 640v-40q15-28 30 0v40Z"/>
+          <path fill="#e8b93c" stroke-width="3" d="M800 420a20 20 0 1 0 18 30 16 16 0 0 1-18-30ZM900 342a15 15 0 1 0 13 22 12 12 0 0 1-13-22Z"/>
+          <path fill="#5da13c" d="M0 660c140-40 260-10 330 10 130-50 420-75 636-20v97H0Z"/>
+          <path fill="#468a34" d="M0 705c260-60 620 60 966-25v67H0Z"/>
+        </g>
+        <path class="grass" stroke="#2f6b28" stroke-width="5" fill="none" stroke-linecap="round" d="M525 700l8-14 5 14 10-18M705 660l8-12 5 12 9-14M820 715l8-16 6 16 10-16M920 665l7-12 5 12 9-12"/>
+      </svg>
+      <button class="loc" id="locBtn"><svg><use href="#l-pin"/></svg><b id="city">Tamanan, Banguntapan</b><svg><use href="#l-next"/></svg></button>
+      <div class="count" id="count">--:--:--</div>
+      <div class="sub" id="sub">Menghitung…</div>
+      <div class="times" id="times"></div>
+      <div class="hr"></div>
+      <div class="abs-ic"><svg><use id="absIc" href="#l-dzuhur"/></svg></div>
+      <div class="abs-t" id="absT">Absen Zuhur</div>
+      <div class="pill none" id="pill">Belum absen</div>
+      <button class="ubah" id="ubah">Ubah</button>
     </div>
-  </div>
 
-  <div id="notifBanner" class="notif-banner" onclick="requestNotifPermission()">
-    <span data-ic="bell"></span>
-    <span>Aktifkan notifikasi adzan 10 menit sebelum waktu sholat</span>
-  </div>
+    <h2 class="menu-h">Menu</h2>
+    <div class="menu" id="menu"></div>
 
-  <div class="hijri-wrap">
-    <div class="hijri-icon" data-ic="moon"></div>
-    <div>
-      <div class="hijri-date" id="hijriDate">—</div>
-      <div class="hijri-text">Kalender Hijriyah</div>
+    <div class="stats">
+      <button class="st" data-open="pelacak"><i>🔥</i><b id="streak">0</b><span>hari beruntun</span></button>
+      <button class="st" data-open="pelacak"><i>⚡</i><b id="xp">+0</b><span>XP hari ini</span></button>
+      <button class="st" data-open="ngaji"><div class="ring" id="ring"></div><b id="pages">0/5 hlm</b><span>ngaji hari ini</span></button>
     </div>
-  </div>
+  </section>
 
-  <div class="live-clock-wrap" style="margin-top:12px;">
-    <div id="liveClock" class="clk">
-      <div class="clk-unit"><div class="clk-tile" id="clkH">--</div><span>JAM</span></div>
-      <div class="clk-sep"><i></i><i></i></div>
-      <div class="clk-unit"><div class="clk-tile" id="clkM">--</div><span>MENIT</span></div>
-      <div class="clk-sep"><i></i><i></i></div>
-      <div class="clk-unit secs"><div class="clk-tile" id="clkS">--</div><span>DETIK</span></div>
-    </div>
-    <div class="clk-bar"><i id="clkBar"></i></div>
-    <div id="liveDate">—</div>
-  </div>
+  <section class="page" id="belajar">
+    <div class="card"><h3>Rukun Islam</h3><p>1. Syahadat<br>2. Sholat<br>3. Zakat<br>4. Puasa Ramadan<br>5. Haji bagi yang mampu</p></div>
+    <div class="card"><h3>Rukun Iman</h3><p>Iman kepada Allah, malaikat, kitab, rasul, hari akhir, serta qada dan qadar.</p></div>
+    <div class="card"><h3>Urutan Wudu</h3><p>Niat, basuh wajah, basuh tangan sampai siku, usap kepala, basuh kaki sampai mata kaki, tertib.</p></div>
+  </section>
+</main>
 
-  <div class="next-prayer-banner" id="nextBanner">
-    <div>
-      <div class="next-label">BERIKUTNYA</div>
-      <div class="next-name" id="nextName">—</div>
-      <div class="next-countdown" id="nextCountdown">menghitung...</div>
-    </div>
-    <div class="next-time-badge">
-      <div class="time" id="nextTime">--:--</div>
-      <div class="iqamah" id="nextIqamah">Iqamah --:--</div>
-    </div>
-  </div>
+<nav id="nav">
+  <button class="on" data-nav="home" style="background:#fdbc55"><svg><use href="#i-home"/></svg><span>Beranda</span></button>
+  <button data-nav="jadwal" style="background:#35ace0"><svg><use href="#i-mat"/></svg><span>Sholat</span></button>
+  <button data-nav="ngaji" style="background:#8cbc4f"><svg><use href="#i-quran"/></svg><span>Ngaji</span></button>
+  <button data-nav="atur" style="background:#c92f62"><svg><use href="#i-gear"/></svg><span>Atur</span></button>
+  <hr>
+  <button class="scan" data-nav="scan" aria-label="Pindai"><svg><use href="#l-scan"/></svg></button>
+</nav>
 
-  <div class="section-title">WAKTU SHOLAT HARI INI</div>
-  <div class="prayer-list" id="prayerList"></div>
-
-  <div class="section-title q">ARAH KIBLAT</div>
-  <div class="qibla-card">
-    <div class="compass" id="compass">
-      <div class="compass-pointer"></div>
-      <div class="compass-dial" id="compassDial"></div>
-      <div class="compass-hub"></div>
-    </div>
-    <div class="qibla-status" id="qiblaStatus">Menghitung arah kiblat...</div>
-    <div class="qibla-stats">
-      <div class="qibla-stat"><b id="qStatQ">--°</b><span>Kiblat</span></div>
-      <div class="qibla-stat"><b id="qStatH">--°</b><span>Arah HP</span></div>
-      <div class="qibla-stat"><b id="qStatD">-- km</b><span>Ke Ka'bah</span></div>
-    </div>
-    <button class="btn-primary" id="compassBtn" onclick="startCompass()" data-ic="compass">Aktifkan Kompas</button>
-    <div class="qibla-note" id="qiblaNote">Putar perangkat hingga ikon Ka'bah berada tepat di bawah penunjuk emas. Jauhkan dari magnet dan logam.</div>
-  </div>
-</div>
-
+<dialog id="dlg"><div class="dh"><h2 id="dt"></h2><button class="btn alt" id="close">Tutup</button></div><div id="db"></div></dialog>
+<div id="silent"><b id="sc"></b>Waktu sholat · ketuk untuk kembali</div>
 <div id="toast"></div>
 
-<script>
-// ===== IKON SVG =====
-const IC_PATHS = {
-  sunrise:'<path d="M12 2v6M4.93 10.93l1.41 1.41M2 18h2M20 18h2M19.07 10.93l-1.41 1.41M22 22H2M8 6l4-4 4 4M16 18a4 4 0 0 0-8 0"/>',
-  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>',
-  cloudsun:'<path d="M12 2v2M4.93 4.93l1.41 1.41M20 12h2M19.07 4.93l-1.41 1.41M15.95 12.65a4 4 0 0 0-5.93-4.13M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z"/>',
-  sunset:'<path d="M12 10V2M4.93 10.93l1.41 1.41M2 18h2M20 18h2M19.07 10.93l-1.41 1.41M22 22H2M16 6l-4 4-4-4M16 18a4 4 0 0 0-8 0"/>',
-  moon:'<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
-  pin:'<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
-  bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
-  mosque:'<path d="M3 21h18M5 21v-8a7 7 0 0 1 14 0v8M12 3v3M9 21v-4a3 3 0 0 1 6 0v4"/>',
-  night:'<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/><path d="M17 3v4M15 5h4"/>',
-  refresh:'<path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5"/>',
-  close:'<path d="M18 6 6 18M6 6l12 12"/>',
-  compass:'<circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36 6.36-2.12Z"/>',
-  wifi:'<path d="M5 13a10 10 0 0 1 14 0M8.5 16.4a5 5 0 0 1 7 0M2 8.8a15 15 0 0 1 20 0M12 20h.01"/>',
-  wifioff:'<path d="M12 20h.01M8.5 16.4a5 5 0 0 1 7 0M2 8.8a15 15 0 0 1 4.2-2.7M22 8.8a15 15 0 0 0-5.6-3M5 12.9a10 10 0 0 1 5.2-2.7M19 12.9a10 10 0 0 0-2.4-1.7M2 2l20 20"/>'
-};
-const ic = n => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${IC_PATHS[n]}</svg>`;
-document.querySelectorAll('[data-ic]').forEach(el => { el.innerHTML = ic(el.dataset.ic) + el.innerHTML; });
+<svg width="0" height="0" style="position:absolute">
+<defs>
+<g id="ln" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</defs>
+<symbol id="l-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.3" d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3" fill="none" stroke="currentColor" stroke-width="2.3"/></symbol>
+<symbol id="l-next" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" d="m9 5 7 7-7 7"/></symbol>
+<symbol id="l-fajr" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M2 21h20M7 17a5 5 0 0 1 10 0ZM12 10V2M9 5l3-3 3 3"/></symbol>
+<symbol id="l-dzuhur" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.500 17.5 5 19"/><circle cx="12" cy="12" r="4.500" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+<symbol id="l-asr" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M2 20h20M7 16a5 5 0 0 1 10 0ZM12 5v3M4 10l2.500 2M20 10l-2.500 2"/></symbol>
+<symbol id="l-maghrib" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M2 21h20M7 17a5 5 0 0 1 10 0ZM12 2v8M9 7l3 3 3-3"/></symbol>
+<symbol id="l-isha" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.200" stroke-linejoin="round" d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+<symbol id="l-scan" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3M7 12h10"/></symbol>
 
-// ===== PWA: IKON, MANIFEST (SEMUA DI SATU FILE) =====
-function drawIcon(size, maskable) {
-  const c = document.createElement('canvas'); c.width = c.height = size;
-  const x = c.getContext('2d'), cx = size/2, cy = size/2;
-  x.fillStyle = '#0a0f0d'; x.fillRect(0,0,size,size);
-  let g = x.createRadialGradient(cx, size*0.35, 0, cx, size*0.35, size*0.8);
-  g.addColorStop(0,'rgba(82,183,136,0.35)'); g.addColorStop(1,'rgba(10,15,13,0)');
-  x.fillStyle = g; x.fillRect(0,0,size,size);
-  const R = size * (maskable ? 0.28 : 0.36);
-  x.save(); x.shadowColor = 'rgba(0,0,0,0.6)'; x.shadowBlur = size*0.05; x.shadowOffsetY = size*0.03;
-  g = x.createRadialGradient(cx-R*0.35, cy-R*0.4, R*0.05, cx, cy, R);
-  g.addColorStop(0,'#b6f5d2'); g.addColorStop(0.4,'#52b788'); g.addColorStop(0.85,'#1b4a36'); g.addColorStop(1,'#0c2419');
-  x.fillStyle = g; x.beginPath(); x.arc(cx, cy, R, 0, Math.PI*2); x.fill(); x.restore();
-  const o = document.createElement('canvas'); o.width = o.height = size;
-  const k = o.getContext('2d'), rc = R*0.58;
-  k.fillStyle = '#e8c98e'; k.beginPath(); k.arc(cx, cy, rc, 0, Math.PI*2); k.fill();
-  k.globalCompositeOperation = 'destination-out';
-  k.beginPath(); k.arc(cx+rc*0.5, cy-rc*0.1, rc*0.85, 0, Math.PI*2); k.fill();
-  x.save(); x.shadowColor = 'rgba(0,0,0,0.5)'; x.shadowBlur = size*0.02; x.shadowOffsetY = size*0.01;
-  x.drawImage(o,0,0); x.restore();
-  return c.toDataURL('image/png');
-}
-const ICON192 = drawIcon(192), ICON512 = drawIcon(512), ICONMASK = drawIcon(512, true);
-document.getElementById('favLink').href = ICON192;
-document.getElementById('appleIcon').href = ICON192;
-document.getElementById('installImg').src = ICON192;
-try {
-  const base = location.href.split('#')[0].split('?')[0];
-  const manifest = {
-    name: 'Waktu Sholat', short_name: 'Sholat',
-    description: 'Jadwal sholat real-time berbasis lokasi dengan notifikasi adzan.',
-    start_url: base, scope: base.slice(0, base.lastIndexOf('/') + 1),
-    display: 'standalone', orientation: 'portrait',
-    background_color: '#0a0f0d', theme_color: '#0a0f0d', lang: 'id',
-    icons: [
-      { src: ICON192, sizes: '192x192', type: 'image/png', purpose: 'any' },
-      { src: ICON512, sizes: '512x512', type: 'image/png', purpose: 'any' },
-      { src: ICONMASK, sizes: '512x512', type: 'image/png', purpose: 'maskable' }
-    ]
-  };
-  document.getElementById('manifestLink').href =
-    URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' }));
-} catch(e) {}
+<symbol id="i-mosque" viewBox="0 0 100 100"><g stroke="#2c3a40" stroke-width="3" stroke-linejoin="round"><path fill="#f3e3bd" d="M28 55h58v35H28ZM10 30h15v60H10Z"/><path fill="#46b07c" d="M30 55c-3-18 14-24 27-33 13 9 30 15 27 33ZM9 30l8-14 9 14Z"/><path fill="#2f7a58" d="M50 90V73q7-12 14 0v17ZM34 85V72q5-8 10 0v13ZM70 85V72q5-8 10 0v13Z"/></g><path fill="#e8b93c" d="M58 4a9 9 0 1 0 9 13 7 7 0 0 1-9-13Z"/></symbol>
+<symbol id="i-learn" viewBox="0 0 100 100"><g stroke="#5a4630" stroke-width="3.500" stroke-linejoin="round"><path fill="#d99a5b" d="M6 24h88v62H6Z"/><path fill="#fff6e0" d="M12 18q22-8 38 6 16-14 38-6v60q-22-6-38 6-16-12-38-6Z"/><path d="M50 24v60" fill="none"/><path fill="#fbc542" d="m60 66 4-13 22-30 9 7-22 30Z"/></g><path stroke="#a99b80" stroke-width="3" d="M20 36h20M20 48h20M20 60h20"/></symbol>
 
-const PRAYERS = [
-  { key:'fajr',    name:'Subuh',   arabic:'الفجر',    en:'Fajr',    icon:ic('sunrise') },
-  { key:'dhuhr',   name:'Dzuhur',  arabic:'الظهر',    en:'Dhuhr',   icon:ic('sun') },
-  { key:'asr',     name:'Ashar',   arabic:'العصر',    en:'Asr',     icon:ic('cloudsun') },
-  { key:'maghrib', name:'Maghrib', arabic:'المغرب',   en:'Maghrib', icon:ic('sunset') },
-  { key:'isha',    name:'Isya',    arabic:'العشاء',   en:"Isha'a",  icon:ic('moon') },
-];
+<symbol id="m-pelacak" viewBox="0 0 100 100"><rect width="100" height="100" rx="34" fill="#a758c6"/><g stroke="#35253f" stroke-width="2.500" stroke-linejoin="round"><path fill="#8e44ad" d="m13 30 58-15 20 80-30 5H34Z"/><path fill="#fbf7ef" d="m20 34 52-13 17 68-42 11h-9Z"/><path fill="#b97ad3" d="m30 28 8-3c0-12 16-14 18-4l9-2 3 12-35 9Z"/><circle cx="47" cy="20" r="3" fill="#fbf7ef"/><path fill="#fff" d="m34 55 13-3 3 13-13 3ZM40 77l13-3 3 13-13 3Z"/></g><path fill="none" stroke="#35253f" stroke-width="4" stroke-linecap="round" d="m38 60 4 4 9-13M44 82l4 4 9-13M57 53l21-5M63 74l21-5"/></symbol>
+<symbol id="m-kiblat" viewBox="0 0 100 100"><clipPath id="c1"><rect width="100" height="100" rx="34"/></clipPath><g clip-path="url(#c1)"><rect width="100" height="100" fill="#08aede"/><g stroke="#173b4c" stroke-width="2.500"><circle cx="66" cy="19" r="13" fill="#a5dcae"/><circle cx="54" cy="73" r="50" fill="#58c4e4"/><circle cx="54" cy="73" r="40" fill="#f6fbfa"/><path fill="#2d3438" d="m60 17 9-4 9 4v10l-9 4-9-4Z"/></g><path stroke="#62848e" stroke-width="2" d="M54 37v7M24 73h8M31 50l5 5M77 50l-5 5M85 73h-8"/><path fill="#43b4dd" d="m54 58 4 13 18 7-18 3-4 17-5-17-17-4 17-5Z"/><path fill="#f5a623" stroke="#173b4c" stroke-width="2" d="m54 45 7 29-7 5-6-6Z"/><path fill="#27333a" d="m40 46 8 24 8 2Z"/></g></symbol>
+<symbol id="m-lofi" viewBox="0 0 100 100"><rect width="100" height="100" rx="34" fill="#ff86b5"/><path fill="none" stroke="#4a2a33" stroke-width="11" d="M36 72C24 8 100 8 92 76"/><path fill="none" stroke="#fdf1de" stroke-width="7" d="M36 72C24 8 100 8 92 76"/><g stroke="#4a2a33" stroke-width="2.500"><ellipse cx="39" cy="76" rx="11" ry="19" transform="rotate(-18 39 76)" fill="#f49b2c"/><ellipse cx="49" cy="74" rx="9" ry="17" transform="rotate(-18 49 74)" fill="#d97316"/><ellipse cx="86" cy="79" rx="10" ry="18" transform="rotate(15 86 79)" fill="#f49b2c"/><ellipse cx="77" cy="78" rx="8" ry="16" transform="rotate(15 77 78)" fill="#fdf1de"/><path fill="#ffd84d" d="M68 40a14 14 0 1 0 12 21 11 11 0 0 1-12-21Z"/></g></symbol>
+<symbol id="m-doa" viewBox="0 0 100 100"><clipPath id="c2"><rect width="100" height="100" rx="34"/></clipPath><g clip-path="url(#c2)"><rect width="100" height="100" fill="#22a300"/><g stroke="#53300f" stroke-width="2.500"><path fill="#f59a23" d="M31 104 23 66l24-7 12 45ZM68 104l6-52 24 5-7 47Z"/><path fill="#fff4e6" d="M21 66c-8-20 0-20 5-16 0-14 14-12 13-2 8-8 16 2 9 11ZM73 53c-6-22 2-21 6-17 0-14 15-11 13-1 10-6 14 8 6 20Z"/></g><g fill="#ff8d8d"><ellipse cx="35" cy="59" rx="8" ry="6"/><ellipse cx="24" cy="51" rx="3" ry="4"/><ellipse cx="33" cy="46" rx="3" ry="4"/><ellipse cx="42" cy="49" rx="3" ry="4"/><ellipse cx="85" cy="46" rx="8" ry="6"/><ellipse cx="76" cy="37" rx="3" ry="4"/><ellipse cx="86" cy="33" rx="3" ry="4"/><ellipse cx="94" cy="39" rx="3" ry="4"/></g><path stroke="#a8560c" stroke-width="4" d="m29 80 14-3M33 91l15-3M71 80l15 2M70 92l15 2"/></g></symbol>
+<symbol id="m-zikir" viewBox="0 0 100 100"><clipPath id="c3"><rect width="100" height="100" rx="34"/></clipPath><g clip-path="url(#c3)"><rect width="100" height="100" fill="#e9ad00"/><path fill="none" stroke="#2a2420" stroke-width="10" stroke-linecap="round" stroke-dasharray="0 11" d="M103 22C50 14 28 62 46 82s48 12 58-10"/><path stroke="#2a2420" stroke-width="4" d="M46 82 30 94"/><path fill="#3a3430" stroke="#17130f" stroke-width="2" d="m22 89 10-9 11 14-10 9Z"/></g></symbol>
+<symbol id="m-catatan" viewBox="0 0 100 100"><clipPath id="c4"><rect width="100" height="100" rx="34"/></clipPath><g clip-path="url(#c4)"><rect width="100" height="100" fill="#ff6a00"/><g stroke="#5a2b0c" stroke-width="2.500" stroke-linejoin="round"><path fill="#f79a55" d="m13 36 64-15 24 77-60 12Z"/><path fill="#ffe3bc" d="m35 89 9 15-18-3Z"/><path fill="#fff1d6" d="m27 50 8-5 54 29-6 11-55-28Z"/><path fill="#f48ca0" d="m27 50 8-5 8 4-7 12-8-4Z"/></g><path fill="none" stroke="#3b2a22" stroke-width="3" stroke-linecap="round" d="M20 38c-6-18 10-18 8 2M30 36c-6-18 10-18 8 2M40 34c-6-18 10-18 8 2M50 31c-6-18 10-18 8 2M60 29c-6-18 10-18 8 2M70 27c-6-18 10-18 8 2"/></g></symbol>
+<symbol id="m-komunitas" viewBox="0 0 100 100"><clipPath id="c5"><rect width="100" height="100" rx="34"/></clipPath><g clip-path="url(#c5)"><rect width="100" height="100" fill="#eb4d5c"/><g stroke="#4a2b1c" stroke-width="2.200" stroke-linejoin="round"><path fill="#f79a2e" d="M32 110V78h36v32Z"/><path fill="#fff6e8" d="M-2 110V78l4-24 12 9h12l12-9 3 30-8 26Z"/><path fill="#9d9a9e" d="m62 66 11 6h11l12-9 4 25v22H66Z"/><path fill="#f7a03a" d="m28 44 6 9q16-8 32 0l7-9 3 26c0 28-50 28-50 0Z"/><path fill="#fff" d="M33 52q2-18 17-18t17 18q-17-8-34 0Z"/></g><g fill="none" stroke="#3b2418" stroke-width="2.500" stroke-linecap="round"><path d="M37 66q4-5 8 0M56 66q4-5 8 0M8 77q4-5 8 0M25 77q4-5 8 0M70 84q4-5 8 0M86 84q4-5 8 0"/></g><path fill="#c8404a" stroke="#4a2b1c" stroke-width="2" d="M43 73q7 14 15 0ZM15 85q5 10 11 0ZM77 92q4 8 10 0Z"/></g></symbol>
+<symbol id="m-lainnya" viewBox="0 0 100 100"><clipPath id="c6"><rect width="100" height="100" rx="34"/></clipPath><g clip-path="url(#c6)"><rect width="100" height="100" fill="#4d48d2"/><g stroke="#22203f" stroke-width="2.500"><path fill="#f7f1df" d="M32 46c-4-4 0-10 6-11l54-9c10-1 12 4 13 10l5 46c1 8-3 11-9 12l-47 9c-8 1-13-3-14-10Z"/><g transform="rotate(-10 70 66)"><rect x="42" y="44" width="23" height="21" rx="6" fill="#ffe18a"/><rect x="70" y="44" width="23" height="21" rx="6" fill="#ffa02e"/><rect x="42" y="70" width="23" height="21" rx="6" fill="#7fe0b0"/><rect x="70" y="70" width="23" height="21" rx="6" fill="#ff7a8c"/></g></g></g></symbol>
 
-const ONBOARDING = [
-  { emoji:ic('mosque'), title:'Selamat Datang', text:'Aplikasi jadwal sholat berbasis lokasi real-time. Akurat, cantik, dan penuh fitur untuk membantu ibadah Anda.' },
-  { emoji:ic('pin'), title:'Lokasi Otomatis', text:'Jadwal sholat dihitung berdasarkan koordinat GPS Anda. Pastikan izin lokasi diaktifkan agar jadwal tepat sasaran.' },
-  { emoji:ic('bell'), title:'Notifikasi Adzan', text:'Dapatkan pengingat 10 menit sebelum setiap waktu sholat. Aktifkan notifikasi browser agar tidak terlewat.' },
-  { emoji:ic('night'), title:'Mode Sholat', text:'5 menit setelah adzan, layar otomatis menjadi hitam dengan jam real-time — tanda saatnya khusyu\' beribadah.' },
-];
+<symbol id="i-home" viewBox="0 0 100 100"><ellipse cx="50" cy="91" rx="44" ry="6" fill="#d98b26"/><g stroke="#5a3419" stroke-width="3.500" stroke-linejoin="round"><path fill="#c65b35" d="M70 18h13v28H70Z"/><path fill="#fff0cd" d="M19 46h62v43H19Z"/><path fill="#e06d3c" d="M5 50 50 10l45 40-8 8-37-32-37 32Z"/><path fill="#b9773b" d="M30 89V66q9-12 18 0v23Z"/><path fill="#ffd45c" d="M57 62h17v17H57Z"/><circle cx="50" cy="42" r="7" fill="#ffd45c"/></g></symbol>
+<symbol id="i-mat" viewBox="0 0 100 100"><g stroke="#4a3018" stroke-width="3" stroke-linejoin="round"><path fill="#e98b2f" d="M6 55 60 14l34 29-54 43Z"/><path fill="#f8d79a" d="M17 55 60 23l23 20-43 33Z"/><path fill="#c9652a" d="m29 55 25-18q22-6 17 9L45 66Z"/></g><path stroke="#4a3018" stroke-width="3" d="m9 62-5 8M17 69l-5 8M26 76l-5 8M35 83l-5 8M64 13l5-7M72 20l6-7M82 28l6-7M90 36l6-6"/></symbol>
+<symbol id="i-quran" viewBox="0 0 100 100"><g stroke="#4a3a18" stroke-width="3" stroke-linejoin="round"><path fill="#b9773b" d="M5 42h90v46H5Z"/><path fill="#fff3d4" d="M10 36q22-9 40 6 18-15 40-6v44q-22-7-40 6-18-13-40-6Z"/></g><path stroke="#a8925f" stroke-width="3" d="M50 42v44M19 47l22 5M19 58l22 5M59 52l22-5M59 63l22-5"/><path stroke="#fff6b0" stroke-width="5" stroke-linecap="round" d="M50 24V9M32 27 24 16M68 27l8-11"/></symbol>
+<symbol id="i-gear" viewBox="0 0 100 100"><path fill="#f7a32f" stroke="#5a2a14" stroke-width="3.500" stroke-linejoin="round" d="m42 8h16l3 12 8 4 12-6 11 11-7 11 4 9 11 3v16l-12 3-4 8 7 11-11 12-12-7-8 4-3 11H42l-3-12-9-4-11 7L8 90l7-12-4-8-9-3V51l12-3 4-9-7-11 12-11 11 7 8-4Z" transform="translate(2 -1) scale(.96)"/><circle cx="50" cy="49" r="15" fill="#c92f62" stroke="#5a2a14" stroke-width="3.500"/></symbol>
+</svg>
 
-let prayerTimes = {};
-let userLat, userLon, userCity = 'Lokasi Anda';
-let currentOb = 0;
-let notifGranted = false;
-let salatTimeout = null;
-let salatInterval = null;
-let salatSecondsLeft = 300;
-let scheduledNotifs = {};
-
-// ===== INIT =====
-function init() {
-  const seen = localStorage.getItem('ob_seen');
-  if (!seen) {
-    showOnboarding();
-  } else {
-    checkLocation();
-  }
-}
-
-// ===== ONBOARDING =====
-function showOnboarding() {
-  document.getElementById('onboarding').classList.add('active');
-  renderOb();
-}
-function renderOb() {
-  const steps = document.getElementById('obSteps');
-  steps.innerHTML = ONBOARDING.map((_, i) =>
-    `<div class="ob-dot ${i===currentOb?'active':''}"></div>`).join('');
-  const content = document.getElementById('obContent');
-  const ob = ONBOARDING[currentOb];
-  content.innerHTML = `
-    <span class="ob-emoji">${ob.emoji}</span>
-    <h2>${ob.title}</h2>
-    <p>${ob.text}</p>
-  `;
-  content.style.animation = 'none';
-  requestAnimationFrame(() => { content.style.animation = 'fadeUp 0.5s ease'; });
-  const btn = document.getElementById('obNextBtn');
-  btn.textContent = currentOb === ONBOARDING.length-1 ? 'Mulai' : 'Lanjut';
-}
-function nextOnboarding() {
-  if (currentOb < ONBOARDING.length-1) {
-    currentOb++;
-    renderOb();
-  } else {
-    skipOnboarding();
-  }
-}
-function skipOnboarding() {
-  localStorage.setItem('ob_seen', '1');
-  document.getElementById('onboarding').classList.remove('active');
-  checkLocation();
-}
-
-// ===== LOCATION =====
-function checkLocation() {
-  if (!navigator.geolocation) {
-    showLocationModal();
-    return;
-  }
-  showLoading();
-  navigator.geolocation.getCurrentPosition(
-    pos => { userLat = pos.coords.latitude; userLon = pos.coords.longitude; fetchData(); },
-    err => { hideLoading(); showLocationModal(); },
-    { timeout: 10000 }
-  );
-}
-function showLocationModal() { document.getElementById('locationModal').classList.add('active'); }
-function hideLocationModal() { document.getElementById('locationModal').classList.remove('active'); }
-function requestLocation() {
-  hideLocationModal();
-  checkLocation();
-}
-function showLoading() { document.getElementById('loadingScreen').classList.add('active'); }
-function hideLoading() { document.getElementById('loadingScreen').classList.remove('active'); }
-
-// ===== FETCH PRAYER TIMES =====
-async function fetchData() {
-  try {
-    // Reverse geocode
-    try {
-      const geo = await fetch(`https://nominatim.openstreetmap.org/reverse?lat=${userLat}&lon=${userLon}&format=json`);
-      const gd = await geo.json();
-      userCity = gd.address?.city || gd.address?.town || gd.address?.village || gd.address?.county || 'Lokasi Anda';
-    } catch(e) {}
-
-    const today = new Date();
-    const d = today.getDate(), m = today.getMonth()+1, y = today.getFullYear();
-    const url = `https://api.aladhan.com/v1/timings/${d}-${m}-${y}?latitude=${userLat}&longitude=${userLon}&method=20`;
-    const res = await fetch(url);
-    const data = await res.json();
-    const t = data.data.timings;
-    const hijri = data.data.date.hijri;
-
-    prayerTimes = {
-      fajr: t.Fajr, dhuhr: t.Dhuhr, asr: t.Asr, maghrib: t.Maghrib, isha: t.Isha
-    };
-
-    document.getElementById('cityName').textContent = userCity;
-    document.getElementById('hijriDate').textContent =
-      `${hijri.day} ${hijri.month.en} ${hijri.year} H`;
-
-    hideLoading();
-    showApp();
-    startClock();
-    checkNotifPermission();
-    scheduleNotifications();
-  } catch(e) {
-    hideLoading();
-    if (!navigator.onLine && (prayerTimes.fajr || loadCacheIfOffline())) return;
-    showToast('Gagal mengambil data. Coba lagi.');
-    if (navigator.onLine) setTimeout(() => { showLoading(); fetchData(); }, 3000);
-  }
-}
-
-function refreshData() {
-  showLoading();
-  showToast('Memperbarui jadwal...');
-  fetchData();
-}
-
-// ===== APP =====
-function showApp() {
-  document.getElementById('app').classList.add('active');
-  renderPrayers();
-  updateQibla();
-}
-
-function renderPrayers() {
-  const list = document.getElementById('prayerList');
-  list.innerHTML = '';
-  PRAYERS.forEach(p => {
-    const card = document.createElement('div');
-    card.className = 'prayer-card';
-    card.id = `card-${p.key}`;
-    const t = prayerTimes[p.key];
-    const iq = addMinutes(t, 10);
-    card.innerHTML = `
-      <div class="prayer-info">
-        <div class="prayer-icon">${p.icon}</div>
-        <div>
-          <div class="prayer-arabic">${p.arabic} · ${p.name}</div>
-          <div class="prayer-en">${p.en}</div>
-          <div class="prayer-now-badge">SEKARANG</div>
-        </div>
-      </div>
-      <div class="prayer-times">
-        <div class="prayer-time-main">${formatTime(t)}</div>
-        <div class="prayer-time-iqamah">Iqamah ${formatTime(iq)}</div>
-      </div>
-    `;
-    list.appendChild(card);
-  });
-}
-
-// ===== CLOCK =====
-function startClock() {
-  tick();
-  setInterval(tick, 1000);
-}
-
-function setClk(h, m, s, ms) {
-  [['clkH', h], ['clkM', m], ['clkS', s]].forEach(([id, v]) => {
-    const el = document.getElementById(id);
-    if (el.textContent !== v) {
-      el.textContent = v;
-      el.classList.remove('flip'); void el.offsetWidth; el.classList.add('flip');
-    }
-  });
-  document.getElementById('clkBar').style.width = (Number(s) / 60 * 100) + '%';
-}
-
-function tick() {
-  const now = new Date();
-  const hh = pad(now.getHours()), mm = pad(now.getMinutes()), ss = pad(now.getSeconds());
-  setClk(hh, mm, ss, now.getMilliseconds());
-  const days = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
-  const months = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agt','Sep','Okt','Nov','Des'];
-  document.getElementById('liveDate').textContent =
-    `${days[now.getDay()]}, ${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()}`;
-  document.getElementById('headerDate').textContent =
-    `${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()}`;
-
-  if (document.getElementById('salatScreen').classList.contains('active')) {
-    document.getElementById('salatClock').textContent = `${hh}:${mm}:${ss}`;
-  }
-
-  updatePrayerStatus(now);
-  updateNextPrayer(now);
-  checkSalatMode(now);
-}
-
-function updatePrayerStatus(now) {
-  const nowMin = now.getHours()*60+now.getMinutes();
-  PRAYERS.forEach((p, i) => {
-    const t = prayerTimes[p.key];
-    if (!t) return;
-    const [h,m] = t.split(':').map(Number);
-    const pMin = h*60+m;
-    const nextP = PRAYERS[i+1];
-    let nextMin = 24*60;
-    if (nextP && prayerTimes[nextP.key]) {
-      const [nh,nm] = prayerTimes[nextP.key].split(':').map(Number);
-      nextMin = nh*60+nm;
-    }
-    const card = document.getElementById(`card-${p.key}`);
-    if (!card) return;
-    card.classList.remove('active-prayer','passed');
-    if (nowMin >= pMin && nowMin < nextMin) {
-      card.classList.add('active-prayer');
-    } else if (nowMin > pMin) {
-      card.classList.add('passed');
-    }
-  });
-}
-
-function updateNextPrayer(now) {
-  const nowMin = now.getHours()*60+now.getMinutes()+now.getSeconds()/60;
-  let next = null;
-  for (const p of PRAYERS) {
-    const t = prayerTimes[p.key];
-    if (!t) continue;
-    const [h,m] = t.split(':').map(Number);
-    const pMin = h*60+m;
-    if (pMin > nowMin) { next = { ...p, time: t, min: pMin }; break; }
-  }
-  if (!next) next = { ...PRAYERS[0], time: prayerTimes.fajr, min: (parseInt(prayerTimes.fajr)+24*60) };
-  if (!next.time) return;
-
-  const diffSec = Math.round((next.min - nowMin) * 60);
-  const dh = Math.floor(diffSec/3600), dm = Math.floor((diffSec%3600)/60), ds = diffSec%60;
-  let countdown = '';
-  if (dh > 0) countdown = `${dh} jam ${dm} menit lagi`;
-  else if (dm > 0) countdown = `${dm} menit ${ds} detik lagi`;
-  else countdown = `${ds} detik lagi`;
-
-  document.getElementById('nextName').textContent = `${next.arabic} · ${next.name}`;
-  document.getElementById('nextCountdown').textContent = countdown;
-  document.getElementById('nextTime').textContent = formatTime(next.time);
-  document.getElementById('nextIqamah').textContent = `Iqamah ${formatTime(addMinutes(next.time,10))}`;
-}
-
-// ===== SALAT MODE =====
-function checkSalatMode(now) {
-  if (!prayerTimes.fajr) return;
-  const nowSec = now.getHours()*3600+now.getMinutes()*60+now.getSeconds();
-  PRAYERS.forEach(p => {
-    const t = prayerTimes[p.key];
-    if (!t) return;
-    const [h,m] = t.split(':').map(Number);
-    const pSec = h*3600+m*60;
-    const startSec = pSec + 5*60;   // 5 menit setelah adzan
-    const endSec   = pSec + 15*60;  // 15 menit setelah adzan (10 menit salat)
-    if (nowSec >= startSec && nowSec < endSec) {
-      if (!document.getElementById('salatScreen').classList.contains('active')) {
-        enterSalatMode(endSec - nowSec);
-      }
-    }
-  });
-}
-
-function enterSalatMode(remainSec) {
-  document.getElementById('salatScreen').classList.add('active');
-  salatSecondsLeft = remainSec;
-  updateSalatTimer();
-  salatInterval = setInterval(() => {
-    salatSecondsLeft--;
-    updateSalatTimer();
-    if (salatSecondsLeft <= 0) exitSalatMode();
-  }, 1000);
-}
-function updateSalatTimer() {
-  const m = Math.floor(salatSecondsLeft/60), s = salatSecondsLeft%60;
-  document.getElementById('salatTimer').textContent = `${m}:${pad(s)}`;
-}
-function exitSalatMode() {
-  clearInterval(salatInterval);
-  document.getElementById('salatScreen').classList.remove('active');
-}
-document.getElementById('salatScreen').addEventListener('click', exitSalatMode);
-
-// ===== NOTIFICATIONS =====
-function checkNotifPermission() {
-  if (!('Notification' in window)) {
-    document.getElementById('notifBanner').classList.add('hidden');
-    return;
-  }
-  if (Notification.permission === 'granted') {
-    notifGranted = true;
-    document.getElementById('notifBanner').classList.add('hidden');
-  }
-}
-function requestNotifPermission() {
-  if (!('Notification' in window)) { showToast('Browser tidak mendukung notifikasi'); return; }
-  Notification.permission === 'granted' ? handleNotifGranted() :
-    Notification.requestPermission().then(p => {
-      if (p === 'granted') handleNotifGranted();
-      else showToast('Izin notifikasi ditolak');
-    });
-}
-function handleNotifGranted() {
-  notifGranted = true;
-  document.getElementById('notifBanner').classList.add('hidden');
-  showToast('Notifikasi adzan diaktifkan');
-  scheduleNotifications();
-}
-
-function scheduleNotifications() {
-  if (!notifGranted) return;
-  const now = new Date();
-  PRAYERS.forEach(p => {
-    const t = prayerTimes[p.key];
-    if (!t) return;
-    const [h,m] = t.split(':').map(Number);
-    const pDate = new Date(now.getFullYear(), now.getMonth(), now.getDate(), h, m-10, 0);
-    const diff = pDate - now;
-    if (diff > 0 && diff < 24*3600*1000) {
-      clearTimeout(scheduledNotifs[p.key]);
-      scheduledNotifs[p.key] = setTimeout(() => {
-        new Notification(`${p.name} dalam 10 menit`, {
-          body: `Waktu ${p.name} pukul ${formatTime(t)}. Bersiaplah untuk sholat.`,
-          icon: ICON192,
-          badge: ICON192,
-          tag: p.key,
-        });
-      }, diff);
-    }
-  });
-}
-
-// ===== HELPERS =====
-function pad(n) { return String(n).padStart(2,'0'); }
-function formatTime(t) {
-  if (!t) return '--:--';
-  const [h,m] = t.split(':').map(Number);
-  return `${pad(h)}:${pad(m)}`;
-}
-function addMinutes(t, mins) {
-  if (!t) return '--:--';
-  const [h,m] = t.split(':').map(Number);
-  const total = h*60+m+mins;
-  return `${pad(Math.floor(total/60)%24)}:${pad(total%60)}`;
-}
-function showToast(msg) {
-  const t = document.getElementById('toast');
-  t.textContent = msg;
-  t.classList.add('show');
-  setTimeout(() => t.classList.remove('show'), 3000);
-}
-
-// ===== KOMPAS KIBLAT =====
-const KAABA = { lat: 21.4225, lon: 39.8262 };
-let qiblaDeg = null, dialAngle = 0, hasHeading = false, wasAligned = false, compassOn = false, qiblaKm = null;
-const rad = d => d * Math.PI / 180;
-const norm360 = d => ((d % 360) + 360) % 360;
-
-(function buildDial() {
-  let t = '<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">';
-  t += '<circle cx="100" cy="100" r="64" fill="none" stroke="rgba(255,255,255,0.06)"/>';
-  t += '<circle cx="100" cy="100" r="40" fill="none" stroke="rgba(255,255,255,0.04)"/>';
-  for (let i = 0; i < 72; i++) {
-    const a = i * 5, major = a % 30 === 0, len = major ? 9 : 4;
-    t += `<line x1="100" y1="6" x2="100" y2="${6 + len}" transform="rotate(${a} 100 100)" stroke="${major ? '#c8a96e' : 'rgba(232,240,235,.35)'}" stroke-width="${major ? 1.6 : 1}"/>`;
-  }
-  [['N',0,'#ff7b6b'],['E',90,'#e8f0eb'],['S',180,'#e8f0eb'],['W',270,'#e8f0eb']].forEach(([l,a,c]) => {
-    t += `<text x="100" y="56" transform="rotate(${a} 100 100)" text-anchor="middle" font-size="13" font-weight="700" fill="${c}" font-family="DM Sans, sans-serif">${l}</text>`;
-  });
-  t += `<g id="qiblaG" transform="rotate(0 100 100)">
-    <line x1="100" y1="96" x2="100" y2="40" stroke="#c8a96e" stroke-width="1.2" stroke-dasharray="3 3" opacity=".55"/>
-    <circle cx="100" cy="27" r="13" fill="rgba(200,169,110,0.2)"/>
-    <rect x="92" y="19" width="16" height="16" rx="1.5" fill="#0c120e" stroke="#e8c98e" stroke-width="1.4"/>
-    <rect x="92" y="23.5" width="16" height="3.2" fill="#e8c98e"/>
-    <rect x="98" y="29" width="4" height="6" fill="#c8a96e"/>
-  </g></svg>`;
-  document.getElementById('compassDial').innerHTML = t;
-})();
-
-function updateQibla() {
-  if (userLat == null || userLon == null) { renderCompassInfo(); return; }
-  const p1 = rad(userLat), p2 = rad(KAABA.lat), dl = rad(KAABA.lon - userLon);
-  const y = Math.sin(dl) * Math.cos(p2);
-  const x = Math.cos(p1) * Math.sin(p2) - Math.sin(p1) * Math.cos(p2) * Math.cos(dl);
-  qiblaDeg = norm360(Math.atan2(y, x) * 180 / Math.PI);
-  const dp = p2 - p1;
-  const a = Math.sin(dp/2) ** 2 + Math.cos(p1) * Math.cos(p2) * Math.sin(dl/2) ** 2;
-  qiblaKm = 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-  document.getElementById('qiblaG').setAttribute('transform', `rotate(${qiblaDeg.toFixed(2)} 100 100)`);
-  renderCompassInfo();
-}
-
-function renderCompassInfo() {
-  const compass = document.getElementById('compass');
-  const status = document.getElementById('qiblaStatus');
-  if (qiblaDeg == null) { status.textContent = 'Menunggu lokasi...'; return; }
-  document.getElementById('qStatQ').textContent = Math.round(qiblaDeg) + '°';
-  document.getElementById('qStatD').textContent = Math.round(qiblaKm).toLocaleString('id-ID') + ' km';
-  if (!hasHeading) {
-    document.getElementById('qStatH').textContent = '--°';
-    status.textContent = `Kiblat ${Math.round(qiblaDeg)}° dari Utara (searah jarum jam)`;
-    compass.classList.remove('aligned');
-    return;
-  }
-  const heading = norm360(dialAngle);
-  document.getElementById('qStatH').textContent = Math.round(heading) + '°';
-  const diff = ((qiblaDeg - heading + 540) % 360) - 180;
-  const aligned = Math.abs(diff) < 4;
-  compass.classList.toggle('aligned', aligned);
-  if (aligned) {
-    status.textContent = 'Anda menghadap kiblat';
-    if (!wasAligned && navigator.vibrate) navigator.vibrate(80);
-  } else {
-    status.textContent = `Putar ke ${diff > 0 ? 'kanan' : 'kiri'} ${Math.round(Math.abs(diff))}°`;
-  }
-  wasAligned = aligned;
-}
-
-function onOrient(e) {
-  let h = null;
-  if (typeof e.webkitCompassHeading === 'number') h = e.webkitCompassHeading;
-  else if (e.alpha != null && (e.absolute || e.type === 'deviceorientationabsolute')) h = norm360(360 - e.alpha);
-  if (h == null) return;
-  if (!hasHeading) { hasHeading = true; dialAngle = h; document.getElementById('compassBtn').classList.add('hidden'); }
-  const d = ((h - dialAngle + 540) % 360) - 180;
-  dialAngle += d * 0.25;
-  document.getElementById('compassDial').style.transform = `rotate(${-dialAngle}deg)`;
-  renderCompassInfo();
-}
-
-function listenCompass() {
-  if (compassOn) return;
-  compassOn = true;
-  window.addEventListener('deviceorientationabsolute', onOrient, true);
-  window.addEventListener('deviceorientation', onOrient, true);
-  setTimeout(() => {
-    if (!hasHeading) document.getElementById('qiblaNote').textContent =
-      'Sensor kompas belum terdeteksi. Pada perangkat tanpa sensor, gunakan sudut kiblat dari Utara di atas.';
-  }, 3000);
-}
-
-async function startCompass() {
-  try {
-    if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
-      const r = await DeviceOrientationEvent.requestPermission();
-      if (r !== 'granted') { showToast('Izin sensor ditolak'); return; }
-    }
-  } catch (e) { showToast('Sensor tidak tersedia'); return; }
-  listenCompass();
-}
-listenCompass();
-
-// ===== 3D TILT =====
-function applyTilt() {
-  document.querySelectorAll('.live-clock-wrap, .next-prayer-banner, .prayer-card, .hijri-wrap').forEach(el => {
-    if (el.dataset.tilt) return;
-    el.dataset.tilt = '1';
-    el.classList.add('tilt');
-    const max = el.classList.contains('prayer-card') ? 5 : 8;
-    el.addEventListener('pointermove', e => {
-      const r = el.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - 0.5;
-      const y = (e.clientY - r.top) / r.height - 0.5;
-      el.style.transform = `rotateX(${(-y*max).toFixed(2)}deg) rotateY(${(x*max).toFixed(2)}deg) translateZ(6px)`;
-    });
-    ['pointerleave','pointerup','pointercancel'].forEach(ev =>
-      el.addEventListener(ev, () => { el.style.transform = ''; }));
-  });
-}
-const _renderPrayers = renderPrayers;
-renderPrayers = function() { _renderPrayers(); applyTilt(); };
-
-// ===== OFFLINE CACHE =====
-const _fetchData = fetchData;
-fetchData = async function() {
-  await _fetchData();
-  if (prayerTimes.fajr) {
-    try {
-      localStorage.setItem('cache_times', JSON.stringify({
-        date: new Date().toDateString(), prayerTimes, city: userCity, lat: userLat, lon: userLon,
-        hijri: document.getElementById('hijriDate').textContent
-      }));
-    } catch(e) {}
-  }
-};
-function loadCacheIfOffline() {
-  if (navigator.onLine) return false;
-  try {
-    const c = JSON.parse(localStorage.getItem('cache_times') || 'null');
-    if (c && c.date === new Date().toDateString()) {
-      prayerTimes = c.prayerTimes; userCity = c.city; userLat = c.lat; userLon = c.lon;
-      document.getElementById('cityName').textContent = c.city;
-      document.getElementById('hijriDate').textContent = c.hijri;
-      hideLoading(); showApp(); startClock();
-      return true;
-    }
-  } catch(e) {}
-  return false;
-}
-
-// ===== ALERT ONLINE / OFFLINE =====
-let netAlertTimer = null;
-function setNetStatus(online, initial) {
-  const chip = document.getElementById('netChip');
-  chip.className = 'net-chip' + (online ? '' : ' off');
-  chip.querySelector('span').textContent = online ? 'Online' : 'Offline';
-  if (initial && online) return;
-  const el = document.getElementById('netAlert');
-  el.className = (online ? 'online' : 'offline');
-  document.getElementById('netIco').innerHTML = ic(online ? 'wifi' : 'wifioff');
-  document.getElementById('netAlertTitle').textContent = online ? 'Kembali Online' : 'Anda Sedang Offline';
-  document.getElementById('netAlertSub').textContent = online
-    ? 'Koneksi internet tersambung. Jadwal diperbarui otomatis.'
-    : 'Jadwal tersimpan tetap tampil, pembaruan ditunda.';
-  requestAnimationFrame(() => el.classList.add('show'));
-  clearTimeout(netAlertTimer);
-  if (online) netAlertTimer = setTimeout(() => el.classList.remove('show'), 3500);
-  if (navigator.vibrate) navigator.vibrate(online ? 60 : [80,60,80]);
-}
-window.addEventListener('online',  () => { setNetStatus(true);  if (userLat) fetchData(); });
-window.addEventListener('offline', () => setNetStatus(false));
-document.getElementById('netAlert').addEventListener('click', () =>
-  document.getElementById('netAlert').classList.remove('show'));
-
-// ===== PWA: INSTALL =====
-let deferredPrompt = null;
-const isStandalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
-window.addEventListener('beforeinstallprompt', e => {
-  e.preventDefault();
-  deferredPrompt = e;
-  if (!isStandalone && !localStorage.getItem('install_dismissed'))
-    setTimeout(() => document.getElementById('installBanner').classList.add('show'), 2500);
-});
-document.getElementById('installBtn').addEventListener('click', async () => {
-  if (!deferredPrompt) return;
-  deferredPrompt.prompt();
-  await deferredPrompt.userChoice;
-  deferredPrompt = null;
-  document.getElementById('installBanner').classList.remove('show');
-});
-document.getElementById('installClose').addEventListener('click', () => {
-  document.getElementById('installBanner').classList.remove('show');
-  localStorage.setItem('install_dismissed', '1');
-});
-window.addEventListener('appinstalled', () => {
-  document.getElementById('installBanner').classList.remove('show');
-  showToast('Aplikasi berhasil dipasang');
-});
-
-// ===== START =====
-setNetStatus(navigator.onLine, true);
-if (!navigator.onLine) setTimeout(() => setNetStatus(false), 600);
-init();
-if (!navigator.onLine) setTimeout(loadCacheIfOffline, 300);
-</script>
+<script src="asset/app.js"></script>
 </body>
 </html>
