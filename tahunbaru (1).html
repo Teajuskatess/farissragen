@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Selamat Tahun Baru 2027</title>
+<meta name="claude:search" content="Kartu ucapan tahun baru interaktif berbahasa Indonesia dengan ungkapan perasaan. Pembaca membuka surat lalu memilih Terima, yang membuka WhatsApp, atau mengejar tombol Tolak yang selalu pindah. Gaya pastel dengan kartu bergaris tebal.">
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Nunito:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf1ec;--ink:#2a1b20;--pink:#f9e0e4;--cream:#fcf0dd;--gold:#e9a92f;--white:#fff}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:500 16px/1.65 Nunito,sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 18px;overflow-x:hidden}
+h1,h2,.hand,button,.btn{font-family:'Patrick Hand',cursive;line-height:1.2}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+main{width:100%;max-width:380px;text-align:center}
+section{display:none;animation:in .5s ease both}
+section.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(16px)}}
+h1{font-size:2.6rem;margin-bottom:14px}
+h2{font-size:1.9rem;margin-bottom:10px}
+.pill{display:inline-block;background:var(--gold);border:2px solid var(--ink);border-radius:99px;box-shadow:3px 3px 0 var(--ink);padding:4px 18px;font-size:1.15rem}
+.card{background:var(--pink);border:2px solid var(--ink);border-radius:22px;box-shadow:4px 5px 0 var(--ink);padding:26px 20px;margin:24px 0}
+.card.white{background:var(--white);text-align:left}
+.card.white p+p{margin-top:12px}
+.hearts{font-size:2.4rem;margin-bottom:8px}
+.big{font:400 2.8rem 'Patrick Hand',cursive;font-variant-numeric:tabular-nums}
+button,.btn{display:inline-block;font-size:1.35rem;color:var(--ink);background:var(--gold);border:2px solid var(--ink);border-radius:14px;box-shadow:3px 4px 0 var(--ink);padding:10px 28px;cursor:pointer;text-decoration:none}
+button:active,.btn:active{transform:translate(2px,2px);box-shadow:1px 2px 0 var(--ink)}
+.pilih{display:flex;gap:18px;justify-content:center;min-height:56px}
+#tolak{background:var(--white);touch-action:none;user-select:none}
+#tolak.kabur{position:fixed;z-index:9;transition:left .18s,top .18s;white-space:nowrap}
+#hal{letter-spacing:4px;margin-bottom:14px;color:var(--gold);font-size:1.1rem}
+details{padding:10px 0;border-bottom:2px dashed var(--ink)}
+details:last-child{border:0}
+summary{cursor:pointer;font:1.3rem 'Patrick Hand',cursive}
+textarea{width:100%;margin:8px 0 14px;padding:12px;font:inherit;color:var(--ink);background:var(--cream);border:2px solid var(--ink);border-radius:12px;resize:vertical}
+#ejek{min-height:28px;margin-top:14px}
+</style>
+<main>
+  <p id="hal" aria-live="polite"></p>
+  <section class="on" id="s1">
+    <span class="pill">Ada surat untukmu</span>
+    <div class="card">
+      <div class="hearts">🎆</div>
+      <h1>Selamat Tahun Baru 2027</h1>
+      <p id="label">Menuju tahun baru</p>
+      <div class="big" id="hitung"></div>
+    </div>
+    <button type="button" data-ke="p1">Buka</button>
+  </section>
+
+  <section id="p1">
+    <h2>Sebentar lagi ganti tahun</h2>
+    <div class="card white">
+      <p>Malam ini tahun berganti. Sebelum itu, aku mau menyampaikan beberapa hal ke kamu.</p>
+      <p>Aku tulis di sini supaya bisa kamu baca dengan tenang, dan supaya aku bisa menjelaskannya dengan lengkap.</p>
+      <p>Ini bukan pesan yang aku salin dari mana-mana. Isinya hal yang memang ingin aku sampaikan.</p>
+      <p>Bacanya sampai selesai, ya.</p>
+    </div>
+    <button type="button" data-ke="p2">Lanjut</button>
+  </section>
+
+  <section id="p2">
+    <h2>Soal tahun kemarin</h2>
+    <div class="card white">
+      <p>Aku nggak tahu semua yang kamu alami tahun ini. Mungkin ada yang menyenangkan, mungkin ada juga yang berat.</p>
+      <p>Apa pun itu, kamu sudah melewatinya. Semoga tahun depan lebih baik buat kamu.</p>
+      <p>Kalau ada hal yang belum tercapai, nggak apa-apa. Masih ada waktu untuk mencobanya lagi.</p>
+      <p>Kalau kamu sempat merasa sendirian, aku mau kamu tahu bahwa kamu boleh cerita ke aku. Aku akan dengerin.</p>
+    </div>
+    <button type="button" data-ke="p3">Lanjut</button>
+  </section>
+
+  <section id="p3">
+    <h2>Hal kecil</h2>
+    <div class="card white">
+      <p>Kalau ada kejadian lucu, aku sering pengin cerita ke kamu.</p>
+      <p>Aku juga sering kepikiran kamu, misalnya kamu sudah makan atau belum, dan harimu lancar atau nggak.</p>
+      <p>Ini sudah berlangsung cukup lama, jadi aku yakin ini bukan perasaan sesaat.</p>
+      <p>Aku senang kalau kamu balas pesanku, walaupun cuma sebentar.</p>
+      <p>Aku juga senang waktu kamu cerita soal harimu, termasuk hal-hal kecil yang menurutmu biasa saja.</p>
+      <p>Buatku, obrolan seperti itu berarti.</p>
+    </div>
+    <button type="button" data-ke="p4">Lanjut</button>
+  </section>
+
+  <section id="p4">
+    <h2>Buat 2027-mu</h2>
+    <p>Buka satu per satu.</p>
+    <div class="card white">
+      <details><summary>Harapan pertama</summary><p>Sehat, dan tidurnya cukup.</p></details>
+      <details><summary>Harapan kedua</summary><p>Yang lagi kamu kejar, semoga kesampaian.</p></details>
+      <details><summary>Harapan ketiga</summary><p>Lebih banyak hari yang bikin kamu tenang.</p></details>
+    </div>
+    <button type="button" data-ke="p5">Lanjut</button>
+  </section>
+
+  <section id="p5">
+    <h2>Sekarang giliranmu</h2>
+    <p>Apa harapanmu di 2027? Tulis sebebasnya, aku pengin tahu.</p>
+    <div class="card white">
+      <label for="harapan">Harapanku tahun ini</label>
+      <textarea id="harapan" rows="6" placeholder="Semoga di 2027..."></textarea>
+      <a class="btn" id="kirim" target="_blank" rel="noopener">Kirim ke WhatsApp</a>
+      <p id="info" aria-live="polite"></p>
+    </div>
+    <button type="button" data-ke="s2">Lanjut</button>
+  </section>
+
+  <section id="s2">
+    <h2>Untuk <span class="nama">kamu</span></h2>
+    <div class="card white">
+      <p>Selamat tahun baru. Semoga kamu sehat, dan hal yang kamu usahakan bisa tercapai.</p>
+      <p>Aku suka ngobrol sama kamu dan senang dengar ceritamu. Aku pengin kita tetap dekat, lebih dari sekarang.</p>
+      <p>Kalau kamu butuh waktu untuk menjawab, nggak apa-apa. Terima kasih sudah membaca.</p>
+      <p>Aku sadar aku bukan orang yang sempurna. Aku bisa salah, dan kadang belum pandai menyampaikan maksudku.</p>
+      <p>Tapi aku mau belajar. Kalau ada sikapku yang bikin kamu nggak nyaman, bilang saja, supaya bisa aku perbaiki.</p>
+      <p>Aku juga menghargai pilihanmu, apa pun jawabanmu nanti.</p>
+    </div>
+    <button type="button" data-ke="s3">Lanjut</button>
+  </section>
+
+  <section id="s3">
+    <div class="card">
+      <h2>Aku suka sama kamu</h2>
+      <p>Perasaan ini sudah aku pikirkan baik-baik, bukan muncul hanya karena suasana tahun baru.</p>
+      <p>Aku mau hubungan kita lebih serius. Aku mau kenal kamu lebih jauh, ada waktu kamu butuh teman cerita, dan ikut senang waktu kamu berhasil.</p>
+      <p>Aku akan berusaha jujur, meluangkan waktu, dan menghargai kamu.</p>
+      <h2 style="margin-top:18px">Kamu mau menjalaninya sama aku?</h2>
+    </div>
+    <div class="pilih">
+      <a class="btn" id="terima" target="_blank" rel="noopener" href="https://wa.me/6287729966044?text=Iyaa%2C%20aku%20mauu.%20Selamat%20tahun%20baru%20jugaa%20yaa%20%F0%9F%99%82">Terima</a>
+      <button type="button" id="tolak">Tolak</button>
+    </div>
+    <p class="hand" id="ejek" aria-live="polite"></p>
+  </section>
+
+  <section id="s4">
+    <div class="card">
+      <div class="hearts">🤍</div>
+      <h2>Makasih ya</h2>
+      <p>Tinggal tekan <b>kirim</b> di WhatsApp ya.</p>
+    </div>
+    <a class="btn" id="ulang" target="_blank" rel="noopener">Buka WhatsApp lagi</a>
+  </section>
+</main>
+<script>
+// Ganti dengan nama si dia
+const NAMA = "kamu";
+const $ = id => document.getElementById(id);
+document.querySelectorAll('.nama').forEach(e => e.textContent = NAMA);
+
+const urut = ['s1','p1','p2','p3','p4','p5','s2','s3'];
+function titik(id){ const k = urut.indexOf(id); $('hal').textContent = k < 0 ? '' : urut.map((_, j) => j <= k ? '●' : '○').join(''); }
+function tampil(id){
+  titik(id); scrollTo(0,0);
+  document.querySelectorAll('section').forEach(s => s.classList.toggle('on', s.id === id));
+  if(id !== 's3'){ $('tolak').style.display = 'none'; } else { $('tolak').style.display = ''; }
+}
+document.querySelectorAll('[data-ke]').forEach(b => b.onclick = () => tampil(b.dataset.ke));
+
+const target = new Date('2027-01-01T00:00:00').getTime();
+function tik(){
+  const d = Math.floor((target - Date.now()) / 1000);
+  if(d <= 0){ $('label').textContent = 'Sudah 2027! 🎉'; $('hitung').textContent = ''; return; }
+  const h = Math.floor(d/3600), m = Math.floor(d%3600/60), s = d%60;
+  $('hitung').textContent = [h,m,s].map(n => String(n).padStart(2,'0')).join(':');
+}
+titik('s1');
+tik(); setInterval(tik, 1000);
+
+const tolak = $('tolak'), ejek = ['Eh, tombolnya pindah','Belum kena','Coba yang satunya'];
+let n = 0;
+function kabur(e){
+  e.preventDefault();
+  if(!tolak.classList.contains('kabur')){ tolak.classList.add('kabur'); document.body.appendChild(tolak); }
+  const w = tolak.offsetWidth, h = tolak.offsetHeight, a = $('terima').getBoundingClientRect();
+  let x, y, i = 0;
+  do {
+    x = 12 + Math.random() * (innerWidth - w - 24);
+    y = 12 + Math.random() * (innerHeight - h - 24);
+  } while(i++ < 40 && x < a.right+30 && x+w > a.left-30 && y < a.bottom+30 && y+h > a.top-30);
+  tolak.style.left = x + 'px'; tolak.style.top = y + 'px';
+  $('ejek').textContent = ejek[n++ % ejek.length];
+}
+['pointerenter','pointerdown','focus','click'].forEach(ev => tolak.addEventListener(ev, kabur));
+
+$('terima').onclick = () => { $('ulang').href = $('terima').href; setTimeout(() => tampil('s4'), 100); };
+
+const isi = $('harapan');
+function siapkan(){
+  const t = isi.value.trim();
+  if(t) $('kirim').href = 'https://wa.me/6287729966044?text=' + encodeURIComponent('Harapanku di 2027:\n' + t);
+  else $('kirim').removeAttribute('href');
+  try{ localStorage.setItem('harapan', isi.value); }catch(e){}
+}
+try{ isi.value = localStorage.getItem('harapan') || ''; }catch(e){}
+siapkan();
+isi.oninput = () => { $('info').textContent = ''; siapkan(); };
+$('kirim').onclick = () => { $('info').textContent = isi.value.trim() ? 'Tekan kirim di WhatsApp, lalu kembali ke sini.' : 'Tulis dulu harapanmu ya.'; };
+</script>
+</body>
+</html>
